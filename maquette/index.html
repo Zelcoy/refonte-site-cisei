@@ -52,7 +52,7 @@
         <a href="ricerca.html">Archivio</a>
         <a href="#storie">Storie</a>
         <a href="#rotte">Rotte</a>
-        <a href="#">Il Centro</a>
+        <a href="#centro">Il Centro</a>
         <a href="#">Pubblicazioni</a>
         <a class="btn btn--primary btn--sm" href="adesione.html">Diventa Amico</a>
       </nav>
@@ -118,13 +118,13 @@
     </div>
   </section>
 
-  <!-- Il viaggio -->
-  <section class="section section--ink">
+  <!-- Il viaggio e le rotte -->
+  <section class="section section--ink" id="rotte">
     <div class="wrap">
       <div class="section-head" data-reveal>
         <div>
           <span class="label label--light">02 · Il viaggio</span>
-          <h2 class="h2">Il viaggio, in tre atti.</h2>
+          <h2 class="h2">Da Genova al mondo, in tre atti.</h2>
         </div>
         <p>Dalla banchina di Genova alla sala d'attesa di Ellis Island: le tappe che ogni scheda dell'archivio permette di ricostruire.</p>
       </div>
@@ -142,42 +142,16 @@
           <div class="act__text"><span class="act__num">III</span><div><h3>Il nuovo inizio</h3><p>Sala d'attesa della ferrovia, 1905</p></div></div>
         </article>
       </div>
-    </div>
-  </section>
-
-  <!-- Rotte -->
-  <section class="section section--cool" id="rotte">
-    <div class="wrap routes">
-      <div data-reveal>
-        <span class="label">03 · Le rotte</span>
-        <h2 class="h2">Dove sono andati?</h2>
-        <p class="lead">Scegli un porto di arrivo per consultare i registri, leggere le storie e scoprire le comunità italiane di oggi.</p>
-        <ul class="route-list">
-          <li><a href="ricerca.html"><span><strong>New York</strong><small>Stati Uniti · Castle Garden, 1820–1912</small></span><svg class="icon"><use href="#i-arrow"/></svg></a></li>
-          <li><a href="ricerca.html"><span><strong>Santos</strong><small>Brasile · Memorial do Imigrante, 1888–1912</small></span><svg class="icon"><use href="#i-arrow"/></svg></a></li>
-          <li><a href="ricerca.html"><span><strong>Buenos Aires</strong><small>Argentina · CEMLA, 1926–1950</small></span><svg class="icon"><use href="#i-arrow"/></svg></a></li>
+      <nav class="routes-strip" aria-label="Porti di arrivo" data-reveal>
+        <span class="routes-strip__title">Dove sono andati?</span>
+        <ul>
+          <li><a href="ricerca.html"><strong>New York</strong><small>Stati Uniti · 1820–1912</small></a></li>
+          <li><a href="ricerca.html"><strong>Santos</strong><small>Brasile · 1888–1912</small></a></li>
+          <li><a href="ricerca.html"><strong>Buenos Aires</strong><small>Argentina · 1926–1950</small></a></li>
+          <li><a href="ricerca.html"><strong>Montréal</strong><small>Canada</small></a></li>
+          <li><a href="ricerca.html"><strong>Sydney</strong><small>Australia</small></a></li>
         </ul>
-      </div>
-      <div class="map" aria-hidden="true" data-reveal data-reveal-delay="1">
-        <svg viewBox="0 0 708 500" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <radialGradient id="glow" cx="60%" cy="30%" r="70%"><stop offset="0" stop-color="#174d75"/><stop offset="1" stop-color="#0b1f2e"/></radialGradient>
-            <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.1" fill="#fff" fill-opacity=".09"/></pattern>
-          </defs>
-          <rect width="708" height="500" fill="url(#glow)"/>
-          <rect width="708" height="500" fill="url(#dots)"/>
-          <g fill="none" stroke="#e8b873" stroke-width="1.6" stroke-linecap="round">
-            <path class="route" d="M440 160 Q330 60 220 170"/><path class="route" d="M440 160 Q330 40 230 118"/><path class="route" d="M440 160 Q360 250 280 345"/><path class="route" d="M440 160 Q345 310 250 398"/><path class="route" d="M440 160 Q600 180 640 395"/>
-          </g>
-          <g fill="#fff"><circle cx="220" cy="170" r="5"/><circle cx="230" cy="118" r="5"/><circle cx="280" cy="345" r="5"/><circle cx="250" cy="398" r="5"/><circle cx="640" cy="395" r="5"/></g>
-          <circle cx="440" cy="160" r="22" fill="#c98a2e" fill-opacity=".18"/><circle cx="440" cy="160" r="12" fill="#c98a2e" fill-opacity=".3"/><circle cx="440" cy="160" r="6" fill="#c98a2e"/>
-          <g font-family="Fraunces, Georgia, serif" font-style="italic" font-size="17" fill="#e6eef3">
-            <text x="128" y="196">New York</text><text x="134" y="114">Montréal</text><text x="294" y="352">Santos</text><text x="138" y="422">Buenos Aires</text><text x="584" y="428">Sydney</text>
-          </g>
-          <text x="464" y="166" font-family="Source Sans 3, sans-serif" font-weight="700" font-size="13" letter-spacing="3" fill="#e8b873">GENOVA</text>
-          <text x="28" y="476" font-family="Source Sans 3, sans-serif" font-size="12" letter-spacing="1.5" fill="#fff" fill-opacity=".45">PRINCIPALI ROTTE DELL'EMIGRAZIONE DA GENOVA</text>
-        </svg>
-      </div>
+      </nav>
     </div>
   </section>
 
@@ -186,7 +160,7 @@
     <div class="wrap">
       <div class="feature">
         <div data-reveal>
-          <span class="label">04 · Storia del mese</span>
+          <span class="label">03 · Storia del mese</span>
           <blockquote class="quote">Una madre, tre figli e un sacco sulle spalle.</blockquote>
           <p class="byline">Dalle fotografie di Lewis Hine a Ellis Island</p>
           <p class="lead" style="margin-bottom:36px">Ogni giorno migliaia di famiglie attraversavano le sale di Ellis Island. Ritrova i loro nomi nei registri del CISEI e scopri come ricostruire il viaggio della tua.</p>
@@ -200,19 +174,28 @@
           <figcaption class="caption"><b>Famiglia italiana nella sala bagagli</b>, Ellis Island, 1905 — Lewis Hine</figcaption>
         </figure>
       </div>
-      <div class="cards">
-        <a class="card" href="racconto.html" data-reveal>
-          <div class="photo"><img src="img/porto.jpg" alt="" loading="lazy"></div>
-          <div><small>Monterosso → California</small><h3>Quaranta acri di sudore e felicità</h3></div>
-        </a>
-        <a class="card" href="#" data-reveal data-reveal-delay="1">
-          <div class="photo"><img src="img/attesa.jpg" alt="" loading="lazy"></div>
-          <div><small>Chiavari → San Francisco</small><h3>Due sorelle, un oceano in mezzo</h3></div>
-        </a>
-        <a class="card" href="#" data-reveal data-reveal-delay="2">
-          <div class="photo"><img src="img/stazione.jpg" alt="" loading="lazy"></div>
-          <div><small>Genova → Buenos Aires</small><h3>Che ne è stato di Lorenzo?</h3></div>
-        </a>
+    </div>
+  </section>
+
+  <!-- La nostra storia -->
+  <section class="section section--mist" id="centro">
+    <div class="wrap history">
+      <figure class="framed" data-reveal>
+        <div class="photo"><img src="img/commenda.jpg" alt="La Commenda di San Giovanni di Prè a Genova, sede del CISEI" loading="lazy"></div>
+        <figcaption class="caption"><b>La Commenda di Prè</b>, Genova — sede del CISEI dal 2005</figcaption>
+      </figure>
+      <div data-reveal data-reveal-delay="1">
+        <span class="label">04 · La nostra storia</span>
+        <h2 class="h2">Dal porto di Genova, un centro per la memoria.</h2>
+        <p class="lead">Il CISEI nasce dove milioni di italiani si sono imbarcati: a due passi dal porto, nell'antico ospitale dei pellegrini della Commenda di Prè.</p>
+        <ol class="history__list">
+          <li><b>2001</b><span>L'Autorità Portuale di Genova avvia il progetto di un centro dedicato all'emigrazione italiana.</span></li>
+          <li><b>2004</b><span>Genova Capitale europea della cultura: nasce il comitato promotore.</span></li>
+          <li><b>2005</b><span>Inaugurazione della sede alla Commenda di Prè.</span></li>
+          <li><b>2006</b><span>Costituzione dell'associazione CISEI, con un comitato scientifico universitario.</span></li>
+          <li class="is-now"><b>Oggi</b><span>Oltre 3 milioni di nomi in archivio, in rete con il MEI e l'AEMI.</span></li>
+        </ol>
+        <a class="link" href="#">Scopri il Centro <svg class="icon icon--sm"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
   </section>
