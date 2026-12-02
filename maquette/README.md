@@ -8,6 +8,9 @@ Maquette navigable du nouveau site du CISEI (pas encore le site final).
 | Résultats de recherche | [ricerca.html](ricerca.html) |
 | Fiche d'un émigré | [scheda.html](scheda.html) |
 | Adhésion « Diventa Amico » | [adesione.html](adesione.html) |
+| Récit d'un migrant | [racconto.html](racconto.html) |
+
+Le logo est celui du site actuel, redessiné en vectoriel d'après l'en-tête du site ([img/logo-cisei.svg](img/logo-cisei.svg)). Le fichier original reste à demander à l'association.
 
 Toutes les pages s'adaptent au mobile. Les noms, chiffres et documents des pages de recherche et de fiche sont des **données d'exemple**.
 

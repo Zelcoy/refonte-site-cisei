@@ -8,6 +8,19 @@
     window.addEventListener('scroll', onScroll, { passive: true });
   }
 
+  // Barre de progression de lecture (page récit)
+  const progress = document.querySelector('.progress');
+  const article = document.querySelector('.article');
+  if (progress && article) {
+    const update = () => {
+      const r = article.getBoundingClientRect();
+      const ratio = Math.min(1, Math.max(0, -r.top / (r.height - window.innerHeight)));
+      progress.style.transform = `scaleX(${ratio})`;
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+  }
+
   // Boutons qui ouvrent / ferment un panneau (menu mobile, filtres)
   document.querySelectorAll('[aria-controls]').forEach((btn) => {
     const target = document.getElementById(btn.getAttribute('aria-controls'));

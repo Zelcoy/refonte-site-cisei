@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="30 40 410 545">
+<path fill="#D2322A" d="M249.2 186.3A140 140 0 1 0 122.6 434.8L154.5 363.0A68 68 0 1 1 223.7 247.9Z"/>
+<circle cx="168" cy="105" r="57" fill="currentColor"/>
+<path fill="currentColor" fill-rule="evenodd" d="M115 456a118 118 0 1 0 236 0a118 118 0 1 0 -236 0ZM189 460a50 50 0 1 1 100 0a50 50 0 1 1 -100 0Z"/>
+<path fill="currentColor" d="M165 268L257 268Q346 342 351 456L301 456Q296 383 228 339Z"/>
+<text x="257" y="214" transform="rotate(51 257 214)" font-family="Times New Roman, Times, serif" font-size="68" letter-spacing="13" fill="currentColor">CISEI</text>
+</svg>
