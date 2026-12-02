@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CISEI — Archivio dell'emigrazione italiana</title>
+  <meta name="description" content="Ritrova gli antenati partiti dall'Italia: oltre 3 milioni di nomi nei registri di imbarco e di arrivo, dal porto di Genova al mondo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;1,300&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Vai al contenuto</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="CISEI, home">CISEI</a>
+    <button class="menu-btn" aria-controls="nav" aria-expanded="false" aria-label="Menu">&#9776;</button>
+    <nav class="nav" id="nav" aria-label="Principale">
+      <a href="ricerca.html">Archivio</a>
+      <a href="#storie">Storie</a>
+      <a href="#rotte">Rotte</a>
+      <a href="#">Il Centro</a>
+      <a href="#">Pubblicazioni</a>
+      <span class="lang">IT · <a href="#">EN</a></span>
+      <a class="btn btn--ghost" href="#amici">Diventa Amico</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero__bg photo"><img src="img/santos.jpg" alt="Migranti italiani affollano il ponte di un piroscafo nel porto di Santos, 1907"></div>
+    <div class="wrap hero__content">
+      <p class="eyebrow">Archivio dell'emigrazione italiana · Genova</p>
+      <h1 class="serif">Partirono in milioni.<em>Ritrova il tuo.</em></h1>
+      <form class="search" action="ricerca.html" role="search">
+        <div class="search__field">
+          <label for="q-cognome">Cognome</label>
+          <input id="q-cognome" name="cognome" placeholder="Rossi, Canepa, Parodi…" autocomplete="family-name">
+        </div>
+        <div class="search__field">
+          <label for="q-dest">Partito verso</label>
+          <select id="q-dest" name="dest">
+            <option>Ovunque</option><option>Stati Uniti</option><option>Argentina</option><option>Brasile</option><option>Canada</option><option>Australia</option>
+          </select>
+        </div>
+        <button class="btn btn--ochre" type="submit">Cerca nell'archivio →</button>
+      </form>
+      <div class="hero__meta">
+        <span>3.000.000+ nomi · ricerca gratuita</span>
+        <p class="caption">Migranti italiani sbarcano a Santos dal piroscafo Rio Amazonas, 1907</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Archivio -->
+  <section class="section">
+    <div class="wrap split">
+      <figure style="margin:0">
+        <div class="photo" style="aspect-ratio:500/690"><img src="img/ritratto.jpg" alt="Ritratto di una donna italiana con il fazzoletto in testa, Ellis Island" loading="lazy"></div>
+        <figcaption class="caption">Immigrata italiana a Ellis Island, inizio Novecento</figcaption>
+      </figure>
+      <div>
+        <p class="eyebrow eyebrow--muted">L'archivio</p>
+        <h2 class="serif">Dietro ogni nome c'è un volto, una valigia, un porto.</h2>
+        <p class="lead">Il CISEI conserva i registri di imbarco e di arrivo di milioni di italiani partiti tra il 1820 e il 1950: da Genova verso New York, Santos, Buenos Aires, Montréal e Sydney.</p>
+        <div class="figures">
+          <div><strong>3M+</strong><span>nomi</span></div>
+          <div><strong>130</strong><span>anni di partenze</span></div>
+          <div><strong>5</strong><span>paesi di arrivo</span></div>
+        </div>
+        <a class="link" href="#">Come cercare un antenato →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Il viaggio -->
+  <section class="section section--deep">
+    <div class="wrap">
+      <div class="acts-head">
+        <h2 class="serif">Il viaggio,<br>in tre atti.</h2>
+        <p>Ogni scheda dell'archivio ricostruisce una tappa di questo percorso: la partenza da Genova, l'attesa, il nuovo inizio.</p>
+      </div>
+      <div class="acts">
+        <article class="act">
+          <div class="photo"><img src="img/porto.jpg" alt="Cartolina del porto di Genova con piroscafi ormeggiati, 1900" loading="lazy"></div>
+          <div class="act__text"><span class="act__num">I</span><div><h3>La partenza</h3><p>Il porto di Genova, cartolina del 1900</p></div></div>
+        </article>
+        <article class="act">
+          <div class="photo"><img src="img/attesa.jpg" alt="Gruppo di immigrati italiani in attesa a Ellis Island" loading="lazy"></div>
+          <div class="act__text"><span class="act__num">II</span><div><h3>L'attesa</h3><p>Italiani a Ellis Island, Lewis Hine, 1908</p></div></div>
+        </article>
+        <article class="act">
+          <div class="photo"><img src="img/stazione.jpg" alt="Italiani nella sala d'attesa della ferrovia, Ellis Island" loading="lazy"></div>
+          <div class="act__text"><span class="act__num">III</span><div><h3>Il nuovo inizio</h3><p>Sala d'attesa della ferrovia, Ellis Island, 1905</p></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rotte -->
+  <section class="section section--cool" id="rotte">
+    <div class="wrap routes">
+      <div>
+        <p class="eyebrow eyebrow--muted">Le rotte</p>
+        <h2 class="serif">Dove sono andati?</h2>
+        <p class="lead" style="margin:0">Scegli un porto d'arrivo: registri, storie e comunità italiane di oggi.</p>
+        <ul>
+          <li><a href="ricerca.html"><span><strong>New York</strong><small>Stati Uniti · 1820–1912</small></span><span class="arrow">→</span></a></li>
+          <li><a href="ricerca.html"><span><strong>Santos</strong><small>Brasile · 1888–1912</small></span><span class="arrow">→</span></a></li>
+          <li><a href="ricerca.html"><span><strong>Buenos Aires</strong><small>Argentina · 1926–1950</small></span><span class="arrow">→</span></a></li>
+        </ul>
+      </div>
+      <div class="map" aria-hidden="true">
+        <svg viewBox="0 0 708 480" xmlns="http://www.w3.org/2000/svg">
+          <rect width="708" height="480" fill="#0E3B5C"/>
+          <g stroke="#fff" stroke-opacity=".07">
+            <path d="M52 0V480M104 0V480M156 0V480M208 0V480M260 0V480M312 0V480M364 0V480M416 0V480M468 0V480M520 0V480M572 0V480M624 0V480M676 0V480M0 52H708M0 104H708M0 156H708M0 208H708M0 260H708M0 312H708M0 364H708M0 416H708M0 468H708"/>
+          </g>
+          <g fill="none" stroke="#C98A2E" stroke-width="1.6" stroke-dasharray="4 6">
+            <path d="M430 150 Q320 60 215 160"/><path d="M430 150 Q320 40 225 112"/><path d="M430 150 Q350 240 275 335"/><path d="M430 150 Q340 300 250 385"/><path d="M430 150 Q590 170 640 385"/>
+          </g>
+          <g fill="#fff"><circle cx="215" cy="160" r="5"/><circle cx="225" cy="112" r="5"/><circle cx="275" cy="335" r="5"/><circle cx="250" cy="385" r="5"/><circle cx="640" cy="385" r="5"/></g>
+          <circle cx="430" cy="150" r="18" fill="#C98A2E" fill-opacity=".25"/><circle cx="430" cy="150" r="7" fill="#C98A2E"/>
+          <g font-family="Fraunces, serif" font-style="italic" font-size="16" fill="#E6EEF3">
+            <text x="128" y="186">New York</text><text x="132" y="110">Montréal</text><text x="290" y="340">Santos</text><text x="140" y="406">Buenos Aires</text><text x="588" y="418">Sydney</text>
+          </g>
+          <text x="450" y="155" font-family="Source Sans 3, sans-serif" font-weight="700" font-size="13" letter-spacing="2" fill="#C98A2E">GENOVA</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Storia del mese -->
+  <section class="section" id="storie">
+    <div class="wrap">
+      <div class="split split--reverse">
+        <div>
+          <p class="eyebrow eyebrow--muted">Storia del mese</p>
+          <h2 class="serif story-quote">“Una madre, tre figli e un sacco sulle spalle.”</h2>
+          <p class="lead">Le fotografie di Lewis Hine a Ellis Island raccontano l'arrivo di migliaia di famiglie. Ritrova i loro nomi nei registri del CISEI e scopri come ricostruire il viaggio della tua.</p>
+          <div class="actions"><a class="btn btn--blue" href="#">Leggi la storia →</a><a class="link" href="#">Racconta la tua</a></div>
+        </div>
+        <figure class="story-photo" style="margin:0">
+          <div class="photo" style="aspect-ratio:520/720"><img src="img/famiglia.jpg" alt="Madre italiana con tre bambini e un ragazzo con un sacco sulle spalle, sala bagagli di Ellis Island" loading="lazy"></div>
+          <figcaption class="caption">Famiglia italiana nella sala bagagli, Ellis Island, 1905 — Lewis Hine</figcaption>
+        </figure>
+      </div>
+      <div class="more">
+        <a href="scheda.html"><div class="photo"><img src="img/gruppo.jpg" alt="" loading="lazy"></div><span><small>Genova → California</small><strong>Quaranta acri di sudore e felicità</strong></span></a>
+        <a href="#"><div class="photo"><img src="img/attesa.jpg" alt="" loading="lazy"></div><span><small>Chiavari → San Francisco</small><strong>Due sorelle, un oceano in mezzo</strong></span></a>
+        <a href="#"><div class="photo"><img src="img/stazione.jpg" alt="" loading="lazy"></div><span><small>Genova → Buenos Aires</small><strong>Che ne è stato di Lorenzo?</strong></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Amici -->
+  <section class="amici" id="amici">
+    <div class="amici__bg photo"><img src="img/porto.jpg" alt="" loading="lazy"></div>
+    <div class="wrap">
+      <p class="eyebrow">Amici del CISEI</p>
+      <h2 class="serif">Aiutaci a non perdere un solo nome.</h2>
+      <p class="lead">Mezzo milione di dati aspetta ancora di essere digitalizzato. Con la tua adesione accedi alle schede complete e sostieni il lavoro del Centro.</p>
+      <div class="tiers">
+        <a class="tier" href="#"><small>Volontario</small><strong>Gratuito</strong><span>Trascrivi i registri</span></a>
+        <a class="tier tier--hi" href="#"><small>Amico</small><strong>15 € / anno</strong><span>Schede complete · Passaporto CISEI</span></a>
+        <a class="tier" href="#"><small>Sostenitore</small><strong>50 € / anno</strong><span>Attestato · Aiuto alla ricerca</span></a>
+      </div>
+    </div>
+    <p class="caption">Il porto di Genova, 1900</p>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="section section--gray">
+    <div class="wrap newsletter">
+      <h2 class="serif">Una lettera al mese<br>dal porto di Genova.</h2>
+      <form onsubmit="return false">
+        <label class="skip" for="nl-email">Email</label>
+        <input id="nl-email" type="email" placeholder="La tua email" autocomplete="email">
+        <button type="submit">Iscriviti →</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="logo" href="index.html">CISEI</a>
+        <p style="margin:0">Centro Internazionale Studi Emigrazione Italiana<br>Commenda di Prè · Piazza della Commenda, 16126 Genova</p>
+      </div>
+      <div><h3>Esplora</h3><ul><li><a href="ricerca.html">Archivio</a></li><li><a href="#">Storie</a></li><li><a href="#">Rotte</a></li><li><a href="#">Pubblicazioni</a></li></ul></div>
+      <div><h3>Il Centro</h3><ul><li><a href="#">Chi siamo</a></li><li><a href="#">Staff</a></li><li><a href="#">Partner</a></li><li><a href="#">Contatti</a></li></ul></div>
+      <div><h3>Info</h3><ul><li><a href="#">Trasparenza</a></li><li><a href="#">Privacy</a></li><li><a href="#">Cookie</a></li><li><a href="#">Accessibilità</a></li></ul></div>
+    </div>
+    <p class="legal">© 2026 CISEI · Maquette — fotografie di pubblico dominio (Wikimedia Commons: Lewis Hine, NYPL, LACMA, DPLA)</p>
+  </div>
+</footer>
+<script src="js/menu.js"></script>
+</body>
+</html>

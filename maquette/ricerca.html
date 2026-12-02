@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ricerca «Canepa» — Archivio CISEI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;1,300&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Vai al contenuto</a>
+
+<div class="page-head">
+  <header class="site-header site-header--solid">
+    <div class="wrap">
+      <a class="logo" href="index.html" aria-label="CISEI, home">CISEI</a>
+      <button class="menu-btn" aria-controls="nav" aria-expanded="false" aria-label="Menu">&#9776;</button>
+      <nav class="nav" id="nav" aria-label="Principale">
+        <a href="ricerca.html" aria-current="page">Archivio</a>
+        <a href="index.html#storie">Storie</a>
+        <a href="index.html#rotte">Rotte</a>
+        <a href="#">Il Centro</a>
+        <a href="#">Pubblicazioni</a>
+        <a class="btn btn--ghost" href="#">Accedi</a>
+      </nav>
+    </div>
+  </header>
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">Home</a> / Archivio / Ricerca</p>
+    <form class="search" role="search">
+      <div class="search__field"><label for="r-cognome">Cognome</label><input id="r-cognome" value="Canepa"></div>
+      <div class="search__field"><label for="r-nome">Nome</label><input id="r-nome" placeholder="Tutti"></div>
+      <div class="search__field"><label for="r-dest">Partito verso</label><select id="r-dest"><option>Tutte le destinazioni</option><option>Stati Uniti</option><option>Argentina</option><option>Brasile</option></select></div>
+      <div class="search__field"><label for="r-per">Periodo</label><select id="r-per"><option>1820 – 1950</option><option>1880 – 1919</option></select></div>
+      <button class="btn btn--ochre" type="submit">Cerca →</button>
+    </form>
+  </div>
+</div>
+
+<main id="main" class="wrap results">
+  <aside class="filters" aria-label="Filtri">
+    <h2>Filtra</h2>
+    <fieldset>
+      <legend>Destinazione</legend>
+      <label><input type="checkbox" checked><span>Stati Uniti</span><span>62</span></label>
+      <label><input type="checkbox"><span>Argentina</span><span>31</span></label>
+      <label><input type="checkbox"><span>Brasile</span><span>24</span></label>
+      <label><input type="checkbox"><span>Canada</span><span>7</span></label>
+      <label><input type="checkbox"><span>Australia</span><span>4</span></label>
+    </fieldset>
+    <fieldset>
+      <legend>Decennio</legend>
+      <label><input type="checkbox"><span>1880–1889</span><span>18</span></label>
+      <label><input type="checkbox"><span>1890–1899</span><span>27</span></label>
+      <label><input type="checkbox" checked><span>1900–1909</span><span>49</span></label>
+      <label><input type="checkbox"><span>1910–1919</span><span>34</span></label>
+    </fieldset>
+    <fieldset>
+      <legend>Fonte</legend>
+      <label><input type="checkbox"><span>Castle Garden, New York</span><span>62</span></label>
+      <label><input type="checkbox"><span>Memorial do Imigrante</span><span>24</span></label>
+      <label><input type="checkbox"><span>CEMLA, Buenos Aires</span><span>31</span></label>
+      <label><input type="checkbox"><span>Archivio di Stato di Genova</span><span>11</span></label>
+    </fieldset>
+    <div class="tip"><strong>Consiglio</strong>I cognomi venivano spesso trascritti a orecchio. Prova anche: Canepà, Kanepa, Canevari.</div>
+  </aside>
+
+  <section aria-labelledby="res-title">
+    <div class="results__head">
+      <div>
+        <h1 class="serif" id="res-title">128 persone trovate per «Canepa»</h1>
+        <p><span class="tag-example">Dati di esempio</span> · Filtri attivi: Stati Uniti, 1900–1909</p>
+      </div>
+      <label class="link">Ordina: <select style="border:0;font-weight:700;color:var(--blue);background:none"><option>anno di partenza</option><option>nome</option></select></label>
+    </div>
+
+    <table class="table">
+      <thead><tr><th>Nome</th><th>Età</th><th>Comune d'origine</th><th>Nave</th><th>Rotta</th><th>Anno</th><th><span class="skip">Azione</span></th></tr></thead>
+      <tbody>
+        <tr><td><a href="scheda.html">Canepa, Giuseppe Davide</a></td><td>24</td><td>Monterosso al Mare</td><td>Kaiser Wilhelm II</td><td>Genova → New York</td><td>1902</td><td><a href="scheda.html">Scheda →</a></td></tr>
+        <tr><td><a href="#">Canepa, Maria</a></td><td>19</td><td>Monterosso al Mare</td><td>Kaiser Wilhelm II</td><td>Genova → New York</td><td>1902</td><td><a href="#">Scheda →</a></td></tr>
+        <tr><td><a href="#">Canepa, Luigi</a></td><td>31</td><td>Rapallo</td><td>Prinzess Irene</td><td>Genova → New York</td><td>1904</td><td><a href="#">Scheda →</a></td></tr>
+      </tbody>
+    </table>
+
+    <div class="lock">
+      <div>
+        <small>🔒 La scheda completa è riservata agli Amici del CISEI</small>
+        <p>Data di nascita, professione, compagni di viaggio, documento originale: tutto il viaggio dei tuoi antenati.</p>
+      </div>
+      <a class="btn btn--ochre" href="index.html#amici">Diventa Amico · 15 €</a>
+    </div>
+
+    <table class="table">
+      <tbody>
+        <tr><td><a href="#">Canepa, Angela</a></td><td>8</td><td>Rapallo</td><td>Prinzess Irene</td><td>Genova → New York</td><td>1904</td><td><a href="#">Scheda →</a></td></tr>
+        <tr><td><a href="#">Canepa, Giovanni Battista</a></td><td>42</td><td>Sestri Levante</td><td>Lombardia</td><td>Genova → New York</td><td>1906</td><td><a href="#">Scheda →</a></td></tr>
+        <tr><td><a href="#">Canepa, Caterina</a></td><td>27</td><td>Lavagna</td><td>Duca degli Abruzzi</td><td>Genova → New York</td><td>1908</td><td><a href="#">Scheda →</a></td></tr>
+      </tbody>
+    </table>
+
+    <nav class="pager" aria-label="Pagine">
+      <a href="#" aria-label="Precedente">←</a><a href="#" aria-current="page">1</a><a href="#">2</a><a href="#">3</a><a href="#">…</a><a href="#">22</a><a href="#" aria-label="Successiva">→</a>
+    </nav>
+  </section>
+</main>
+
+<footer class="site-footer" style="padding-block:32px">
+  <div class="wrap" style="display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap">
+    <span>CISEI · Centro Internazionale Studi Emigrazione Italiana · Genova</span>
+    <span>Trasparenza · Privacy · Accessibilità</span>
+  </div>
+</footer>
+<script src="js/menu.js"></script>
+</body>
+</html>
