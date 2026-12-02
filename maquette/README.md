@@ -7,6 +7,7 @@ Maquette navigable du nouveau site du CISEI (pas encore le site final).
 | Accueil | [index.html](index.html) |
 | Résultats de recherche | [ricerca.html](ricerca.html) |
 | Fiche d'un émigré | [scheda.html](scheda.html) |
+| Adhésion « Diventa Amico » | [adesione.html](adesione.html) |
 
 Toutes les pages s'adaptent au mobile. Les noms, chiffres et documents des pages de recherche et de fiche sont des **données d'exemple**.
 
