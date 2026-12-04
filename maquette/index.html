@@ -9,6 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="alternate" hreflang="it" href="index.html">
+  <link rel="alternate" hreflang="fr" href="fr/index.html">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -36,7 +38,7 @@
       <nav aria-label="Servizi">
         <a href="#"><svg class="icon icon--sm" style="display:inline;vertical-align:-3px"><use href="#i-access"/></svg> Accessibilità</a>
         <a href="#">Contatti</a>
-        <span class="lang"><a href="#" aria-current="true">IT</a> · <a href="#">EN</a> · <a href="#">DE</a> · <a href="#">PT</a></span>
+        <span class="lang"><a href="#" aria-current="true" lang="it">IT</a> · <a href="fr/index.html" lang="fr" hreflang="fr">FR</a></span>
         <a href="#">Accedi</a>
       </nav>
     </div>
@@ -66,8 +68,8 @@
     <div class="hero__media photo"><img src="img/santos.jpg" alt="Migranti italiani affollano il ponte di un piroscafo nel porto di Santos, 1907" fetchpriority="high"><span class="grain"></span></div>
     <div class="wrap hero__inner">
       <span class="label label--light">Archivio dell'emigrazione italiana · 1820 — 1950</span>
-      <h1 class="display">Partirono in milioni. <em>Ritrova il tuo.</em></h1>
-      <p class="hero__intro">Cerca un antenato nei registri di imbarco e di arrivo conservati dal CISEI, dal porto di Genova alle Americhe.</p>
+      <h1 class="display">Partirono a milioni. <em>Ogni nome è una storia.</em></h1>
+      <p class="hero__intro">Cerca un antenato nei registri di imbarco e di arrivo raccolti dal CISEI, dal porto di Genova alle Americhe.</p>
       <form class="search" action="ricerca.html" role="search">
         <div class="search__field">
           <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
@@ -83,7 +85,6 @@
         </div>
         <button class="btn btn--primary" type="submit">Cerca <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
       </form>
-      <p class="hero__hints">Più cercati: <a href="ricerca.html">Rossi</a><a href="ricerca.html">Parodi</a><a href="ricerca.html">Canepa</a><a href="ricerca.html">Ferrari</a><a href="ricerca.html">Costa</a></p>
     </div>
     <div class="hero__foot">
       <div class="wrap">
@@ -101,7 +102,7 @@
   <section class="section">
     <div class="wrap archive">
       <figure class="framed" data-reveal>
-        <div class="photo"><img src="img/ritratto.jpg" alt="Ritratto di una donna italiana anziana con il fazzoletto in testa, Ellis Island" loading="lazy"></div>
+        <div class="photo"><img src="img/ritratto.jpg" alt="Ritratto di un'anziana donna italiana con il fazzoletto in testa, Ellis Island" loading="lazy"></div>
         <figcaption class="caption"><b>Immigrata italiana a Ellis Island</b>, inizio Novecento</figcaption>
       </figure>
       <div data-reveal data-reveal-delay="1">
@@ -171,7 +172,7 @@
           <li><b>2004</b><span>Genova Capitale europea della cultura: nasce il comitato promotore.</span></li>
           <li><b>2005</b><span>Inaugurazione della sede alla Commenda di Prè.</span></li>
           <li><b>2006</b><span>Costituzione dell'associazione CISEI, con un comitato scientifico universitario.</span></li>
-          <li class="is-now"><b>Oggi</b><span>Oltre 3 milioni di nomi in archivio, in rete con il MEI e l'AEMI.</span></li>
+          <li class="is-now"><b>Oggi</b><span>Oltre 3 milioni di nomi in archivio. Il CISEI collabora con il Museo Nazionale dell'Emigrazione Italiana (MEI) ed è membro dell'AEMI (Association of European Migration Institutions).</span></li>
         </ol>
         <a class="link" href="#">Scopri il Centro <svg class="icon icon--sm"><use href="#i-arrow"/></svg></a>
       </div>
@@ -181,7 +182,7 @@
   <!-- Partenaires -->
   <section class="partners" aria-label="Partner">
     <div class="wrap">
-      <span class="label label--plain">In rete con</span>
+      <span class="label label--plain">I nostri partner</span>
       <ul>
         <li>Porto di Genova</li><li>Regione Liguria</li><li>Comune di Genova</li><li>Università di Genova</li><li>MEI</li><li>AEMI</li>
       </ul>
@@ -203,7 +204,7 @@
         <div class="tier" data-reveal>
           <h3>Volontario</h3>
           <p class="price">Gratuito</p>
-          <ul><li><svg class="icon icon--sm"><use href="#i-check"/></svg>Trascrivi i registri d'imbarco</li><li><svg class="icon icon--sm"><use href="#i-check"/></svg>Partecipa ai progetti del Centro</li><li><svg class="icon icon--sm"><use href="#i-check"/></svg>Newsletter mensile</li></ul>
+          <ul><li><svg class="icon icon--sm"><use href="#i-check"/></svg>Trascrivi i registri d'imbarco</li><li><svg class="icon icon--sm"><use href="#i-check"/></svg>Partecipa ai progetti del Centro</li><li><svg class="icon icon--sm"><use href="#i-check"/></svg>Lettera mensile</li></ul>
           <a class="btn btn--ghost" href="adesione.html#volontari">Candidati</a>
         </div>
         <div class="tier tier--featured" data-reveal data-reveal-delay="1">
@@ -216,7 +217,7 @@
         <div class="tier" data-reveal data-reveal-delay="2">
           <h3>Sostenitore</h3>
           <p class="price">50 € <span>/ anno</span></p>
-          <ul><li><svg class="icon icon--sm"><use href="#i-check"/></svg>Tutti i vantaggi dell'Amico</li><li><svg class="icon icon--sm"><use href="#i-check"/></svg>Attestato di sostenitore</li><li><svg class="icon icon--sm"><use href="#i-check"/></svg>Aiuto personalizzato alla ricerca</li></ul>
+          <ul><li><svg class="icon icon--sm"><use href="#i-check"/></svg>Tutti i vantaggi della formula Amico</li><li><svg class="icon icon--sm"><use href="#i-check"/></svg>Attestato di Sostenitore</li><li><svg class="icon icon--sm"><use href="#i-check"/></svg>Assistenza personalizzata nella ricerca</li></ul>
           <a class="btn btn--ghost" href="adesione.html#formule">Sostieni il CISEI</a>
         </div>
       </div>
@@ -235,7 +236,7 @@
           <input id="nl-email" type="email" placeholder="La tua email" autocomplete="email">
           <button class="btn btn--primary btn--sm" type="submit">Iscriviti</button>
         </form>
-        <small>Nuovi registri, storie ritrovate ed eventi. Nessuno spam, disiscrizione in un clic.</small>
+        <small>Nuovi registri, storie ritrovate ed eventi. Niente spam: puoi cancellarti con un clic.</small>
       </div>
     </div>
   </div>
@@ -254,7 +255,7 @@
     <div><h3>Informazioni</h3><ul><li><a href="#">Trasparenza</a></li><li><a href="#">Privacy</a></li><li><a href="#">Cookie</a></li><li><a href="#">Accessibilità</a></li></ul></div>
   </div>
   <div class="footer-bottom">
-    <div class="wrap"><span>© 2026 CISEI — Centro Internazionale Studi Emigrazione Italiana</span><span>Maquette · Fotografie di pubblico dominio (Wikimedia Commons)</span></div>
+    <div class="wrap"><span>© 2026 CISEI — Centro Internazionale Studi Emigrazione Italiana</span><span>Maquette · Fotografie in pubblico dominio (Wikimedia Commons)</span></div>
   </div>
 </footer>
 <script src="js/menu.js"></script>

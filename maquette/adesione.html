@@ -9,6 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="alternate" hreflang="it" href="adesione.html">
+  <link rel="alternate" hreflang="fr" href="fr/adesione.html">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/adesione.css">
 </head>
@@ -46,7 +48,7 @@
       <nav aria-label="Servizi">
         <a href="#"><svg class="icon icon--sm" style="display:inline;vertical-align:-3px"><use href="#i-access"/></svg> Accessibilità</a>
         <a href="#">Contatti</a>
-        <span class="lang"><a href="#" aria-current="true">IT</a> · <a href="#">EN</a> · <a href="#">DE</a> · <a href="#">PT</a></span>
+        <span class="lang"><a href="#" aria-current="true" lang="it">IT</a> · <a href="fr/adesione.html" lang="fr" hreflang="fr">FR</a></span>
         <a href="#">Accedi</a>
       </nav>
     </div>
@@ -74,14 +76,14 @@
       <nav class="crumbs" aria-label="Percorso"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Diventa Amico</span></nav>
       <div class="join-top__text">
         <span class="label label--light">Amici del CISEI</span>
-        <h1 class="display">Custodisci la memoria. <em>Ritrova la tua.</em></h1>
+        <h1 class="display">Custodisci la memoria. <em>Sostieni l'archivio.</em></h1>
         <p class="lead">Con l'adesione accedi alle schede complete dell'archivio e aiuti il Centro a digitalizzare il mezzo milione di dati che aspetta ancora di essere salvato.</p>
         <div class="actions">
           <a class="btn btn--primary" href="#aderisci">Aderisci da 15 € l'anno <svg class="icon"><use href="#i-arrow"/></svg></a>
           <a class="link link--light" href="#formule">Confronta le formule</a>
         </div>
         <ul class="checks">
-          <li><svg class="icon icon--sm"><use href="#i-check"/></svg>Attiva in pochi minuti</li>
+          <li><svg class="icon icon--sm"><use href="#i-check"/></svg>Attivazione in pochi minuti</li>
           <li><svg class="icon icon--sm"><use href="#i-check"/></svg>Pagamento sicuro</li>
           <li><svg class="icon icon--sm"><use href="#i-check"/></svg>Nessun rinnovo automatico</li>
         </ul>
@@ -129,7 +131,7 @@
           <div class="plan" data-reveal>
             <h3>Volontario</h3>
             <p class="price">Gratuito</p>
-            <p>Per chi vuole dare tempo invece che denaro.</p>
+            <p>Per chi preferisce donare il proprio tempo.</p>
             <ul>
               <li><svg class="icon icon--sm"><use href="#i-check"/></svg>Trascrizione dei registri online</li>
               <li><svg class="icon icon--sm"><use href="#i-check"/></svg>Lettera mensile</li>
@@ -154,10 +156,10 @@
           <div class="plan" data-reveal data-reveal-delay="2">
             <h3>Sostenitore</h3>
             <p class="price">50 € <span>/ anno</span></p>
-            <p>Per chi vuole un accompagnamento nella ricerca.</p>
+            <p>Per chi desidera essere seguito nella ricerca.</p>
             <ul>
-              <li><svg class="icon icon--sm"><use href="#i-check"/></svg>Tutti i vantaggi dell'Amico</li>
-              <li><svg class="icon icon--sm"><use href="#i-check"/></svg>Aiuto personalizzato alla ricerca</li>
+              <li><svg class="icon icon--sm"><use href="#i-check"/></svg>Tutti i vantaggi della formula Amico</li>
+              <li><svg class="icon icon--sm"><use href="#i-check"/></svg>Assistenza personalizzata nella ricerca</li>
               <li><svg class="icon icon--sm"><use href="#i-check"/></svg>Attestato di Sostenitore</li>
               <li><svg class="icon icon--sm"><use href="#i-check"/></svg>Nome nell'albo dei Sostenitori</li>
             </ul>
@@ -189,7 +191,7 @@
               <legend>1. Scegli la formula</legend>
               <div class="choice">
                 <label><input type="radio" name="plan" checked><span><strong>Amico</strong><small>Schede complete, passaporto, eventi</small></span><b>15 €</b></label>
-                <label><input type="radio" name="plan"><span><strong>Sostenitore</strong><small>Più aiuto alla ricerca e attestato</small></span><b>50 €</b></label>
+                <label><input type="radio" name="plan"><span><strong>Sostenitore</strong><small>In più: assistenza nella ricerca e attestato</small></span><b>50 €</b></label>
                 <label><input type="radio" name="plan"><span><strong>Importo libero</strong><small>Sostieni il Centro con una donazione</small></span><b>da 20 €</b></label>
               </div>
             </fieldset>
@@ -199,7 +201,7 @@
               <div class="grid2">
                 <div class="field"><label for="f-nome">Nome</label><input id="f-nome" autocomplete="given-name"></div>
                 <div class="field"><label for="f-cognome">Cognome</label><input id="f-cognome" autocomplete="family-name"></div>
-                <div class="field field--full"><label for="f-email">Email</label><input id="f-email" type="email" autocomplete="email"><small>Riceverai qui la conferma e l'accesso alle schede.</small></div>
+                <div class="field field--full"><label for="f-email">Email</label><input id="f-email" type="email" autocomplete="email"><small>A questo indirizzo riceverai la conferma e l'accesso alle schede.</small></div>
                 <div class="field"><label for="f-paese">Paese di residenza</label><select id="f-paese" autocomplete="country-name"><option>Italia</option><option>Argentina</option><option>Brasile</option><option>Stati Uniti</option><option>Francia</option><option>Altro</option></select></div>
                 <div class="field"><label for="f-cerca">Cognome che stai cercando <span style="font-weight:400;color:var(--muted)">(facoltativo)</span></label><input id="f-cerca" placeholder="Es. Canepa"></div>
               </div>
@@ -215,7 +217,7 @@
             </fieldset>
 
             <div class="consent">
-              <label><input type="checkbox"><span>Ho letto l'<a href="#">informativa sulla privacy</a> e accetto il trattamento dei miei dati per la gestione dell'adesione.</span></label>
+              <label><input type="checkbox"><span>Ho letto l'<a href="#">informativa sulla privacy</a> e acconsento al trattamento dei miei dati personali per la gestione dell'adesione.</span></label>
               <label><input type="checkbox"><span>Desidero ricevere la lettera mensile del CISEI (facoltativo).</span></label>
             </div>
 
@@ -252,10 +254,9 @@
         </div>
         <div data-reveal data-reveal-delay="1">
           <details open><summary>La ricerca nell'archivio è gratuita? <svg class="icon"><use href="#i-plus"/></svg></summary><p>Sì. Chiunque può cercare un nome e vedere i dati principali. L'adesione dà accesso alla scheda completa e al documento originale.</p></details>
-          <details><summary>Quando posso consultare le schede complete? <svg class="icon"><use href="#i-plus"/></svg></summary><p>Subito dopo il pagamento: ricevi un'email per attivare il tuo spazio personale con le stesse credenziali.</p></details>
+          <details><summary>Quando posso consultare le schede complete? <svg class="icon"><use href="#i-plus"/></svg></summary><p>Subito dopo il pagamento: riceverai un'email con il link per attivare il tuo spazio personale.</p></details>
           <details><summary>L'adesione si rinnova da sola? <svg class="icon"><use href="#i-plus"/></svg></summary><p>No. Un mese prima della scadenza ti inviamo un promemoria e decidi tu se rinnovare.</p></details>
-          <details><summary>Posso regalare l'adesione? <svg class="icon"><use href="#i-plus"/></svg></summary><p>Sì, indica nel modulo i dati della persona a cui vuoi regalarla: riceverà il passaporto e l'accesso a suo nome.</p></details>
-          <details><summary>Ricevo una ricevuta? <svg class="icon"><use href="#i-plus"/></svg></summary><p>Sì, una ricevuta viene inviata per email dopo ogni pagamento. Le eventuali agevolazioni fiscali sono da verificare con il Centro.</p></details>
+          <details><summary>Viene rilasciata una ricevuta? <svg class="icon"><use href="#i-plus"/></svg></summary><p>Sì, la ricevuta viene inviata per email dopo ogni pagamento. Per eventuali agevolazioni fiscali, rivolgiti al Centro.</p></details>
         </div>
       </div>
     </section>
@@ -293,7 +294,7 @@
     <div><h3>Informazioni</h3><ul><li><a href="#">Trasparenza</a></li><li><a href="#">Privacy</a></li><li><a href="#">Cookie</a></li><li><a href="#">Accessibilità</a></li></ul></div>
   </div>
   <div class="footer-bottom">
-    <div class="wrap"><span>© 2026 CISEI — Centro Internazionale Studi Emigrazione Italiana</span><span>Maquette · Fotografie di pubblico dominio (Wikimedia Commons)</span></div>
+    <div class="wrap"><span>© 2026 CISEI — Centro Internazionale Studi Emigrazione Italiana</span><span>Maquette · Fotografie in pubblico dominio (Wikimedia Commons)</span></div>
   </div>
 </footer>
 <script src="js/menu.js"></script>
