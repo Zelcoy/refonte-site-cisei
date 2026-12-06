@@ -47,6 +47,15 @@
     setTimeout(showAll, 2500);
   }
 
+  // Formulaires : pas d'envoi réel dans la maquette, on suit seulement le lien de destination
+  document.querySelectorAll('form').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const target = form.getAttribute('action');
+      if (target) window.location.href = target;
+    });
+  });
+
   // Copier la citation (fiche)
   document.querySelectorAll('[data-copy]').forEach((btn) => {
     btn.addEventListener('click', async () => {
