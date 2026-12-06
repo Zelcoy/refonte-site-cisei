@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css?v=4">
-  <link rel="stylesheet" href="../css/adesione.css?v=4">
+  <link rel="stylesheet" href="../css/style.css?v=5">
+  <link rel="stylesheet" href="../css/adesione.css?v=5">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -47,8 +47,8 @@
     <div class="wrap">
       <span>Centro Internazionale Studi Emigrazione Italiana · Gênes</span>
       <nav aria-label="Services">
-        <a href="#"><svg class="icon icon--sm" style="display:inline;vertical-align:-3px"><use href="#i-access"/></svg> Accessibilité</a>
-        <a href="#">Contact</a>
+        <a href="note-legali.html#accessibilita"><svg class="icon icon--sm" style="display:inline;vertical-align:-3px"><use href="#i-access"/></svg> Accessibilité</a>
+        <a href="contatti.html">Contact</a>
         <span class="lang"><a href="../adesione.html" lang="it" hreflang="it">IT</a> · <a href="#" aria-current="true" lang="fr">FR</a></span>
         <a href="#">Se connecter</a>
       </nav>
@@ -60,10 +60,11 @@
       <button class="menu-btn" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg class="icon icon--lg"><use data-toggle href="#i-menu"/></svg></button>
       <nav class="nav" id="nav" aria-label="Navigation principale">
         <a href="ricerca.html">Archives</a>
-        <a href="racconto.html">Récits</a>
-        <a href="index.html#rotte">Itinéraires</a>
-        <a href="#">Le Centre</a>
-        <a href="#">Publications</a>
+        <a href="storie.html">Récits</a>
+        <a href="centro.html">Le Centre</a>
+        <a href="attivita.html">Activités</a>
+        <a href="pubblicazioni.html">Publications</a>
+        <a href="contatti.html">Contact</a>
         <a class="btn btn--primary btn--sm" href="adesione.html" aria-current="page">Devenez Ami</a>
       </nav>
     </div>
@@ -74,7 +75,7 @@
   <!-- Intro -->
   <section class="join-top">
     <div class="wrap">
-      <nav class="crumbs" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span><span>Devenir Ami</span></nav>
+      <nav class="crumbs" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span><span>Devenez Ami</span></nav>
       <div class="join-top__text">
         <span class="label label--light">Amis du CISEI</span>
         <h1 class="display">Préservez la mémoire. <em>Soutenez les archives.</em></h1>
@@ -126,45 +127,42 @@
             <span class="label">Les formules</span>
             <h2 class="h2">Choisissez votre façon de participer.</h2>
           </div>
-          <p>Trois façons de soutenir le CISEI, du bénévolat à la formule Bienfaiteur. Vous pouvez changer de formule à chaque renouvellement.</p>
+          <p>Trois formules de don, telles que prévues par l'association. Chaque Ami reçoit le Passeport CISEI, valable un an.</p>
         </div>
         <div class="plans">
-          <div class="plan" data-reveal>
-            <h3>Bénévole</h3>
-            <p class="price">Gratuit</p>
-            <p>Pour celles et ceux qui préfèrent donner de leur temps.</p>
-            <ul>
-              <li><svg class="icon icon--sm"><use href="#i-check"/></svg>Transcription des registres en ligne</li>
-              <li><svg class="icon icon--sm"><use href="#i-check"/></svg>Lettre mensuelle</li>
-              <li class="is-off"><svg class="icon icon--sm"><use href="#i-minus"/></svg>Fiches complètes</li>
-              <li class="is-off"><svg class="icon icon--sm"><use href="#i-minus"/></svg>Passeport CISEI</li>
-            </ul>
-            <a class="btn btn--line" href="#volontari">Proposez votre candidature</a>
-          </div>
-          <div class="plan plan--featured" data-reveal data-reveal-delay="1">
+          <div class="plan plan--featured" data-reveal>
             <span class="tier__badge">Recommandé</span>
             <h3>Ami</h3>
             <p class="price">15 € <span>/ an</span></p>
             <p>Pour retrouver ses ancêtres et soutenir les archives.</p>
             <ul>
-              <li><svg class="icon icon--sm"><use href="#i-check"/></svg>Fiches complètes des archives</li>
-              <li><svg class="icon icon--sm"><use href="#i-check"/></svg>Passeport CISEI</li>
-              <li><svg class="icon icon--sm"><use href="#i-check"/></svg>Invitations aux événements</li>
-              <li><svg class="icon icon--sm"><use href="#i-check"/></svg>Lettre mensuelle</li>
+              <li><svg class="icon icon--sm"><use href="#i-check"/></svg>Le Passeport CISEI pour un an</li>
+              <li><svg class="icon icon--sm"><use href="#i-check"/></svg>Accès privilégié aux archives en ligne et contenus supplémentaires</li>
+              <li><svg class="icon icon--sm"><use href="#i-check"/></svg>Des conseils pour approfondir vos recherches</li>
+              <li><svg class="icon icon--sm"><use href="#i-check"/></svg>Lettre d'information et actualité des événements</li>
+              <li><svg class="icon icon--sm"><use href="#i-check"/></svg>Partager et signaler des histoires d'émigration</li>
             </ul>
             <a class="btn btn--primary" href="#aderisci">Devenez Ami</a>
           </div>
-          <div class="plan" data-reveal data-reveal-delay="2">
-            <h3>Bienfaiteur</h3>
+          <div class="plan" data-reveal data-reveal-delay="1">
+            <h3>Ami bienfaiteur</h3>
             <p class="price">50 € <span>/ an</span></p>
-            <p>Pour celles et ceux qui souhaitent être accompagnés dans leurs recherches.</p>
+            <p>Pour celles et ceux qui veulent soutenir davantage la recherche des noms.</p>
             <ul>
-              <li><svg class="icon icon--sm"><use href="#i-check"/></svg>Tous les avantages de la formule Ami</li>
-              <li><svg class="icon icon--sm"><use href="#i-check"/></svg>Accompagnement personnalisé dans vos recherches</li>
-              <li><svg class="icon icon--sm"><use href="#i-check"/></svg>Attestation de Bienfaiteur</li>
-              <li><svg class="icon icon--sm"><use href="#i-check"/></svg>Nom inscrit sur la liste des Bienfaiteurs</li>
+              <li><svg class="icon icon--sm"><use href="#i-check"/></svg>Tous les avantages du Passeport CISEI</li>
+              <li><svg class="icon icon--sm"><use href="#i-check"/></svg>Une contribution renforcée à la numérisation des registres</li>
             </ul>
-            <a class="btn btn--navy" href="#aderisci">Devenez Bienfaiteur</a>
+            <a class="btn btn--navy" href="#aderisci">Devenez bienfaiteur</a>
+          </div>
+          <div class="plan" data-reveal data-reveal-delay="2">
+            <h3>Ami mécène</h3>
+            <p class="price">Sur mesure</p>
+            <p>Pour les institutions, les entreprises et les grands donateurs.</p>
+            <ul>
+              <li><svg class="icon icon--sm"><use href="#i-check"/></svg>Modalités et montant à convenir avec le Centre</li>
+              <li><svg class="icon icon--sm"><use href="#i-check"/></svg>Projets de recherche dédiés</li>
+            </ul>
+            <a class="btn btn--line" href="contatti.html">Contactez-nous</a>
           </div>
         </div>
       </div>
@@ -191,9 +189,9 @@
             <fieldset>
               <legend>1. Choisissez votre formule</legend>
               <div class="choice">
-                <label><input type="radio" name="plan" checked><span><strong>Ami</strong><small>Fiches complètes, passeport, événements</small></span><b>15 €</b></label>
-                <label><input type="radio" name="plan"><span><strong>Bienfaiteur</strong><small>En plus : aide à la recherche et attestation</small></span><b>50 €</b></label>
-                <label><input type="radio" name="plan"><span><strong>Montant libre</strong><small>Soutenez le Centre par un don</small></span><b>dès 20 €</b></label>
+                <label><input type="radio" name="plan" checked><span><strong>Ami</strong><small>Passeport CISEI pour un an</small></span><b>15 €</b></label>
+                <label><input type="radio" name="plan"><span><strong>Ami bienfaiteur</strong><small>Passeport CISEI et un soutien renforcé</small></span><b>50 €</b></label>
+                <label><input type="radio" name="plan"><span><strong>Ami mécène</strong><small>Montant et modalités à convenir</small></span><b>Sur mesure</b></label>
               </div>
             </fieldset>
 
@@ -283,21 +281,21 @@
   <div class="wrap footer-main">
     <div>
       <a class="brand" href="index.html" aria-label="CISEI, accueil"><svg aria-hidden="true"><use href="#i-logo"/></svg><span class="brand__name"><strong>CISEI</strong><span>Archives de l'émigration</span></span></a>
-      <address>Centro Internazionale Studi Emigrazione Italiana<br>Commenda di Prè · Piazza della Commenda<br>16126 Genova</address>
+      <address>Centro Internazionale Studi Emigrazione Italiana<br>Commenda di Prè · Piazza della Commenda 2<br>16126 Genova · Tél. 010 557 4156</address>
       <div class="social">
-        <a href="#" aria-label="Facebook"><svg class="icon icon--sm"><use href="#i-facebook"/></svg></a>
-        <a href="#" aria-label="YouTube"><svg class="icon icon--sm"><use href="#i-youtube"/></svg></a>
-        <a href="#" aria-label="E-mail"><svg class="icon icon--sm"><use href="#i-mail"/></svg></a>
+        <a href="https://www.facebook.com/cisei.italiana/" aria-label="Facebook"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-facebook"/></svg></a>
+        <a href="https://www.youtube.com/@CiseiGenova" aria-label="YouTube"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-youtube"/></svg></a>
+        <a href="contatti.html" aria-label="Contact"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-mail"/></svg></a>
       </div>
     </div>
-    <div><h3>Explorer</h3><ul><li><a href="ricerca.html">Archives</a></li><li><a href="racconto.html">Récits</a></li><li><a href="index.html#rotte">Itinéraires</a></li><li><a href="#">Publications</a></li></ul></div>
-    <div><h3>Le Centre</h3><ul><li><a href="#">Qui sommes-nous</a></li><li><a href="#">L'équipe</a></li><li><a href="#">Partenaires</a></li><li><a href="#">Contact</a></li></ul></div>
-    <div><h3>Informations</h3><ul><li><a href="#">Transparence</a></li><li><a href="#">Confidentialité</a></li><li><a href="#">Cookies</a></li><li><a href="#">Accessibilité</a></li></ul></div>
+    <div><h3>Explorer</h3><ul><li><a href="ricerca.html">Archives</a></li><li><a href="storie.html">Récits</a></li><li><a href="pubblicazioni.html">Publications</a></li><li><a href="attivita.html">Activités</a></li></ul></div>
+    <div><h3>Le Centre</h3><ul><li><a href="centro.html">Qui sommes-nous</a></li><li><a href="centro.html#staff">L'équipe</a></li><li><a href="centro.html#partner">Partenaires et réseau</a></li><li><a href="contatti.html">Contact</a></li></ul></div>
+    <div><h3>Informations</h3><ul><li><a href="trasparenza.html">Transparence</a></li><li><a href="note-legali.html">Confidentialité et cookies</a></li><li><a href="note-legali.html#accessibilita">Accessibilité</a></li><li><a href="https://www.ciseionline.it/ciseinet/network/default.asp">CiseiNet</a></li></ul></div>
   </div>
   <div class="footer-bottom">
-    <div class="wrap"><span>© 2026 CISEI — Centro Internazionale Studi Emigrazione Italiana</span><span>Maquette · Photographies du domaine public (Wikimedia Commons)</span></div>
+    <div class="wrap"><span>© 2026 CISEI — Avec le soutien de la Fondazione Compagnia di San Paolo</span><span>Maquette · Photographies du domaine public (Wikimedia Commons)</span></div>
   </div>
 </footer>
-<script src="../js/menu.js?v=4"></script>
+<script src="../js/menu.js?v=5"></script>
 </body>
 </html>
