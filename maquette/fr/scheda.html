@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css?v=5">
+  <link rel="stylesheet" href="../css/style.css?v=6">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -31,7 +31,7 @@
   <symbol id="i-logo" viewBox="30 40 410 545"><path fill="#D2322A" d="M249.2 186.3A140 140 0 1 0 122.6 434.8L154.5 363.0A68 68 0 1 1 223.7 247.9Z"/><circle cx="168" cy="105" r="57" fill="currentColor"/><path fill="currentColor" fill-rule="evenodd" d="M115 456a118 118 0 1 0 236 0a118 118 0 1 0 -236 0ZM189 460a50 50 0 1 1 100 0a50 50 0 1 1 -100 0Z"/><path fill="currentColor" d="M165 268L257 268Q346 342 351 456L301 456Q296 383 228 339Z"/><text x="257" y="214" transform="rotate(51 257 214)" font-family="Times New Roman, Times, serif" font-size="68" letter-spacing="13" fill="currentColor">CISEI</text></symbol>
 </svg>
 
-<p class="mockup-badge" role="note">Maquette — ce n’est pas le site officiel du CISEI</p>
+<p class="mockup-badge" role="note">Maquette — ce n'est pas le site officiel du CISEI</p>
 <a class="skip" href="#main">Aller au contenu</a>
 
 <header class="site-header site-header--solid">
@@ -41,7 +41,7 @@
       <nav aria-label="Services">
         <a href="note-legali.html#accessibilita"><svg class="icon icon--sm" style="display:inline;vertical-align:-3px"><use href="#i-access"/></svg> Accessibilité</a>
         <a href="contatti.html">Contact</a>
-        <a href="#">Mon espace</a>
+        <a href="adesione.html">Espace Amis</a>
       </nav>
     </div>
   </div>
@@ -72,26 +72,24 @@
 <div class="page">
   <section class="record-top">
     <div class="wrap">
-      <nav class="crumbs" aria-label="Fil d'Ariane"><a href="ricerca.html"><svg class="icon icon--sm" style="display:inline;vertical-align:-3px"><use href="#i-back"/></svg> Résultats pour « Canepa »</a><span aria-hidden="true">·</span><span>Archives / États-Unis / 1902</span><span aria-hidden="true">·</span><span class="tag tag--warn">Données d'exemple</span></nav>
+      <nav class="crumbs" aria-label="Fil d'Ariane"><a href="ricerca.html"><svg class="icon icon--sm" style="display:inline;vertical-align:-3px"><use href="#i-back"/></svg> Résultats pour « Canepa »</a><span aria-hidden="true">·</span><span>Archives / États-Unis / 1920</span><span aria-hidden="true">·</span><span class="tag tag--warn">Données d'exemple</span></nav>
       <div class="record-title">
         <div>
-          <span class="label label--light">Fiche n° CG-1902-04471</span>
+          <span class="label label--light">Fiche n° CG-1920-04471</span>
           <h1>Giuseppe Davide Canepa</h1>
-          <p>Né à Chiavari (Gênes) en 1878 · Parti de Gênes le 14 mars 1902</p>
+          <p>Né à Leivi (Gênes) le 24 août 1896 · Parti de Gênes le 20 juillet 1920</p>
         </div>
         <div class="tools">
-          <a class="btn btn--line" href="#"><svg class="icon icon--sm"><use href="#i-bookmark"/></svg> Enregistrer</a>
-          <a class="btn btn--line" href="#"><svg class="icon icon--sm"><use href="#i-share"/></svg> Partager</a>
-          <a class="btn btn--line" href="#"><svg class="icon icon--sm"><use href="#i-print"/></svg> Imprimer</a>
-          <a class="btn btn--primary btn--sm" href="#"><svg class="icon icon--sm"><use href="#i-download"/></svg> Télécharger le PDF</a>
+          <button type="button" class="btn btn--line" data-share><svg class="icon icon--sm"><use href="#i-share"/></svg> Partager</button>
+          <button type="button" class="btn btn--primary btn--sm" onclick="window.print()"><svg class="icon icon--sm"><use href="#i-print"/></svg> Imprimer la fiche</button>
         </div>
       </div>
       <ol class="journey" aria-label="Le voyage">
-        <li><small>Origine</small><strong>Chiavari</strong><span>Ligurie, 1878</span></li>
-        <li class="is-key"><small>Embarquement</small><strong>Gênes</strong><span>14 mars 1902</span></li>
-        <li><small>Traversée</small><strong>Océan Atlantique</strong><span>Kaiser Wilhelm II · 14 jours</span></li>
-        <li class="is-key"><small>Arrivée</small><strong>New York</strong><span>28 mars 1902 · Ellis Island</span></li>
-        <li><small>Destination</small><strong>San Francisco</strong><span>Rejoint son frère Luigi</span></li>
+        <li><small>Origine</small><strong>Leivi</strong><span>Ligurie, 1896</span></li>
+        <li class="is-key"><small>Embarquement</small><strong>Gênes</strong><span>20 juillet 1920</span></li>
+        <li><small>Traversée</small><strong>Océan Atlantique</strong><span>Navire non indiqué · 14 jours</span></li>
+        <li class="is-key"><small>Arrivée</small><strong>New York</strong><span>3 août 1920 · Ellis Island</span></li>
+        <li><small>Destination</small><strong>Linden, Californie</strong><span>Rejoint son oncle Luigi Cademartori</span></li>
       </ol>
     </div>
   </section>
@@ -102,30 +100,32 @@
       <dl class="data">
         <div><dt>Nom</dt><dd>Canepa</dd></div>
         <div><dt>Prénoms</dt><dd>Giuseppe Davide</dd></div>
-        <div><dt>Âge à l'embarquement</dt><dd>24 ans</dd></div>
-        <div><dt>Situation de famille</dt><dd>Célibataire</dd></div>
+        <div><dt>Date de naissance</dt><dd>24 août 1896</dd></div>
+        <div><dt>Âge à l'embarquement</dt><dd>23 ans</dd></div>
+        <div><dt>Situation de famille</dt><dd>À vérifier</dd></div>
         <div><dt>Profession</dt><dd>Cultivateur</dd></div>
-        <div><dt>Sait lire et écrire</dt><dd>Oui</dd></div>
-        <div><dt>Commune d'origine</dt><dd>Chiavari (Gênes)</dd></div>
-        <div><dt>Navire</dt><dd>Kaiser Wilhelm II — Norddeutscher Lloyd</dd></div>
-        <div><dt>Port d'embarquement</dt><dd>Gênes, 14 mars 1902</dd></div>
-        <div><dt>Port d'arrivée</dt><dd>New York, 28 mars 1902</dd></div>
-        <div><dt>Destination déclarée</dt><dd>San Francisco, Californie</dd></div>
-        <div><dt>Personne à rejoindre</dt><dd>Son frère Luigi Canepa</dd></div>
-        <div><dt>Source</dt><dd>Listes de passagers du port de New York (Ellis Island)</dd></div>
+        <div><dt>Sait lire et écrire</dt><dd>À vérifier</dd></div>
+        <div><dt>Commune d'origine</dt><dd>Leivi (Gênes)</dd></div>
+        <div><dt>Navire</dt><dd>Non indiqué dans le récit</dd></div>
+        <div><dt>Port d'embarquement</dt><dd>Gênes, 20 juillet 1920</dd></div>
+        <div><dt>Port d'arrivée</dt><dd>New York, 3 août 1920</dd></div>
+        <div><dt>Destination déclarée</dt><dd>Linden, Californie</dd></div>
+        <div><dt>Personne à rejoindre</dt><dd>Son oncle Luigi Cademartori</dd></div>
+        <div><dt>Compagnon de voyage</dt><dd>Michele Graffigna</dd></div>
+        <div><dt>Source</dt><dd>À vérifier (manifeste des passagers étrangers, Ellis Island)</dd></div>
       </dl>
-      <a class="link" href="#">Vous avez repéré une erreur ou une variante du nom ? Signalez une correction <svg class="icon icon--sm"><use href="#i-arrow"/></svg></a>
+      <a class="link" href="contatti.html">Vous avez repéré une erreur ou une variante du nom ? Signalez une correction <svg class="icon icon--sm"><use href="#i-arrow"/></svg></a>
     </section>
 
     <aside class="aside">
       <h2 style="margin-bottom:4px">Document original</h2>
       <figure class="doc">
-        <header><b>LIST OR MANIFEST OF ALIEN PASSENGERS</b><i>S.S. Kaiser Wilhelm II — sailing from Genoa, March 14th 1902</i></header>
+        <header><b>LIST OR MANIFEST OF ALIEN PASSENGERS</b><i>S.S. [navire non indiqué] — sailing from Genoa, July 20th 1920</i></header>
         <ol>
           <li><span>01</span><span>Rossi Pietro</span><span>labourer</span><span>20</span></li>
           <li><span>02</span><span>Parodi Angela</span><span>farmer</span><span>27</span></li>
-          <li class="is-hit"><span>03</span><span>Canepa Giuseppe D.</span><span>farmer</span><span>24</span></li>
-          <li><span>04</span><span>Bianchi Luigi</span><span>labourer</span><span>41</span></li>
+          <li class="is-hit"><span>03</span><span>Canepa Giuseppe D.</span><span>farmer</span><span>23</span></li>
+          <li><span>04</span><span>Graffigna Michele</span><span>farmer</span><span>—</span></li>
           <li><span>05</span><span>Ferrari Rosa</span><span>farmer</span><span>25</span></li>
           <li><span>06</span><span>Canepa Maria</span><span>farmer</span><span>19</span></li>
           <li><span>07</span><span>Costa Giovanni</span><span>labourer</span><span>39</span></li>
@@ -135,12 +135,12 @@
       </figure>
       <p class="caption" style="margin-top:0">Reproduction à titre d'illustration : la numérisation du registre original figurera ici.</p>
       <div class="tools" style="margin-top:-4px">
-        <a class="btn btn--line" href="#"><svg class="icon icon--sm"><use href="#i-zoom"/></svg> Agrandir</a>
-        <a class="btn btn--line" href="#"><svg class="icon icon--sm"><use href="#i-download"/></svg> Télécharger la numérisation</a>
+        <button type="button" class="btn btn--line" disabled title="Disponible avec la numérisation originale"><svg class="icon icon--sm"><use href="#i-zoom"/></svg> Agrandir</button>
+        <button type="button" class="btn btn--line" disabled title="Disponible avec la numérisation originale"><svg class="icon icon--sm"><use href="#i-download"/></svg> Télécharger la numérisation</button>
       </div>
       <div class="cite">
         <strong>Citer cette fiche</strong>
-        <p id="citation">CISEI, Archives de l'émigration italienne, fiche CG-1902-04471, « Canepa, Giuseppe Davide », source : listes de passagers du port de New York, 1902.</p>
+        <p id="citation">CISEI, Archives de l'émigration italienne, fiche CG-1920-04471, « Canepa, Giuseppe Davide », né à Leivi le 24 août 1896, parti de Gênes le 20 juillet 1920, arrivé à New York le 3 août 1920.</p>
         <button class="btn btn--line" data-copy="citation" data-copied="Copié"><svg class="icon icon--sm"><use href="#i-copy"/></svg> Copier</button>
       </div>
     </aside>
@@ -152,9 +152,9 @@
         <span class="label">Sur le même navire</span>
         <h2>Compagnons de voyage venus du Tigullio</h2>
         <ul class="people">
-          <li><a href="#"><span class="avatar">MC</span><span><strong>Canepa, Maria</strong><small>19 ans · Chiavari</small></span><svg class="icon"><use href="#i-arrow"/></svg></a></li>
-          <li><a href="#"><span class="avatar">TS</span><span><strong>Solari, Teresa</strong><small>22 ans · Chiavari</small></span><svg class="icon"><use href="#i-arrow"/></svg></a></li>
-          <li><a href="#"><span class="avatar">AL</span><span><strong>Lagomarsino, Andrea</strong><small>31 ans · Lavagna</small></span><svg class="icon"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="ricerca.html"><span class="avatar">MG</span><span><strong>Graffigna, Michele</strong><small>Ami de Giuseppe, parti avec lui</small></span><svg class="icon"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="ricerca.html"><span class="avatar">TS</span><span><strong>Solari, Teresa</strong><small>22 ans · Chiavari</small></span><svg class="icon"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="ricerca.html"><span class="avatar">AL</span><span><strong>Lagomarsino, Andrea</strong><small>31 ans · Lavagna</small></span><svg class="icon"><use href="#i-arrow"/></svg></a></li>
         </ul>
       </div>
       <a class="linked" href="racconto.html">
@@ -162,7 +162,7 @@
         <div class="linked__body">
           <span class="label">Récit associé</span>
           <h3>Quarante acres de sueur et de bonheur</h3>
-          <p>De Chiavari aux champs de Californie : l'histoire de la famille Canepa, reconstituée à partir des registres.</p>
+          <p>De Leivi aux champs de Californie : l'histoire de Giuseppe Davide Canepa, qui cultiva sa propre terre à Linden à partir de 1925. Texte de Stefano Lanza.</p>
           <span class="link">Lire le récit <svg class="icon icon--sm"><use href="#i-arrow"/></svg></span>
         </div>
       </a>
@@ -173,9 +173,9 @@
     <div class="wrap">
       <h2 class="h2" style="font-size:36px;margin-bottom:32px">Poursuivre la recherche</h2>
       <div class="next">
-        <a href="#"><svg class="icon icon--lg"><use href="#i-book"/></svg><strong>Acte de naissance</strong><span>Portale Antenati — Chiavari, 1878</span></a>
-        <a href="#"><svg class="icon icon--lg"><use href="#i-ship"/></svg><strong>Autres arrivées</strong><span>Statue of Liberty — Ellis Island Foundation</span></a>
-        <a href="#"><svg class="icon icon--lg"><use href="#i-upload"/></svg><strong>Vous êtes un descendant ?</strong><span>Ajoutez photos, lettres et documents de famille</span></a>
+        <a href="https://antenati.cultura.gov.it"><svg class="icon icon--lg"><use href="#i-book"/></svg><strong>Acte de naissance</strong><span>Portale Antenati — Leivi, 1896</span></a>
+        <a href="https://www.statueofliberty.org/discover/passenger-ship-search/"><svg class="icon icon--lg"><use href="#i-ship"/></svg><strong>Autres arrivées</strong><span>Statue of Liberty — Ellis Island Foundation</span></a>
+        <a href="contatti.html"><svg class="icon icon--lg"><use href="#i-upload"/></svg><strong>Vous êtes un descendant ?</strong><span>Ajoutez photos, lettres et documents de famille</span></a>
       </div>
     </div>
   </section>
@@ -200,6 +200,6 @@
     <div class="wrap"><span>© 2026 CISEI — Avec le soutien de la Fondazione Compagnia di San Paolo</span><span>Maquette · Photographies du domaine public (Wikimedia Commons)</span></div>
   </div>
 </footer>
-<script src="../js/menu.js?v=5"></script>
+<script src="../js/menu.js?v=6"></script>
 </body>
 </html>
