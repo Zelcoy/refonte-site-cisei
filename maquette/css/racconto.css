@@ -17,7 +17,7 @@
 
 .article { display: grid; grid-template-columns: 1fr minmax(0, 680px) 1fr; column-gap: 48px; padding-block: clamp(72px, 9vw, 120px); }
 .article > * { grid-column: 2; }
-.article .notice { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 48px; padding: 16px 18px; border-radius: 10px; background: #fbeedd; color: var(--accent-text); font-size: 14.5px; }
+.article .notice { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 48px; padding: 16px 18px; border-radius: 10px; background: #e3eef6; color: var(--accent-text); font-size: 14.5px; }
 .prose p { font-family: var(--serif); font-optical-sizing: auto; font-weight: 400; font-size: clamp(19px, 1.5vw, 21px); line-height: 1.75; color: #24323e; margin-bottom: 1.4em; }
 .article > div.prose:first-of-type > p:first-of-type::first-letter { float: left; margin: .08em .1em 0 0; font-weight: 300; font-size: 5.2em; line-height: .78; color: var(--navy); }
 .prose h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(26px, 2.4vw, 32px); line-height: 1.2; color: var(--navy); margin: 2.2em 0 .8em; }
