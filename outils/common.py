@@ -36,7 +36,9 @@ NAV = [('ricerca.html', 'Archivio'), ('storie.html', 'Storie'), ('centro.html', 
        ('attivita.html', 'Attività'), ('pubblicazioni.html', 'Pubblicazioni'), ('contatti.html', 'Contatti')]
 
 def head(page, title, desc, css=()):
-    extra = ''.join(f'  <link rel="stylesheet" href="css/{c}?v=15">\n' for c in css)
+    extra = ''.join(f'  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/{c}?v=15">\n' for c in css)
     return f'''<!doctype html>
 <html lang="it">
 <head>
