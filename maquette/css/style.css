@@ -656,16 +656,13 @@ html { scrollbar-color: #b7c4cf transparent; }
 .utility .lang-switch__menu { top: calc(100% + 12px); right: -6px; }
 .site-header { overflow: visible; }
 
-/* Sélecteur de langue : dans le menu mobile */
-.nav .lang-switch { margin: 22px 0 0; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .1); }
-.nav .lang-switch__btn { width: 100%; height: 52px; justify-content: flex-start; gap: 12px; padding: 0 14px; font-size: 17px; }
-.nav .lang-switch__btn .icon { margin-left: auto; }
-.nav .lang-switch__menu { position: static; display: none; min-width: 0; margin-top: 8px; padding: 6px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .12); box-shadow: none; opacity: 1; visibility: visible; transform: none; }
-.nav .lang-switch.is-open .lang-switch__menu { display: block; }
-.nav .lang-switch__menu::before { display: none; }
-.nav .lang-switch__menu a { color: #fff; font-size: 17px; border-bottom: 0; }
-.nav .lang-switch__menu a:hover, .nav .lang-switch__menu a:focus-visible { background: rgba(255, 255, 255, .08); }
-.nav .lang-switch__menu a small, .nav .lang-switch__menu a[aria-current] { color: var(--ochre-light); }
+/* Sélecteur de langue : nom complet sur ordinateur, code court sur mobile */
+.lang-switch__code { display: none; }
+.bar .lang-switch { margin-left: auto; margin-right: 10px; }
+.bar .lang-switch__btn { height: 46px; padding: 0 10px 0 12px; gap: 8px; }
+.bar .lang-switch__name { display: none; }
+.bar .lang-switch__code { display: inline; font-weight: 700; font-size: 14px; letter-spacing: .04em; }
+.bar .lang-switch__menu { top: calc(100% + 10px); }
 
 /* Proposition de langue selon le navigateur */
 .lang-offer { position: fixed; left: 50%; bottom: 24px; z-index: 95; display: flex; align-items: center; gap: 14px; width: max-content; max-width: calc(100% - 32px); padding: 12px 12px 12px 18px; background: #fff; color: var(--text); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 2px 6px rgba(11, 31, 46, .08), 0 24px 60px rgba(11, 31, 46, .22); transform: translate(-50%, 20px); opacity: 0; transition: opacity .35s var(--ease), transform .35s var(--ease); }

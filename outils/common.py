@@ -36,7 +36,7 @@ NAV = [('ricerca.html', 'Archivio'), ('storie.html', 'Storie'), ('centro.html', 
        ('attivita.html', 'Attività'), ('pubblicazioni.html', 'Pubblicazioni'), ('contatti.html', 'Contatti')]
 
 def head(page, title, desc, css=()):
-    extra = ''.join(f'  <link rel="stylesheet" href="css/{c}?v=9">\n' for c in css)
+    extra = ''.join(f'  <link rel="stylesheet" href="css/{c}?v=10">\n' for c in css)
     return f'''<!doctype html>
 <html lang="it">
 <head>
@@ -50,7 +50,7 @@ def head(page, title, desc, css=()):
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="alternate" hreflang="it" href="{page}">
   <link rel="alternate" hreflang="fr" href="fr/{page}">
-  <link rel="stylesheet" href="css/style.css?v=9">
+  <link rel="stylesheet" href="css/style.css?v=10">
 {extra}</head>
 <body>
 '''
@@ -73,7 +73,7 @@ def header(page, active):
         <a href="contatti.html">Contatti</a>
         <a href="adesione.html">Area Amici</a>
         <div class="lang-switch">
-          <button class="lang-switch__btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Lingua: Italiano"><span class="flag flag--it" aria-hidden="true"></span><span class="lang-switch__name">Italiano</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <button class="lang-switch__btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Lingua: Italiano"><span class="flag flag--it" aria-hidden="true"></span><span class="lang-switch__name">Italiano</span><span class="lang-switch__code">IT</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
           <ul class="lang-switch__menu" role="list">
             <li><a href="#" hreflang="it" aria-current="true"><span class="flag flag--it" aria-hidden="true"></span>Italiano<small>IT</small></a></li>
             <li><a href="fr/{page}" hreflang="fr"><span class="flag flag--fr" aria-hidden="true"></span>Francese<small>FR</small></a></li>
@@ -114,7 +114,7 @@ FOOTER = f'''<footer class="site-footer">
     <div class="wrap"><span>© 2026 CISEI — Con il sostegno della Fondazione Compagnia di San Paolo</span><span>Maquette · Fotografie in pubblico dominio (Wikimedia Commons)</span></div>
   </div>
 </footer>
-<script src="js/menu.js?v=9"></script>
+<script src="js/menu.js?v=10"></script>
 </body>
 </html>
 '''

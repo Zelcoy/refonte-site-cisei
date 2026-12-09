@@ -215,13 +215,13 @@
     });
   });
 
-  // Sélecteur de langue : barre du haut sur ordinateur, menu sur mobile
+  // Sélecteur de langue : barre du haut sur ordinateur, à côté du bouton menu sur mobile
   const langSw = document.querySelector('.lang-switch');
   const utilNav = document.querySelector('.utility nav');
-  const mainNav = document.getElementById('nav');
-  if (langSw && utilNav && mainNav) {
+  const menuBtn = document.querySelector('.bar .menu-btn');
+  if (langSw && utilNav && menuBtn) {
     const mq = window.matchMedia('(max-width: 860px)');
-    const place = () => { (mq.matches ? mainNav : utilNav).appendChild(langSw); };
+    const place = () => { if (mq.matches) menuBtn.before(langSw); else utilNav.appendChild(langSw); };
     place();
     mq.addEventListener('change', place);
   }

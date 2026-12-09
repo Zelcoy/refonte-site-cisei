@@ -14,7 +14,7 @@ CHEVRON = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 
 def block(page_lang, hrefs, ind):
     n = NAMES[page_lang]
     lines = [f'{ind}<div class="lang-switch">',
-             f'{ind}  <button class="lang-switch__btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="{LABEL[page_lang]} {n[page_lang]}"><span class="flag flag--{page_lang}" aria-hidden="true"></span><span class="lang-switch__name">{n[page_lang]}</span>{CHEVRON}</button>',
+             f'{ind}  <button class="lang-switch__btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="{LABEL[page_lang]} {n[page_lang]}"><span class="flag flag--{page_lang}" aria-hidden="true"></span><span class="lang-switch__name">{n[page_lang]}</span><span class="lang-switch__code">{page_lang.upper()}</span>{CHEVRON}</button>',
              f'{ind}  <ul class="lang-switch__menu" role="list">']
     for l in ORDER:
         cur = ' aria-current="true"' if l == page_lang else ''
