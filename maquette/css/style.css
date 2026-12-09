@@ -632,3 +632,21 @@ html { scrollbar-color: #b7c4cf transparent; }
 @media (max-width: 860px) { .mockup-badge { left: 12px; bottom: 12px; padding: 6px 11px; font-size: 11.5px; } }
 
 .card p { font-size: 15px; color: var(--muted); margin-top: 4px; }
+
+/* Très petits écrans : les colonnes de grille ne doivent pas s'élargir au contenu */
+.join > *, .newsletter .wrap > *, .results > *, .results__head > * { min-width: 0; }
+@media (max-width: 400px) {
+  .join, .newsletter .wrap, .results { grid-template-columns: minmax(0, 1fr); }
+  .results__head { flex-wrap: wrap; }
+  .newsletter form { flex-wrap: wrap; }
+  .newsletter form input { min-width: 0; flex: 1 1 160px; }
+  .steps { flex-wrap: wrap; row-gap: 8px; }
+  .form { padding-left: 20px; padding-right: 20px; }
+}
+@media (max-width: 400px) {
+  .pager { flex-wrap: wrap; gap: 12px; }
+  .pager nav { flex-wrap: wrap; gap: 4px; max-width: 100%; }
+  .pager nav a { min-width: 34px; height: 38px; padding: 0 8px; }
+  .form__foot { flex-wrap: wrap; }
+  .form__foot .btn { white-space: normal; text-align: center; max-width: 100%; }
+}
