@@ -22,7 +22,7 @@
   }
 
   // Boutons qui ouvrent / ferment un panneau (menu mobile, filtres)
-  document.querySelectorAll('[aria-controls]').forEach((btn) => {
+  document.querySelectorAll('.menu-btn, .filters-toggle').forEach((btn) => {
     const target = document.getElementById(btn.getAttribute('aria-controls'));
     if (!target) return;
     btn.addEventListener('click', () => {
@@ -133,5 +133,85 @@
     });
     document.addEventListener('click', (e) => { if (!wrap.contains(e.target)) close(); });
     render();
+  });
+
+  // Sélecteur de langue : menu déroulant avec drapeaux
+  document.querySelectorAll('.lang-switch').forEach((sw) => {
+    const btn = sw.querySelector('.lang-switch__btn');
+    const items = [...sw.querySelectorAll('.lang-switch__menu a')];
+    const setOpen = (open) => {
+      sw.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      if (open) (sw.querySelector('[aria-current]') || items[0]).focus({ preventScroll: true });
+    };
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!sw.classList.contains('is-open')); });
+    sw.addEventListener('keydown', (e) => {
+      const i = items.indexOf(document.activeElement);
+      if (e.key === 'Escape') { setOpen(false); btn.focus(); }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); if (!sw.classList.contains('is-open')) setOpen(true); else items[Math.min(items.length - 1, i + 1)].focus(); }
+      else if (e.key === 'ArrowUp' && i > -1) { e.preventDefault(); items[Math.max(0, i - 1)].focus(); }
+    });
+    document.addEventListener('click', (e) => { if (!sw.contains(e.target)) setOpen(false); });
+  });
+
+  // En-tête : se masque en descendant, réapparaît en remontant
+  if (header) {
+    let last = window.scrollY;
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      const nav = document.getElementById('nav');
+      const menuOpen = (nav && nav.classList.contains('is-open')) || document.querySelector('.lang-switch.is-open');
+      header.classList.toggle('is-hidden', !menuOpen && y > 400 && y > last + 4);
+      if (y < last - 4 || y < 400) header.classList.remove('is-hidden');
+      last = y;
+    }, { passive: true });
+  }
+
+  // Sous-menu de page : met en évidence la section visible
+  const subLinks = [...document.querySelectorAll('.subnav a[href^="#"]')];
+  if (subLinks.length && 'IntersectionObserver' in window) {
+    const map = new Map(subLinks.map((a) => [document.getElementById(a.getAttribute('href').slice(1)), a]));
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { subLinks.forEach((a) => a.classList.remove('is-active')); map.get(e.target)?.classList.add('is-active'); }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    map.forEach((_, sec) => sec && spy.observe(sec));
+  }
+
+  // Bouton « retour en haut »
+  const toTop = document.createElement('button');
+  toTop.className = 'to-top';
+  toTop.type = 'button';
+  toTop.setAttribute('aria-label', document.documentElement.lang === 'fr' ? 'Revenir en haut de la page' : 'Torna in cima alla pagina');
+  toTop.innerHTML = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';
+  toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+  document.body.appendChild(toTop);
+  window.addEventListener('scroll', () => toTop.classList.toggle('is-visible', window.scrollY > 900), { passive: true });
+
+  // Défilement doux vers les ancres de la page
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.style.scrollBehavior = 'smooth';
+
+  // Photos : apparition en fondu une fois chargées
+  document.querySelectorAll('.photo img').forEach((img) => {
+    if (img.complete) return;
+    img.classList.add('is-loading');
+    img.addEventListener('load', () => img.classList.remove('is-loading'), { once: true });
+    img.addEventListener('error', () => img.classList.remove('is-loading'), { once: true });
+  });
+
+  // Partager : feuille de partage du système, sinon copie du lien
+  document.querySelectorAll('[data-share]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const fr = document.documentElement.lang === 'fr';
+      try {
+        if (navigator.share) { await navigator.share({ title: document.title, url: location.href }); return; }
+        await navigator.clipboard.writeText(location.href);
+      } catch (e) { /* refus ou indisponible */ }
+      const label = btn.lastChild;
+      const old = label.textContent;
+      label.textContent = fr ? ' Lien copié' : ' Link copiato';
+      setTimeout(() => { label.textContent = old; }, 1800);
+    });
   });
 })();

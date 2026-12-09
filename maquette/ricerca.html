@@ -39,8 +39,7 @@
       <nav aria-label="Servizi">
         <a href="note-legali.html#accessibilita"><svg class="icon icon--sm" style="display:inline;vertical-align:-3px"><use href="#i-access"/></svg> Accessibilità</a>
         <a href="contatti.html">Contatti</a>
-        <span class="lang"><a href="#" aria-current="true" lang="it">IT</a> · <a href="fr/ricerca.html" lang="fr" hreflang="fr">FR</a></span>
-        <a href="#">Accedi</a>
+        <a href="adesione.html">Area Amici</a>
       </nav>
     </div>
   </div>
@@ -57,6 +56,13 @@
         <a href="contatti.html">Contatti</a>
         <a class="btn btn--primary btn--sm" href="adesione.html">Diventa Amico</a>
       </nav>
+      <div class="lang-switch">
+        <button class="lang-switch__btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Lingua: Italiano"><span class="flag flag--it" aria-hidden="true"></span><span class="lang-switch__code">IT</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <ul class="lang-switch__menu" role="list">
+          <li><a href="#" lang="it" hreflang="it" aria-current="true"><span class="flag flag--it" aria-hidden="true"></span>Italiano<small>IT</small></a></li>
+          <li><a href="fr/ricerca.html" lang="fr" hreflang="fr"><span class="flag flag--fr" aria-hidden="true"></span>Français<small>FR</small></a></li>
+        </ul>
+      </div>
     </div>
   </div>
 </header>
@@ -77,7 +83,7 @@
 
   <main id="main" class="wrap results">
     <aside class="filters" id="filters" aria-label="Filtri">
-      <div class="filters__head"><h2>Filtra</h2><a href="#">Azzera</a></div>
+      <div class="filters__head"><h2>Filtra</h2><a href="ricerca.html">Azzera</a></div>
       <details open>
         <summary>Destinazione <svg class="icon icon--sm"><use href="#i-chevron"/></svg></summary>
         <div class="opts">
@@ -93,8 +99,9 @@
         <div class="opts">
           <label><input type="checkbox"> 1880–1889 <span class="count">18</span></label>
           <label><input type="checkbox"> 1890–1899 <span class="count">27</span></label>
-          <label><input type="checkbox" checked> 1900–1909 <span class="count">49</span></label>
+          <label><input type="checkbox"> 1900–1909 <span class="count">49</span></label>
           <label><input type="checkbox"> 1910–1919 <span class="count">34</span></label>
+          <label><input type="checkbox" checked> 1920–1929 <span class="count">21</span></label>
         </div>
       </details>
       <details>
@@ -106,7 +113,7 @@
           <label><input type="checkbox"> Archivio di Stato di Genova <span class="count">11</span></label>
         </div>
       </details>
-      <div class="tip"><strong><svg class="icon icon--sm"><use href="#i-bulb"/></svg> Consiglio</strong>I cognomi venivano spesso trascritti a orecchio dagli impiegati. Prova anche le varianti: <a class="link" href="#">Canepà</a>, <a class="link" href="#">Kanepa</a>, <a class="link" href="#">Canevari</a>.</div>
+      <div class="tip"><strong><svg class="icon icon--sm"><use href="#i-bulb"/></svg> Consiglio</strong>I cognomi venivano spesso trascritti a orecchio dagli impiegati. Prova anche le varianti: <a class="link" href="ricerca.html">Canepà</a>, <a class="link" href="ricerca.html">Kanepa</a>, <a class="link" href="ricerca.html">Canevari</a>.</div>
     </aside>
 
     <section aria-labelledby="res-title">
@@ -122,14 +129,14 @@
       </div>
       <div class="chips">
         <span class="chip">Stati Uniti <button aria-label="Rimuovi filtro Stati Uniti"><svg class="icon icon--sm"><use href="#i-close"/></svg></button></span>
-        <span class="chip">1900–1909 <button aria-label="Rimuovi filtro 1900–1909"><svg class="icon icon--sm"><use href="#i-close"/></svg></button></span>
+        <span class="chip">1920–1929 <button aria-label="Rimuovi filtro 1920–1929"><svg class="icon icon--sm"><use href="#i-close"/></svg></button></span>
       </div>
 
       <ul class="list">
         <li class="row row--head" aria-hidden="true"><span>Nome</span><span>Età</span><span>Origine</span><span>Nave · rotta</span><span>Anno</span><span></span></li>
-        <li><a class="row" href="scheda.html"><span class="row__name"><mark>Canepa</mark>, Giuseppe Davide</span><span class="row__meta tabular">24</span><span class="row__meta">Chiavari<small>Genova</small></span><span class="row__meta">Kaiser Wilhelm II<small>Genova → New York</small></span><span class="row__meta tabular">1902</span><svg class="icon"><use href="#i-arrow"/></svg></a></li>
-        <li><a class="row" href="#"><span class="row__name"><mark>Canepa</mark>, Maria</span><span class="row__meta tabular">19</span><span class="row__meta">Chiavari<small>Genova</small></span><span class="row__meta">Kaiser Wilhelm II<small>Genova → New York</small></span><span class="row__meta tabular">1902</span><svg class="icon"><use href="#i-arrow"/></svg></a></li>
-        <li><a class="row" href="#"><span class="row__name"><mark>Canepa</mark>, Luigi</span><span class="row__meta tabular">31</span><span class="row__meta">Rapallo<small>Genova</small></span><span class="row__meta">Prinzess Irene<small>Genova → New York</small></span><span class="row__meta tabular">1904</span><svg class="icon"><use href="#i-arrow"/></svg></a></li>
+        <li><a class="row" href="scheda.html"><span class="row__name"><mark>Canepa</mark>, Giuseppe Davide</span><span class="row__meta tabular">23</span><span class="row__meta">Leivi<small>Genova</small></span><span class="row__meta">Nave non indicata<small>Genova → New York</small></span><span class="row__meta tabular">1920</span><svg class="icon"><use href="#i-arrow"/></svg></a></li>
+        <li><a class="row" href="scheda.html"><span class="row__name"><mark>Canepa</mark>, Maria</span><span class="row__meta tabular">19</span><span class="row__meta">Chiavari<small>Genova</small></span><span class="row__meta">Kaiser Wilhelm II<small>Genova → New York</small></span><span class="row__meta tabular">1902</span><svg class="icon"><use href="#i-arrow"/></svg></a></li>
+        <li><a class="row" href="scheda.html"><span class="row__name"><mark>Canepa</mark>, Luigi</span><span class="row__meta tabular">31</span><span class="row__meta">Rapallo<small>Genova</small></span><span class="row__meta">Prinzess Irene<small>Genova → New York</small></span><span class="row__meta tabular">1904</span><svg class="icon"><use href="#i-arrow"/></svg></a></li>
       </ul>
 
       <div class="lock">
@@ -142,15 +149,15 @@
       </div>
 
       <ul class="list">
-        <li><a class="row" href="#"><span class="row__name"><mark>Canepa</mark>, Angela</span><span class="row__meta tabular">8</span><span class="row__meta">Rapallo<small>Genova</small></span><span class="row__meta">Prinzess Irene<small>Genova → New York</small></span><span class="row__meta tabular">1904</span><svg class="icon"><use href="#i-arrow"/></svg></a></li>
-        <li><a class="row" href="#"><span class="row__name"><mark>Canepa</mark>, Giovanni Battista</span><span class="row__meta tabular">42</span><span class="row__meta">Sestri Levante<small>Genova</small></span><span class="row__meta">Lombardia<small>Genova → New York</small></span><span class="row__meta tabular">1906</span><svg class="icon"><use href="#i-arrow"/></svg></a></li>
-        <li><a class="row" href="#"><span class="row__name"><mark>Canepa</mark>, Caterina</span><span class="row__meta tabular">27</span><span class="row__meta">Lavagna<small>Genova</small></span><span class="row__meta">Duca degli Abruzzi<small>Genova → New York</small></span><span class="row__meta tabular">1908</span><svg class="icon"><use href="#i-arrow"/></svg></a></li>
+        <li><a class="row" href="scheda.html"><span class="row__name"><mark>Canepa</mark>, Angela</span><span class="row__meta tabular">8</span><span class="row__meta">Rapallo<small>Genova</small></span><span class="row__meta">Prinzess Irene<small>Genova → New York</small></span><span class="row__meta tabular">1904</span><svg class="icon"><use href="#i-arrow"/></svg></a></li>
+        <li><a class="row" href="scheda.html"><span class="row__name"><mark>Canepa</mark>, Giovanni Battista</span><span class="row__meta tabular">42</span><span class="row__meta">Sestri Levante<small>Genova</small></span><span class="row__meta">Lombardia<small>Genova → New York</small></span><span class="row__meta tabular">1906</span><svg class="icon"><use href="#i-arrow"/></svg></a></li>
+        <li><a class="row" href="scheda.html"><span class="row__name"><mark>Canepa</mark>, Caterina</span><span class="row__meta tabular">27</span><span class="row__meta">Lavagna<small>Genova</small></span><span class="row__meta">Duca degli Abruzzi<small>Genova → New York</small></span><span class="row__meta tabular">1908</span><svg class="icon"><use href="#i-arrow"/></svg></a></li>
       </ul>
 
       <div class="pager">
         <p>Risultati 1–6 di 128</p>
         <nav aria-label="Pagine">
-          <a href="#" aria-label="Pagina precedente">‹</a><a href="#" aria-current="page">1</a><a href="#">2</a><a href="#">3</a><a href="#">…</a><a href="#">22</a><a href="#" aria-label="Pagina successiva">›</a>
+          <a href="#" aria-label="Pagina precedente" aria-disabled="true">‹</a><a href="#" aria-current="page">1</a><a href="#" aria-disabled="true">2</a><a href="#" aria-disabled="true">3</a><a href="#" aria-disabled="true">…</a><a href="#" aria-disabled="true">22</a><a href="#" aria-label="Pagina successiva" aria-disabled="true">›</a>
         </nav>
       </div>
     </section>

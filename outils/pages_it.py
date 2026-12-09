@@ -90,9 +90,9 @@ centro = page_hero('Il Centro', 'Il Centro', 'Un centro studi nel <em>porto dell
     <div class="wrap">
       <div class="section-head"><div><span class="label">Lo staff</span><h2 class="h2">Chi lavora al Centro.</h2></div><p>Per informazioni e appuntamenti, scrivete alla segreteria.</p></div>
       <div class="team">
-        <article class="member"><span class="person__ini" aria-hidden="true">FC</span><h3>Fabio Capocaccia</h3><small>Presidente</small><p>Presidente del CISEI e membro del Comitato scientifico del Museo Nazionale dell'Emigrazione Italiana.</p></article>
-        <article class="member"><span class="person__ini" aria-hidden="true">CS</span><h3>Carlo Stiaccini</h3><small>Coordinamento della ricerca</small><p>Dottore di ricerca, docente a contratto di Storia contemporanea all'Università di Genova. Coordina l'attività di ricerca del CISEI e il progetto dell'Archivio On-line dell'Emigrazione Italiana.</p></article>
-        <article class="member"><span class="person__ini" aria-hidden="true">FC</span><h3>Francesca Carminati</h3><small>Segreteria e relazioni esterne</small><p>Dal 2005 cura le relazioni esterne, i rapporti istituzionali e l'organizzazione del Centro. Ha avviato la trascrizione dei registri di partenza dei passeggeri (1823-1852) conservati all'Archivio di Stato di Genova.</p></article>
+        <article class="member"><img class="member__photo" src="img/cisei/th_capocaccia.jpg" alt="Fabio Capocaccia" loading="lazy" width="85" height="100"><h3>Fabio Capocaccia</h3><small>Presidente</small><p>Presidente del CISEI e membro del Comitato scientifico del Museo Nazionale dell'Emigrazione Italiana.</p></article>
+        <article class="member"><img class="member__photo" src="img/cisei/th_stiaccini.jpg" alt="Carlo Stiaccini" loading="lazy" width="85" height="100"><h3>Carlo Stiaccini</h3><small>Coordinamento della ricerca</small><p>Dottore di ricerca, docente a contratto di Storia contemporanea all'Università di Genova. Coordina l'attività di ricerca del CISEI e il progetto dell'Archivio On-line dell'Emigrazione Italiana.</p></article>
+        <article class="member"><img class="member__photo" src="img/cisei/th_carminati.jpg" alt="Francesca Carminati" loading="lazy" width="85" height="100"><h3>Francesca Carminati</h3><small>Segreteria e relazioni esterne</small><p>Dal 2005 cura le relazioni esterne, i rapporti istituzionali e l'organizzazione del Centro. Ha avviato la trascrizione dei registri di partenza dei passeggeri (1823-1852) conservati all'Archivio di Stato di Genova.</p></article>
       </div>
     </div>
   </section>
@@ -123,7 +123,7 @@ write('centro.html', 'Il Centro — CISEI', 'Chi siamo, la sede della Commenda d
 
 # ---------------------------------------------------------------- Contatti
 contatti = page_hero('Contatti', 'Contatti', 'Venite a <em>trovarci.</em>',
-  'Il CISEI si trova nella Commenda di Prè, a pochi passi dalla stazione di Genova Piazza Principe e dal Porto Antico.') + f'''
+  'Il CISEI si trova nella Commenda di Prè, a pochi passi dalla stazione di Genova Piazza Principe e dal Porto Antico.', 'commenda.jpg', 'La Commenda di Prè, sede del CISEI') + f'''
   <section class="section">
     <div class="wrap contact-grid">
       <div>
@@ -175,7 +175,7 @@ write('contatti.html', 'Contatti — CISEI', 'Indirizzo, orari, telefono ed emai
 
 # ---------------------------------------------------------------- Trasparenza
 trasp = page_hero('Trasparenza', 'Trasparenza', 'Obblighi di <em>trasparenza.</em>',
-  'Adempimenti degli obblighi di trasparenza e di pubblicità previsti dalla Legge 4 agosto 2017, n. 124, articolo 1, commi 125-129.') + f'''
+  'Adempimenti degli obblighi di trasparenza e di pubblicità previsti dalla Legge 4 agosto 2017, n. 124, articolo 1, commi 125-129.', 'porto.jpg', 'Il porto di Genova, cartolina del 1900') + f'''
   <section class="section">
     <div class="wrap two-col">
       <div><span class="label">Documenti</span><h2 class="h2">Contributi pubblici ricevuti.</h2></div>
@@ -245,7 +245,12 @@ books = [
  ('Storie di emigrazione: architetti e costruttori italiani in America Latina', 'CISEI', '', '2016', 'Stefano Termanini Editore', 'L\'opera di architetti e costruttori italiani in Sud America.'),
  ('Sul mare con i migranti. Diari di viaggio (1887-1888)', 'A cura di Carlo Stiaccini', '', '2018', 'Stefano Termanini Editore', 'I diari di viaggio di Angelo Tosi.'),
 ]
-bk = ''.join(f'''<article class="book"><div class="book__cover"><small>Dal porto al mondo</small><strong>{E(t)}</strong><span>{E(a)} · {y}</span></div><h3>{E(t)}</h3><p class="meta-line">{E(a)}{(' · ' + E(c)) if c else ''} · {y}{(' · ' + E(p)) if p else ''}</p><p>{E(d)}</p></article>''' for t, a, c, y, p, d in books)
+COVERS = {0: 'BookOceano.gif', 1: 'Bookbabele.gif', 2: 'BookAmericaGringa.gif', 3: 'BookBaritono.gif', 4: 'BookAppennino.gif'}
+def cover(i, t, a, y):
+    if i in COVERS:
+        return f'<div class="book__cover book__cover--img"><img src="img/cisei/{COVERS[i]}" alt="Copertina di «{E(t)}»" loading="lazy" width="250" height="356"></div>'
+    return f'<div class="book__cover"><small>Dal porto al mondo</small><strong>{E(t)}</strong><span>{E(a)} · {y}</span></div>'
+bk = ''.join(f'''<article class="book">{cover(i, t, a, y)}<h3>{E(t)}</h3><p class="meta-line">{E(a)}{(' · ' + E(c)) if c else ''} · {y}{(' · ' + E(p)) if p else ''}</p><p>{E(d)}</p></article>''' for i, (t, a, c, y, p, d) in enumerate(books))
 saggi = [
  ('Fabio Capocaccia', 'Centro Internazionale di Studi sull\'Emigrazione Italiana – CISEI – and the Computer Archive of Italian Emigration', 'AEMI Journal 2010, pp. 24-31, Aalborg 2010'),
  ('Francesca Goglino, Carlo Stiaccini', 'Affentheater: Italian Itinerant Migration around Europe between Nineteenth and Twentieth Century', 'AEMI Journal 2010, pp. 74-90, Aalborg 2010'),
@@ -266,7 +271,7 @@ pubb = page_hero('Pubblicazioni', 'Pubblicazioni', 'Dal porto <em>al mondo.</em>
   <section class="section section--mist" id="altre">
     <div class="wrap two-col">
       <div><span class="label">Fuori collana</span><h2 class="h2">Altre pubblicazioni.</h2></div>
-      <ul class="docs"><li><div class="doc-row"><span class="doc__icon">{icon("book", "icon")}</span><span><strong>Emigrazione. Speranza di andate e ritorni. Un anno di eventi</strong><small>A cura di Silvia Martini e Fabrizio Cecchet — 2005</small></span><span></span></div></li></ul>
+      <ul class="docs"><li><div class="doc-row"><img class="doc__thumb" src="img/cisei/BookEmigrazione.jpg" alt="" loading="lazy" width="44" height="58"><span><strong>Emigrazione. Speranza di andate e ritorni. Un anno di eventi</strong><small>A cura di Silvia Martini e Fabrizio Cecchet — 2005</small></span><span></span></div></li></ul>
     </div>
   </section>
 
@@ -345,7 +350,7 @@ write('attivita.html', 'Attività — CISEI', 'Eventi, mostre, incontri, video e
 
 # ---------------------------------------------------------------- Note legali
 legal = page_hero('Privacy e cookie', 'Informazioni legali', 'Privacy, cookie e <em>accessibilità.</em>',
-  'Come il CISEI tratta i dati personali dei visitatori e degli Amici, e il nostro impegno per un sito accessibile.') + f'''
+  'Come il CISEI tratta i dati personali dei visitatori e degli Amici, e il nostro impegno per un sito accessibile.', 'gruppo.jpg', 'Immigrati italiani a Ellis Island') + f'''
   <section class="section">
     <div class="wrap two-col">
       <div><span class="label">Informazioni legali</span></div>

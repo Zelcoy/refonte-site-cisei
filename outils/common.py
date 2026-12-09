@@ -71,8 +71,7 @@ def header(page, active):
       <nav aria-label="Servizi">
         <a href="note-legali.html#accessibilita">{icon('access', style='display:inline;vertical-align:-3px')} Accessibilità</a>
         <a href="contatti.html">Contatti</a>
-        <span class="lang"><a href="#" aria-current="true" lang="it">IT</a> · <a href="fr/{page}" lang="fr" hreflang="fr">FR</a></span>
-        <a href="#">Accedi</a>
+        <a href="adesione.html">Area Amici</a>
       </nav>
     </div>
   </div>
@@ -84,6 +83,13 @@ def header(page, active):
 {links}
         <a class="btn btn--primary btn--sm" href="adesione.html">Diventa Amico</a>
       </nav>
+      <div class="lang-switch">
+        <button class="lang-switch__btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Lingua: Italiano"><span class="flag flag--it" aria-hidden="true"></span><span class="lang-switch__code">IT</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <ul class="lang-switch__menu" role="list">
+          <li><a href="#" lang="it" hreflang="it" aria-current="true"><span class="flag flag--it" aria-hidden="true"></span>Italiano<small>IT</small></a></li>
+          <li><a href="fr/{page}" lang="fr" hreflang="fr"><span class="flag flag--fr" aria-hidden="true"></span>Français<small>FR</small></a></li>
+        </ul>
+      </div>
     </div>
   </div>
 </header>

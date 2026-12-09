@@ -126,3 +126,16 @@ a.logo-card:hover { border-color: var(--navy); transform: translateY(-2px); }
   .contact-list a { overflow-wrap: anywhere; }
   .contact-card { padding: 24px; }
 }
+
+/* Couvertures réelles, vignettes et photos d'équipe */
+.book__cover--img { padding: 0; background: var(--mist); overflow: hidden; }
+.book__cover--img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+.book:hover .book__cover--img img { transform: scale(1.03); }
+.book__cover { transition: transform .4s var(--ease), box-shadow .4s; }
+.book:hover .book__cover { transform: translateY(-4px); box-shadow: 0 2px 6px rgba(11, 31, 46, .08), 0 28px 60px rgba(11, 31, 46, .24); }
+.doc__thumb { width: 44px; height: 58px; object-fit: cover; border-radius: 4px; box-shadow: var(--shadow-1); }
+.member__photo { width: 72px; height: 84px; object-fit: cover; border-radius: 10px; margin-bottom: 16px; filter: grayscale(1) contrast(1.05); box-shadow: var(--shadow-1); }
+.member { transition: box-shadow .3s, transform .3s var(--ease); }
+.member:hover { box-shadow: var(--shadow-2); transform: translateY(-3px); }
+.logo-card { transition: border-color .2s, transform .3s var(--ease), box-shadow .3s; }
+a.logo-card:hover { box-shadow: var(--shadow-1); }
