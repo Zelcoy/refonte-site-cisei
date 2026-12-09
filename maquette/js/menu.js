@@ -214,4 +214,53 @@
       setTimeout(() => { label.textContent = old; }, 1800);
     });
   });
+
+  // Sélecteur de langue : barre du haut sur ordinateur, menu sur mobile
+  const langSw = document.querySelector('.lang-switch');
+  const utilNav = document.querySelector('.utility nav');
+  const mainNav = document.getElementById('nav');
+  if (langSw && utilNav && mainNav) {
+    const mq = window.matchMedia('(max-width: 860px)');
+    const place = () => { (mq.matches ? mainNav : utilNav).appendChild(langSw); };
+    place();
+    mq.addEventListener('change', place);
+  }
+
+  // Langue du navigateur : redirection à la première visite de l'accueil,
+  // sinon proposition discrète. Le choix du visiteur est retenu.
+  const KEY = 'cisei-lang';
+  const OFFER = {
+    it: { text: 'Questo sito è disponibile anche in italiano.', go: "Passa all'italiano", no: 'No, grazie' },
+    fr: { text: 'Ce site existe aussi en français.', go: 'Passer en français', no: 'Non merci' },
+  };
+  const store = (l) => { try { localStorage.setItem(KEY, l); } catch (e) { /* stockage indisponible */ } };
+  const stored = () => { try { return localStorage.getItem(KEY); } catch (e) { return 'x'; } };
+  document.querySelectorAll('.lang-switch__menu a[hreflang]').forEach((a) => {
+    a.addEventListener('click', () => store(a.getAttribute('hreflang')));
+  });
+  const detectLang = (langs) => {
+    if (!langSw || stored()) return;
+    const current = document.documentElement.lang;
+    const links = {};
+    langSw.querySelectorAll('.lang-switch__menu a[hreflang]').forEach((a) => { links[a.getAttribute('hreflang')] = a; });
+    const wanted = (langs || []).map((l) => String(l).slice(0, 2).toLowerCase()).find((l) => links[l]);
+    if (!wanted || wanted === current) return;
+    const target = links[wanted].href;
+    const isHome = /\/(index\.html)?$/.test(location.pathname);
+    if (isHome) { store(wanted); location.replace(target); return; }
+    const t = OFFER[wanted];
+    if (!t) return;
+    const box = document.createElement('div');
+    box.className = 'lang-offer';
+    box.setAttribute('role', 'region');
+    box.setAttribute('aria-label', t.text);
+    box.lang = wanted;
+    box.innerHTML = `<span class="flag flag--${wanted}" aria-hidden="true"></span><p>${t.text}</p><a class="btn btn--primary btn--sm" href="${target}">${t.go}</a><button type="button" class="lang-offer__close">${t.no}</button>`;
+    box.querySelector('a').addEventListener('click', () => store(wanted));
+    box.querySelector('button').addEventListener('click', () => { store(current); box.classList.remove('is-visible'); setTimeout(() => box.remove(), 400); });
+    document.body.appendChild(box);
+    requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('is-visible')));
+  };
+  window.ciseiDetectLang = detectLang; // permet de tester avec d'autres langues
+  detectLang(navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language]);
 })();

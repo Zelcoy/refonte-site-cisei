@@ -36,7 +36,7 @@ NAV = [('ricerca.html', 'Archivio'), ('storie.html', 'Storie'), ('centro.html', 
        ('attivita.html', 'Attività'), ('pubblicazioni.html', 'Pubblicazioni'), ('contatti.html', 'Contatti')]
 
 def head(page, title, desc, css=()):
-    extra = ''.join(f'  <link rel="stylesheet" href="css/{c}?v=8">\n' for c in css)
+    extra = ''.join(f'  <link rel="stylesheet" href="css/{c}?v=9">\n' for c in css)
     return f'''<!doctype html>
 <html lang="it">
 <head>
@@ -50,7 +50,7 @@ def head(page, title, desc, css=()):
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="alternate" hreflang="it" href="{page}">
   <link rel="alternate" hreflang="fr" href="fr/{page}">
-  <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="stylesheet" href="css/style.css?v=9">
 {extra}</head>
 <body>
 '''
@@ -72,6 +72,13 @@ def header(page, active):
         <a href="note-legali.html#accessibilita">{icon('access', style='display:inline;vertical-align:-3px')} Accessibilità</a>
         <a href="contatti.html">Contatti</a>
         <a href="adesione.html">Area Amici</a>
+        <div class="lang-switch">
+          <button class="lang-switch__btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Lingua: Italiano"><span class="flag flag--it" aria-hidden="true"></span><span class="lang-switch__name">Italiano</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <ul class="lang-switch__menu" role="list">
+            <li><a href="#" hreflang="it" aria-current="true"><span class="flag flag--it" aria-hidden="true"></span>Italiano<small>IT</small></a></li>
+            <li><a href="fr/{page}" hreflang="fr"><span class="flag flag--fr" aria-hidden="true"></span>Francese<small>FR</small></a></li>
+          </ul>
+        </div>
       </nav>
     </div>
   </div>
@@ -83,13 +90,6 @@ def header(page, active):
 {links}
         <a class="btn btn--primary btn--sm" href="adesione.html">Diventa Amico</a>
       </nav>
-      <div class="lang-switch">
-        <button class="lang-switch__btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Lingua: Italiano"><span class="flag flag--it" aria-hidden="true"></span><span class="lang-switch__code">IT</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-        <ul class="lang-switch__menu" role="list">
-          <li><a href="#" lang="it" hreflang="it" aria-current="true"><span class="flag flag--it" aria-hidden="true"></span>Italiano<small>IT</small></a></li>
-          <li><a href="fr/{page}" lang="fr" hreflang="fr"><span class="flag flag--fr" aria-hidden="true"></span>Français<small>FR</small></a></li>
-        </ul>
-      </div>
     </div>
   </div>
 </header>
@@ -114,7 +114,7 @@ FOOTER = f'''<footer class="site-footer">
     <div class="wrap"><span>© 2026 CISEI — Con il sostegno della Fondazione Compagnia di San Paolo</span><span>Maquette · Fotografie in pubblico dominio (Wikimedia Commons)</span></div>
   </div>
 </footer>
-<script src="js/menu.js?v=8"></script>
+<script src="js/menu.js?v=9"></script>
 </body>
 </html>
 '''
