@@ -676,3 +676,69 @@ html { scrollbar-color: #b7c4cf transparent; }
   .lang-offer { bottom: 60px; flex-wrap: wrap; width: calc(100% - 24px); padding: 14px 16px; }
   .lang-offer p { flex: 1 1 200px; }
 }
+
+/* ==========================================================
+   Mobile : pages plus courtes
+   ========================================================== */
+.footer-toggle { all: unset; display: block; }
+.year-more { display: none; }
+@media (max-width: 860px) {
+  /* Respirations verticales réduites */
+  .section { padding-block: 64px; }
+
+  /* Résultats de recherche : une carte compacte par personne */
+  .page .row:not(.row--head) { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 0; padding: 14px 40px 14px 4px; }
+  .page .row__name { flex: 0 0 100%; font-size: 18px; }
+  .page .row__meta { font-size: 14.5px; color: var(--muted); }
+  .page .row__meta + .row__meta::before { content: "·"; margin: 0 7px; color: var(--line-strong, #b7c4cf); }
+  .page .row__meta small { display: none; }
+  .page .row > .icon { position: absolute; right: 8px; top: 50%; margin-top: -10px; }
+
+  /* Fiche : informations courtes sur deux colonnes */
+  .page .data { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 20px; }
+  .page .data div { grid-template-columns: 1fr; gap: 2px; padding: 11px 0; }
+  .page .data div:last-child { grid-column: 1 / -1; }
+  .page .data dd { font-size: 16px; }
+
+  /* Collections de cartes : défilement horizontal au doigt */
+  .page :is(.books, .cards-grid, .tiers, .plans, .cards, .acts, .benefits, .team) { display: flex; gap: 14px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--gutter)); padding: 6px var(--gutter) 20px; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+  .page :is(.books, .cards-grid, .tiers, .plans, .cards, .acts, .benefits, .team)::-webkit-scrollbar { display: none; }
+  .page :is(.books, .cards-grid, .tiers, .plans, .cards, .acts, .benefits, .team) > * { flex: 0 0 84%; min-width: 0; margin: 0; scroll-snap-align: start; }
+  .rail-dots { display: flex; justify-content: center; gap: 7px; margin-top: 2px; }
+  .rail-dots span { width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: .25; transition: opacity .2s, width .2s; }
+  .rail-dots span.is-active { opacity: .9; width: 18px; border-radius: 4px; }
+
+  /* Listes d'organismes et de personnes : lignes simples */
+  .page .logos { display: block; border-top: 1px solid var(--line); }
+  .page .logo-card { display: block; padding: 12px 2px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; box-shadow: none; transform: none; }
+  .page .logo-card strong { font-size: 16.5px; }
+  .page .logo-card span { display: block; font-size: 13.5px; }
+  .page .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .page .facts > * { padding: 16px 12px; }
+  .page .facts strong { font-size: 26px; }
+  .page .facts span { display: block; font-size: 13px; line-height: 1.35; margin-top: 4px; }
+  .page .benefits { background: none; border: 0; border-radius: 0; overflow-x: auto; }
+  .page .benefits > * { border: 1px solid var(--line); border-radius: 14px; }
+  .page .people { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 16px; border-top: 1px solid var(--line); }
+  .page .person { padding: 11px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; }
+  .page .person__ini { display: none; }
+  .page .person strong { font-size: 15.5px; }
+  .group + .group { margin-top: 32px; }
+
+  /* Accueil : les chiffres ne sont montrés qu'une fois */
+  .hero .stats { display: none; }
+
+  /* Activités : années précédentes repliées */
+  .is-folded > .year-head ~ .year-head, .is-folded > .year-head ~ .year-head + .timeline { display: none; }
+  .year-more { display: inline-flex; margin-top: 20px; }
+
+  /* Pied de page : rubriques repliables */
+  .footer-main { gap: 0; }
+  .footer-main > div:first-child { margin-bottom: 20px; }
+  .footer-main h3 { margin: 0; }
+  .footer-toggle { position: relative; width: 100%; padding: 16px 0; border-top: 1px solid rgba(255, 255, 255, .1); cursor: pointer; }
+  .footer-toggle::after { content: ""; position: absolute; right: 4px; top: 50%; width: 8px; height: 8px; margin-top: -6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); transition: transform .25s var(--ease); }
+  .is-open > h3 .footer-toggle::after { transform: rotate(-135deg); margin-top: -2px; }
+  .footer-main > div > ul { display: none; padding-bottom: 18px; }
+  .footer-main > div.is-open > ul { display: grid; }
+}

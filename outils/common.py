@@ -36,7 +36,7 @@ NAV = [('ricerca.html', 'Archivio'), ('storie.html', 'Storie'), ('centro.html', 
        ('attivita.html', 'Attività'), ('pubblicazioni.html', 'Pubblicazioni'), ('contatti.html', 'Contatti')]
 
 def head(page, title, desc, css=()):
-    extra = ''.join(f'  <link rel="stylesheet" href="css/{c}?v=10">\n' for c in css)
+    extra = ''.join(f'  <link rel="stylesheet" href="css/{c}?v=13">\n' for c in css)
     return f'''<!doctype html>
 <html lang="it">
 <head>
@@ -50,7 +50,7 @@ def head(page, title, desc, css=()):
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="alternate" hreflang="it" href="{page}">
   <link rel="alternate" hreflang="fr" href="fr/{page}">
-  <link rel="stylesheet" href="css/style.css?v=10">
+  <link rel="stylesheet" href="css/style.css?v=13">
 {extra}</head>
 <body>
 '''
@@ -114,7 +114,7 @@ FOOTER = f'''<footer class="site-footer">
     <div class="wrap"><span>© 2026 CISEI — Con il sostegno della Fondazione Compagnia di San Paolo</span><span>Maquette · Fotografie in pubblico dominio (Wikimedia Commons)</span></div>
   </div>
 </footer>
-<script src="js/menu.js?v=10"></script>
+<script src="js/menu.js?v=13"></script>
 </body>
 </html>
 '''

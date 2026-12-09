@@ -263,4 +263,56 @@
   };
   window.ciseiDetectLang = detectLang; // permet de tester avec d'autres langues
   detectLang(navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language]);
+
+  const isFr = document.documentElement.lang === 'fr';
+
+  // Pied de page : rubriques repliables sur mobile
+  document.querySelectorAll('.footer-main > div > h3').forEach((h) => {
+    const col = h.parentElement;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'footer-toggle';
+    b.setAttribute('aria-expanded', 'false');
+    b.textContent = h.textContent;
+    h.textContent = '';
+    h.appendChild(b);
+    b.addEventListener('click', () => b.setAttribute('aria-expanded', String(col.classList.toggle('is-open'))));
+  });
+
+  // Activités : seules les actualités les plus récentes sont dépliées sur mobile
+  document.querySelectorAll('.year-head:first-of-type').forEach((first) => {
+    const box = first.parentElement;
+    if (box.querySelectorAll(':scope > .year-head').length < 2) return;
+    box.classList.add('is-folded');
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'btn btn--line btn--sm year-more';
+    more.textContent = isFr ? 'Afficher les années précédentes' : 'Mostra gli anni precedenti';
+    const list = first.nextElementSibling;
+    (list || first).after(more);
+    more.addEventListener('click', () => { box.classList.remove('is-folded'); more.remove(); });
+  });
+
+  // Collections défilantes : petits points indiquant la position
+  const railSel = '.books, .cards-grid, .tiers, .plans, .cards, .acts, .benefits, .team';
+  const mqRail = window.matchMedia('(max-width: 860px)');
+  document.querySelectorAll(railSel).forEach((rail) => {
+    const n = rail.children.length;
+    if (n < 2) return;
+    const dots = document.createElement('div');
+    dots.className = 'rail-dots';
+    dots.setAttribute('aria-hidden', 'true');
+    dots.innerHTML = '<span></span>'.repeat(n);
+    rail.after(dots);
+    const show = () => { dots.style.display = mqRail.matches ? '' : 'none'; };
+    show();
+    mqRail.addEventListener('change', show);
+    const update = () => {
+      const w = rail.children[0].getBoundingClientRect().width + 14;
+      const i = Math.min(n - 1, Math.round(rail.scrollLeft / w));
+      [...dots.children].forEach((d, k) => d.classList.toggle('is-active', k === i));
+    };
+    rail.addEventListener('scroll', update, { passive: true });
+    update();
+  });
 })();
