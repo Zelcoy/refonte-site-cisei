@@ -38,7 +38,7 @@ NAV = [('ricerca.html', 'Archivio'), ('storie.html', 'Storie'), ('centro.html', 
 def head(page, title, desc, css=()):
     extra = ''.join(f'  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-  <link rel="stylesheet" href="css/{c}?v=17">\n' for c in css)
+  <link rel="stylesheet" href="css/{c}?v=18">\n' for c in css)
     return f'''<!doctype html>
 <html lang="it">
 <head>
@@ -52,7 +52,7 @@ def head(page, title, desc, css=()):
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="alternate" hreflang="it" href="{page}">
   <link rel="alternate" hreflang="fr" href="fr/{page}">
-  <link rel="stylesheet" href="css/style.css?v=17">
+  <link rel="stylesheet" href="css/style.css?v=18">
 {extra}</head>
 <body>
 '''
@@ -116,7 +116,7 @@ FOOTER = f'''<footer class="site-footer">
     <div class="wrap"><span>© 2026 CISEI — Con il sostegno della Fondazione Compagnia di San Paolo</span><span>Maquette · Fotografie in pubblico dominio (Wikimedia Commons)</span></div>
   </div>
 </footer>
-<script src="js/menu.js?v=17"></script>
+<script src="js/menu.js?v=18"></script>
 </body>
 </html>
 '''

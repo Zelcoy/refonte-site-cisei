@@ -783,3 +783,22 @@ html { scrollbar-color: #b7c4cf transparent; }
 .nav .btn--primary { min-height: 38px; padding: 0 18px; background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, .55); border-radius: 4px; font-weight: 600; font-size: 15px; box-shadow: none; transition: background .2s, color .2s, border-color .2s; }
 .nav .btn--primary:hover { background: #fff; color: var(--ink); border-color: #fff; box-shadow: none; }
 @media (max-width: 860px) { .nav .btn--primary { min-height: 48px; justify-content: center; } }
+
+/* Cartes de formules (Amico / Sostenitore / Finanziatore) : plus légères, effet au survol */
+.tier { padding: 34px 32px 30px; border-radius: 10px; transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s, border-color .35s, background-color .35s; }
+.tier ul { align-content: start; gap: 12px; padding-top: 22px; margin-bottom: 30px; font-size: 15px; }
+.tier li .icon { color: var(--ochre-light); }
+.tier--featured li .icon { color: var(--ochre); }
+.tier__badge { top: 30px; right: 28px; padding: 3px 9px; border-radius: 3px; background: none; border: 1px solid currentColor; color: var(--accent-text); font-size: 11px; letter-spacing: .1em; }
+.tier .btn { min-height: 46px; border-radius: 4px; font-size: 15px; font-weight: 600; }
+.tier .btn--ghost { border-width: 1px; border-color: rgba(255, 255, 255, .45); }
+.tier .price { transition: color .35s; }
+.tier::after { content: ""; position: absolute; left: 32px; right: 32px; top: 0; height: 2px; background: var(--ochre-light); transform: scaleX(0); transform-origin: left; transition: transform .45s cubic-bezier(.2, .7, .2, 1); }
+.tier--featured::after { background: var(--ochre); }
+@media (hover: hover) {
+  .tier:hover { transform: translateY(-8px); border-color: rgba(255, 255, 255, .4); background-color: rgba(255, 255, 255, .1); box-shadow: 0 24px 50px rgba(0, 0, 0, .35); }
+  .tier--featured:hover { background-color: #fff; }
+  .tier:hover::after { transform: scaleX(1); }
+  .tier .btn--ghost:hover { background: #fff; color: var(--ink); border-color: #fff; }
+}
+@media (prefers-reduced-motion: reduce) { .tier, .tier::after { transition: none; } .tier:hover { transform: none; } }
