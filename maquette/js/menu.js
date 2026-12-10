@@ -22,18 +22,37 @@
   }
 
   // Boutons qui ouvrent / ferment un panneau (menu mobile, filtres)
+  // Sur téléphone : voile sombre derrière le panneau, page bloquée, fermeture au toucher du voile ou avec Échap
+  const mqMobile = window.matchMedia('(max-width: 860px)');
+  const scrim = document.createElement('div');
+  scrim.className = 'scrim';
+  document.body.appendChild(scrim);
+  const panels = [];
+  const syncScrim = () => {
+    const anyOpen = panels.some((p) => p.target.classList.contains('is-open'));
+    scrim.classList.toggle('is-on', anyOpen && mqMobile.matches);
+    document.body.classList.toggle('is-locked', anyOpen && mqMobile.matches);
+  };
+  const setPanel = (p, open) => {
+    p.target.classList.toggle('is-open', open);
+    p.btn.setAttribute('aria-expanded', String(open));
+    const label = p.btn.querySelector('[data-label-open]');
+    if (label) label.textContent = open ? label.dataset.labelClose : label.dataset.labelOpen;
+    const use = p.btn.querySelector('use[data-toggle]');
+    if (use) use.setAttribute('href', open ? '#i-close' : '#i-menu');
+    syncScrim();
+  };
   document.querySelectorAll('.menu-btn, .filters-toggle').forEach((btn) => {
     const target = document.getElementById(btn.getAttribute('aria-controls'));
     if (!target) return;
-    btn.addEventListener('click', () => {
-      const open = target.classList.toggle('is-open');
-      btn.setAttribute('aria-expanded', String(open));
-      const label = btn.querySelector('[data-label-open]');
-      if (label) label.textContent = open ? label.dataset.labelClose : label.dataset.labelOpen;
-      const use = btn.querySelector('use[data-toggle]');
-      if (use) use.setAttribute('href', open ? '#i-close' : '#i-menu');
-    });
+    const p = { btn, target };
+    panels.push(p);
+    btn.addEventListener('click', () => setPanel(p, !target.classList.contains('is-open')));
   });
+  const closePanels = () => panels.forEach((p) => p.target.classList.contains('is-open') && setPanel(p, false));
+  scrim.addEventListener('click', closePanels);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePanels(); });
+  mqMobile.addEventListener('change', syncScrim);
 
   // Apparition douce des blocs au défilement (le contenu reste visible si le script échoue)
   const items = document.querySelectorAll('[data-reveal]');
@@ -87,7 +106,7 @@
     btn.setAttribute('aria-haspopup', 'listbox');
     btn.setAttribute('aria-expanded', 'false');
     btn.setAttribute('aria-controls', id);
-    if (label) { label.id = label.id || id + '-label'; label.htmlFor = ''; btn.setAttribute('aria-labelledby', label.id + ' ' + id + '-value'); label.addEventListener('click', () => btn.focus()); }
+    if (label) { label.id = label.id || id + '-label'; label.htmlFor = ''; btn.setAttribute('aria-labelledby', label.id + ' ' + id + '-value'); label.addEventListener('click', () => (mqMobile.matches ? select : btn).focus()); }
     const list = document.createElement('ul');
     list.className = 'cselect__list';
     list.id = id;
@@ -132,6 +151,19 @@
       else if (e.key === 'Escape' || e.key === 'Tab') { close(); btn.focus(); }
     });
     document.addEventListener('click', (e) => { if (!wrap.contains(e.target)) close(); });
+    // Sur téléphone, le vrai <select> recouvre le bouton : c'est le sélecteur du système qui s'ouvre
+    select.addEventListener('change', render);
+    const syncNative = () => {
+      const m = mqMobile.matches;
+      select.tabIndex = m ? 0 : -1;
+      if (m) select.removeAttribute('aria-hidden'); else select.setAttribute('aria-hidden', 'true');
+      btn.tabIndex = m ? -1 : 0;
+      if (m) btn.setAttribute('aria-hidden', 'true'); else btn.removeAttribute('aria-hidden');
+      if (label && select.id) label.htmlFor = m ? select.id : '';
+      if (m) close();
+    };
+    syncNative();
+    mqMobile.addEventListener('change', syncNative);
     render();
   });
 
@@ -163,6 +195,7 @@
       const menuOpen = (nav && nav.classList.contains('is-open')) || document.querySelector('.lang-switch.is-open');
       header.classList.toggle('is-hidden', !menuOpen && y > 400 && y > last + 4);
       if (y < last - 4 || y < 400) header.classList.remove('is-hidden');
+      document.body.classList.toggle('header-hidden', header.classList.contains('is-hidden'));
       last = y;
     }, { passive: true });
   }
@@ -173,7 +206,14 @@
     const map = new Map(subLinks.map((a) => [document.getElementById(a.getAttribute('href').slice(1)), a]));
     const spy = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
-        if (e.isIntersecting) { subLinks.forEach((a) => a.classList.remove('is-active')); map.get(e.target)?.classList.add('is-active'); }
+        if (!e.isIntersecting) return;
+        const a = map.get(e.target);
+        subLinks.forEach((l) => l.classList.remove('is-active'));
+        if (!a) return;
+        a.classList.add('is-active');
+        const ul = a.closest('ul');
+        const r = a.getBoundingClientRect(), ur = ul.getBoundingClientRect();
+        ul.scrollBy({ left: r.left - ur.left - (ur.width - r.width) / 2, behavior: 'smooth' });
       });
     }, { rootMargin: '-40% 0px -55% 0px' });
     map.forEach((_, sec) => sec && spy.observe(sec));
@@ -279,85 +319,258 @@
     b.addEventListener('click', () => b.setAttribute('aria-expanded', String(col.classList.toggle('is-open'))));
   });
 
-  // Activités : seules les actualités les plus récentes sont dépliées sur mobile
-  document.querySelectorAll('.year-head:first-of-type').forEach((first) => {
-    const box = first.parentElement;
-    if (box.querySelectorAll(':scope > .year-head').length < 2) return;
-    box.classList.add('is-folded');
-    const more = document.createElement('button');
-    more.type = 'button';
-    more.className = 'btn btn--line btn--sm year-more';
-    more.textContent = isFr ? 'Afficher les années précédentes' : 'Mostra gli anni precedenti';
-    const list = first.nextElementSibling;
-    (list || first).after(more);
-    more.addEventListener('click', () => { box.classList.remove('is-folded'); more.remove(); });
+  // Activités : sur téléphone, une ligne repliable par année (« 2017 · 5 »), la plus récente ouverte
+  document.querySelectorAll('.year-head').forEach((h, i, all) => {
+    const list = h.nextElementSibling;
+    if (all.length < 2 || !list || !list.matches('.timeline')) return;
+    const n = list.children.length;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'year-toggle';
+    b.innerHTML = `<span>${h.textContent}</span><span class="year-toggle__count">${n} ${isFr ? (n > 1 ? 'événements' : 'événement') : (n > 1 ? 'eventi' : 'evento')}</span>`;
+    h.textContent = '';
+    h.appendChild(b);
+    h.classList.add('is-foldable');
+    const open = i === 0;
+    h.classList.toggle('is-open', open);
+    b.setAttribute('aria-expanded', String(open));
+    b.addEventListener('click', () => b.setAttribute('aria-expanded', String(h.classList.toggle('is-open'))));
   });
 
-  // Collections défilantes : petits points indiquant la position
-  const railSel = '.books, .cards-grid, .tiers, .plans, .cards, .acts, .benefits, .team';
-  const mqRail = window.matchMedia('(max-width: 860px)');
-  document.querySelectorAll(railSel).forEach((rail) => {
-    const n = rail.children.length;
-    if (n < 2) return;
-    const dots = document.createElement('div');
-    dots.className = 'rail-dots';
-    dots.setAttribute('aria-hidden', 'true');
-    dots.innerHTML = '<span></span>'.repeat(n);
-    rail.after(dots);
-    const show = () => { dots.style.display = mqRail.matches ? '' : 'none'; };
-    show();
-    mqRail.addEventListener('change', show);
-    const update = () => {
-      const w = rail.children[0].getBoundingClientRect().width + 14;
-      const i = Math.min(n - 1, Math.round(rail.scrollLeft / w));
-      [...dots.children].forEach((d, k) => d.classList.toggle('is-active', k === i));
-    };
-    rail.addEventListener('scroll', update, { passive: true });
-    update();
+  // Organes et partenaires : sur téléphone, rubriques repliables avec le nombre de membres
+  document.querySelectorAll('#organi .group, #partner .group').forEach((g) => {
+    const items = g.querySelectorAll('.logo-card, .person').length;
+    if (!items) return;
+    const title = [g.querySelector(':scope > h3'), g.querySelector(':scope > p')].filter(Boolean).map((e) => e.textContent.trim()).join(' · ');
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'group__toggle';
+    b.setAttribute('aria-expanded', 'false');
+    b.innerHTML = `<strong>${title}</strong><span>${items}</span>`;
+    g.prepend(b);
+    g.classList.add('is-foldable');
+    b.addEventListener('click', () => b.setAttribute('aria-expanded', String(g.classList.toggle('is-open'))));
   });
-  // Cartes de formules : un fond blanc glisse vers la carte survolée, revient sur « Amico » ensuite.
-  // La carte entière est cliquable (même destination que son bouton).
+
+  // Cartes de formules : toute la carte est cliquable (même destination que son bouton)
   document.querySelectorAll('.tier').forEach(card => {
     const link = card.querySelector('a[href]');
-    if (!link) return;
-    card.addEventListener('click', e => { if (!e.target.closest('a')) link.click(); });
+    if (link) card.addEventListener('click', e => { if (!e.target.closest('a')) link.click(); });
   });
-  const mqSpot = window.matchMedia('(hover: hover) and (min-width: 861px)');
-  document.querySelectorAll('.tiers').forEach(group => {
-    const cards = [...group.querySelectorAll('.tier')];
-    const home = group.querySelector('.tier--featured') || cards[0];
-    let spot = null, lit = home;
-    const place = (card, instant) => {
-      if (!spot) return;
-      lit = card;
-      cards.forEach(c => c.classList.toggle('is-lit', c === card));
-      if (instant) spot.style.transition = 'none';
-      spot.style.width = card.offsetWidth + 'px';
-      spot.style.height = card.offsetHeight + 'px';
-      spot.style.transform = `translate(${card.offsetLeft}px, ${card.offsetTop}px)`;
-      if (instant) { spot.offsetWidth; spot.style.transition = ''; }
-    };
-    const on = () => {
-      if (spot) return;
-      spot = document.createElement('div');
-      spot.className = 'tier-spot';
-      spot.setAttribute('aria-hidden', 'true');
-      group.prepend(spot);
-      group.classList.add('has-spot');
-      place(home, true);
-    };
-    const off = () => {
-      if (!spot) return;
-      spot.remove(); spot = null;
-      group.classList.remove('has-spot');
-      cards.forEach(c => c.classList.remove('is-lit'));
-    };
-    const sync = () => (mqSpot.matches ? on() : off());
-    sync();
-    mqSpot.addEventListener('change', sync);
-    cards.forEach(c => c.addEventListener('mouseenter', () => place(c)));
-    group.addEventListener('mouseleave', () => place(home));
-    window.addEventListener('resize', () => place(lit, true));
-    window.addEventListener('load', () => place(lit, true));
+
+  const T = isFr
+    ? { search: 'Rechercher un ancêtre', other: 'Version italienne', edit: 'Modifier', all: 'Tous', show: (n) => `Voir les ${n} résultats`, close: 'Fermer les filtres', total: 'Total', months: '12 mois', required: 'Champ obligatoire', email: 'Adresse e-mail non valide', consent: 'Merci d’accepter la politique de confidentialité', confirm: 'Confirmer l’adhésion', done: 'Adhésion enregistrée (maquette)' }
+    : { search: 'Cerca un antenato', other: 'Versione francese', edit: 'Modifica', all: 'Tutti', show: (n) => `Mostra ${n} risultati`, close: 'Chiudi i filtri', total: 'Totale', months: '12 mesi', required: 'Campo obbligatorio', email: 'Indirizzo email non valido', consent: 'Accetta l’informativa sulla privacy per continuare', confirm: "Conferma l'adesione", done: 'Adesione registrata (maquette)' };
+  const svg = (id, cls = 'icon icon--sm') => `<svg class="${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+
+  // Menu mobile : « Cerca un antenato » en premier, liens de service à la fin
+  const navEl = document.getElementById('nav');
+  if (navEl) {
+    const archive = navEl.querySelector('a[href$="ricerca.html"]');
+    if (archive) {
+      const s = document.createElement('a');
+      s.className = 'nav__search';
+      s.href = archive.getAttribute('href');
+      s.innerHTML = svg('search') + T.search;
+      navEl.prepend(s);
+    }
+    const util = document.querySelector('.utility nav');
+    if (util) {
+      const extra = document.createElement('div');
+      extra.className = 'nav__extra';
+      util.querySelectorAll(':scope > a').forEach((a) => {
+        if (navEl.querySelector(`:scope > a[href="${a.getAttribute('href')}"]`)) return;
+        extra.appendChild(a.cloneNode(true));
+      });
+      if (extra.children.length) navEl.appendChild(extra);
+    }
+  }
+
+  // Langue sur téléphone : un lien direct vers l'autre version
+  if (langSw && menuBtn) {
+    const other = langSw.querySelector('.lang-switch__menu a[hreflang]:not([aria-current])');
+    if (other) {
+      const code = other.getAttribute('hreflang');
+      const d = document.createElement('a');
+      d.className = 'lang-direct';
+      d.href = other.getAttribute('href');
+      d.hreflang = code;
+      d.lang = code;
+      d.setAttribute('aria-label', T.other);
+      d.innerHTML = `<span class="flag flag--${code}" aria-hidden="true"></span>${code.toUpperCase()}`;
+      d.addEventListener('click', () => store(code));
+      menuBtn.before(d);
+    }
+  }
+
+  // Sous-menu de page : un dégradé signale les liens cachés à droite
+  document.querySelectorAll('.subnav ul').forEach((ul) => {
+    const sub = ul.closest('.subnav');
+    const upd = () => sub.classList.toggle('has-more', ul.scrollWidth - ul.clientWidth - ul.scrollLeft > 8);
+    ul.addEventListener('scroll', upd, { passive: true });
+    window.addEventListener('resize', upd);
+    upd();
   });
+
+  // Archivio : sur téléphone, la recherche se replie en une ligne de résumé
+  const filters = document.getElementById('filters');
+  const topSearch = document.querySelector('.page-top .search');
+  if (topSearch && filters) {
+    const pageTop = topSearch.closest('.page-top');
+    const sum = document.createElement('button');
+    sum.type = 'button';
+    sum.className = 'search-summary';
+    const fill = () => {
+      const inputs = [...topSearch.querySelectorAll('input')].map((i) => i.value.trim()).filter(Boolean);
+      const selects = [...topSearch.querySelectorAll('select')].map((x) => x.options[x.selectedIndex].textContent);
+      sum.innerHTML = svg('search', 'icon') + `<span class="search-summary__text"><strong>${inputs.join(' ') || T.all}</strong><small>${selects.join(' · ')}</small></span><span class="search-summary__edit">${T.edit}</span>`;
+    };
+    fill();
+    topSearch.addEventListener('change', fill);
+    topSearch.before(sum);
+    pageTop.classList.add('is-collapsed');
+    sum.addEventListener('click', () => { pageTop.classList.remove('is-collapsed'); topSearch.querySelector('input')?.focus(); });
+
+    // Filtres : bouton de fermeture et bouton « Mostra N risultati » en bas du panneau
+    const n = (document.getElementById('res-title')?.textContent.match(/\d+/) || [''])[0];
+    const head = filters.querySelector('.filters__head');
+    const fp = panels.find((p) => p.target === filters);
+    if (head && fp) {
+      const x = document.createElement('button');
+      x.type = 'button';
+      x.className = 'filters__close';
+      x.setAttribute('aria-label', T.close);
+      x.innerHTML = svg('close');
+      const right = document.createElement('div');
+      right.style.cssText = 'display:flex;align-items:center';
+      right.append(head.querySelector('a'), x);
+      head.appendChild(right);
+      x.addEventListener('click', () => setPanel(fp, false));
+      const foot = document.createElement('div');
+      foot.className = 'sheet-foot';
+      foot.innerHTML = `<button type="button" class="btn btn--primary">${T.show(n)}</button>`;
+      foot.firstChild.addEventListener('click', () => { setPanel(fp, false); document.getElementById('res-title')?.scrollIntoView({ block: 'start' }); });
+      filters.appendChild(foot);
+    }
+    // Le conseil sur les variantes du nom reste visible sous les filtres actifs
+    const tip = filters.querySelector('.tip');
+    const chips = document.querySelector('.chips');
+    if (tip && chips) { const c = tip.cloneNode(true); c.classList.add('tip--inline'); chips.after(c); }
+  }
+
+  // Adhésion : le bouton d'une formule la présélectionne ; total et bouton suivent le choix
+  const joinForm = document.querySelector('.join .form');
+  if (joinForm) {
+    const radios = [...joinForm.querySelectorAll('input[name="plan"]')];
+    const submit = joinForm.querySelector('.form__foot .btn');
+    const foot = joinForm.querySelector('.form__foot');
+    const tot = document.createElement('p');
+    tot.className = 'form__total';
+    foot.prepend(tot);
+    const sumDd = document.querySelectorAll('.summary dd');
+    let update = () => {
+      const r = radios.find((x) => x.checked) || radios[0];
+      const l = r.closest('label');
+      const name = l.querySelector('strong').textContent.trim();
+      const price = l.querySelector('b').textContent.trim();
+      tot.innerHTML = `<span>${T.total} · ${name}, ${T.months}</span><b>${price}</b>`;
+      submit.firstChild.textContent = `${T.confirm} · ${price} `;
+      if (sumDd.length) { sumDd[0].textContent = name; sumDd[sumDd.length - 1].textContent = price; }
+    };
+    // Téléphone : barre fine en bas tant que ni le bouton du haut ni le formulaire ne sont visibles
+    const heroCta = document.querySelector('.join-top .actions');
+    const bar = document.createElement('div');
+    bar.className = 'bottom-bar join-bar';
+    bar.innerHTML = `<p></p><a class="btn btn--primary" href="#aderisci">${isFr ? 'Adhérer' : 'Aderisci'}</a>`;
+    document.body.appendChild(bar);
+    const barText = bar.querySelector('p');
+    if (heroCta && 'IntersectionObserver' in window) {
+      const seen = new Map();
+      const io = new IntersectionObserver((es) => {
+        es.forEach((e) => seen.set(e.target, e.isIntersecting));
+        const show = ![...seen.values()].some(Boolean) && window.scrollY > 300;
+        bar.classList.toggle('is-visible', show);
+        document.body.classList.toggle('has-bottom-bar', show);
+      });
+      io.observe(heroCta);
+      io.observe(joinForm);
+    }
+    const update0 = update;
+    update = () => {
+      update0();
+      const r = radios.find((x) => x.checked) || radios[0];
+      const l = r.closest('label');
+      barText.innerHTML = `<strong>${l.querySelector('strong').textContent.trim()}</strong> · ${l.querySelector('b').textContent.trim()} ${isFr ? '/ an' : "/ anno"}`;
+    };
+    radios.forEach((r) => r.addEventListener('change', update));
+    document.querySelectorAll('.plans .plan').forEach((plan, i) => {
+      const b = plan.querySelector('a[href="#aderisci"]');
+      if (b && radios[i]) b.addEventListener('click', () => { radios[i].checked = true; update(); });
+    });
+    update();
+
+    // Champs obligatoires : message sous le champ, au lieu d'un échec silencieux
+    joinForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      joinForm.querySelectorAll('.field__error, .consent__error').forEach((el) => el.remove());
+      joinForm.querySelectorAll('.is-invalid').forEach((el) => el.classList.remove('is-invalid'));
+      let first = null;
+      joinForm.querySelectorAll('[required]').forEach((f) => {
+        let msg = '';
+        if (f.type === 'checkbox') { if (!f.checked) msg = T.consent; }
+        else if (!f.value.trim()) msg = T.required;
+        else if (f.type === 'email' && !/^\S+@\S+\.\S+$/.test(f.value)) msg = T.email;
+        if (!msg) return;
+        const box = f.type === 'checkbox' ? f.closest('label') : f.closest('.field');
+        box.classList.add('is-invalid');
+        const err = document.createElement('small');
+        err.className = f.type === 'checkbox' ? 'consent__error' : 'field__error';
+        err.textContent = msg;
+        box.appendChild(err);
+        first = first || f;
+      });
+      if (first) { first.focus(); first.closest('.field, label').scrollIntoView({ block: 'center' }); return; }
+      submit.firstChild.textContent = T.done + ' ';
+    });
+  }
+
+  // Fiche : sur téléphone, actions toujours à portée du pouce en bas de l'écran
+  const recordTools = document.querySelector('.record-title .tools');
+  const citation = document.getElementById('citation');
+  if (recordTools && citation) {
+    const id = (document.querySelector('.record-title .label')?.textContent.match(/[A-Z]{2}-\d{4}-\d+/) || [location.pathname])[0];
+    const L = isFr
+      ? { share: 'Partager', copy: 'Copier la référence', save: 'Enregistrer', saved: 'Enregistrée', copied: 'Copiée', linked: 'Lien copié' }
+      : { share: 'Condividi', copy: 'Copia riferimento', save: 'Salva', saved: 'Salvata', copied: 'Copiato', linked: 'Link copiato' };
+    const rb = document.createElement('div');
+    rb.className = 'bottom-bar record-bar is-visible';
+    rb.setAttribute('role', 'toolbar');
+    rb.setAttribute('aria-label', isFr ? 'Actions sur la fiche' : 'Azioni sulla scheda');
+    rb.innerHTML = `<button type="button" data-a="share">${svg('share', 'icon')}<span>${L.share}</span></button><button type="button" data-a="copy">${svg('copy', 'icon')}<span>${L.copy}</span></button><button type="button" data-a="save" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>${L.save}</span></button>`;
+    document.body.appendChild(rb);
+    document.body.classList.add('has-record-bar');
+    const flash = (b, txt) => { const sp = b.querySelector('span'); const old = sp.textContent; sp.textContent = txt; setTimeout(() => { sp.textContent = old; }, 1800); };
+    const KEYS = 'cisei-saved';
+    const getSaved = () => { try { return JSON.parse(localStorage.getItem(KEYS) || '[]'); } catch (e) { return []; } };
+    const saveBtn = rb.querySelector('[data-a="save"]');
+    const renderSave = () => { const on = getSaved().includes(id); saveBtn.setAttribute('aria-pressed', String(on)); saveBtn.querySelector('span').textContent = on ? L.saved : L.save; };
+    renderSave();
+    rb.addEventListener('click', async (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      if (b.dataset.a === 'share') {
+        try { if (navigator.share) { await navigator.share({ title: document.title, url: location.href }); return; } await navigator.clipboard.writeText(location.href); } catch (err) { /* refus */ }
+        flash(b, L.linked);
+      } else if (b.dataset.a === 'copy') {
+        try { await navigator.clipboard.writeText(citation.textContent.trim()); } catch (err) { /* maquette */ }
+        flash(b, L.copied);
+      } else {
+        const list = getSaved();
+        const i = list.indexOf(id);
+        if (i > -1) list.splice(i, 1); else list.push(id);
+        try { localStorage.setItem(KEYS, JSON.stringify(list)); } catch (err) { /* stockage indisponible */ }
+        renderSave();
+      }
+    });
+  }
 })();

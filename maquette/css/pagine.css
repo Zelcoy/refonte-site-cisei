@@ -139,3 +139,51 @@ a.logo-card:hover { border-color: var(--navy); transform: translateY(-2px); }
 .member:hover { box-shadow: var(--shadow-2); transform: translateY(-3px); }
 .logo-card { transition: border-color .2s, transform .3s var(--ease), box-shadow .3s; }
 a.logo-card:hover { box-shadow: var(--shadow-1); }
+
+/* ==========================================================
+   Téléphone — lot 2 : pages intérieures plus courtes
+   ========================================================== */
+.year-toggle { all: unset; }
+@media (max-width: 860px) {
+  /* En-têtes de page plus bas */
+  .page-hero .wrap { padding-block: 22px 32px; }
+  .page-hero .crumbs { margin-bottom: 18px; }
+  .page-hero h1 { font-size: clamp(36px, 10vw, 46px); margin: 12px 0 12px; }
+  .page-hero .lead { font-size: 16.5px; line-height: 1.55; }
+
+  /* Organes et partenaires : rubriques repliables avec compteur */
+  .group.is-foldable { margin-top: 0; border-bottom: 1px solid var(--line); }
+  .group.is-foldable:first-of-type { border-top: 1px solid var(--line); }
+  .group + .group.is-foldable { margin-top: 0; }
+  .group.is-foldable > h3, .group.is-foldable > p { display: none; }
+  .group.is-foldable:not(.is-open) > :not(.group__toggle) { display: none; }
+  .group.is-foldable.is-open > .logos, .group.is-foldable.is-open > .people { margin-bottom: 18px; }
+  .group__toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 56px; padding: 12px 2px; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
+  .group__toggle strong { font-family: var(--serif); font-weight: 500; font-size: 20px; color: var(--navy); }
+  .group__toggle span { margin-left: auto; font-size: 14px; color: var(--muted); white-space: nowrap; }
+  .group__toggle::after { content: ""; flex: none; width: 8px; height: 8px; margin: -4px 4px 0 6px; border-right: 2px solid var(--navy); border-bottom: 2px solid var(--navy); transform: rotate(45deg); transition: transform .25s; }
+  .group.is-open > .group__toggle::after { transform: rotate(-135deg); margin-top: 4px; }
+
+  /* Équipe : une ligne par personne */
+  .team { gap: 0; border-top: 1px solid var(--line); }
+  .member { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 0 16px; padding: 16px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; box-shadow: none !important; transform: none !important; }
+  .member__photo { grid-row: 1 / span 3; width: 64px; height: 76px; margin: 0; }
+  .member h3 { font-size: 19px; }
+  .member small { margin: 2px 0 6px; font-size: 12.5px; }
+  .member p { font-size: 15px; }
+
+  /* Newsletter : grille compacte des numéros */
+  #newsletter .docs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; border: 0; }
+  #newsletter .docs a { display: flex; justify-content: center; min-height: 56px; padding: 10px 6px; border: 1px solid var(--line); border-radius: 8px; background: #fff; text-align: center; }
+  #newsletter .docs .doc__icon, #newsletter .docs small, #newsletter .docs a > .icon { display: none; }
+  #newsletter .docs strong { font-family: var(--sans); font-size: 15px; font-weight: 600; }
+
+  /* Activités : une ligne repliable par année */
+  .year-toggle { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 0; border: 0; border-bottom: 1px solid var(--line); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+  .year-head.is-foldable { margin: 0; font-size: 28px; }
+  .year-toggle__count { display: inline; margin-left: auto; font-family: var(--sans); font-size: 14px; color: var(--muted); }
+  .year-toggle::after { content: ""; width: 8px; height: 8px; margin: -4px 6px 0 4px; border-right: 2px solid var(--navy); border-bottom: 2px solid var(--navy); transform: rotate(45deg); transition: transform .25s; }
+  .year-head.is-open .year-toggle::after { transform: rotate(-135deg); margin-top: 4px; }
+  .year-head.is-foldable:not(.is-open) + .timeline { display: none; }
+  .year-head:first-child + .timeline { margin-bottom: 24px; }
+}

@@ -13,8 +13,8 @@
   <link rel="alternate" hreflang="fr" href="fr/contatti.html">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-  <link rel="stylesheet" href="css/style.css?v=20">
-  <link rel="stylesheet" href="css/pagine.css?v=20">
+  <link rel="stylesheet" href="css/style.css?v=29">
+  <link rel="stylesheet" href="css/pagine.css?v=29">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -79,12 +79,17 @@
 <div class="page">
 <main id="main">
   <section class="page-hero">
-    <div class="page-hero__media photo"><img src="img/commenda.jpg" alt="La Commenda di Prè, sede del CISEI" fetchpriority="high"><span class="grain"></span></div>
+    <div class="page-hero__media photo"><picture><source media="(max-width: 860px)" srcset="img/m/commenda.jpg"><img src="img/commenda.jpg" alt="La Commenda di Prè, sede del CISEI" fetchpriority="high"></picture><span class="grain"></span></div>
     <div class="wrap">
       <nav class="crumbs" aria-label="Percorso"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Contatti</span></nav>
       <span class="label label--light">Contatti</span>
       <h1>Venite a <em>trovarci.</em></h1>
       <p class="lead">Il CISEI si trova nella Commenda di Prè, a pochi passi dalla stazione di Genova Piazza Principe e dal Porto Antico.</p>
+      <div class="quick" role="group" aria-label="Contatto rapido">
+        <a href="tel:+390105574156"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Chiama</a>
+        <a href="mailto:segreteria@ciseionline.it"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Scrivi</a>
+        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Piazza+della+Commenda+2%2C+16126+Genova"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Indicazioni</a>
+      </div>
     </div>
   </section>
 
@@ -102,7 +107,7 @@
         <div class="contact-card">
           <h2>Telefono ed email</h2>
           <ul class="contact-list">
-            <li><span>Telefono</span><b>010 557 4156</b></li>
+            <li><span>Telefono</span><a href="tel:+390105574156">+39 010 557 4156</a></li>
             <li><span>Segreteria</span><a href="mailto:segreteria@ciseionline.it">segreteria@ciseionline.it</a></li>
             <li><span>Rapporti istituzionali e progetti</span><a href="mailto:progetti@ciseionline.it">progetti@ciseionline.it</a></li>
             <li><span>Amministrazione</span><a href="mailto:amministrazione@ciseionline.it">amministrazione@ciseionline.it</a></li>
@@ -122,7 +127,7 @@
             <text x="250" y="420" font-family="Fraunces, serif" font-style="italic" font-size="16" fill="#174d75">Mar Ligure</text>
           </svg>
           <div class="map-pin"><span>CISEI · Commenda di Prè</span><i></i></div>
-          <a class="btn btn--line map-link" href="https://www.openstreetmap.org/search?query=Piazza%20della%20Commenda%202%2C%20Genova"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-pin"/></svg> Apri la mappa</a>
+          <a class="btn btn--line map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Piazza+della+Commenda+2%2C+16126+Genova"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-pin"/></svg> Indicazioni stradali</a>
         </div>
         <div class="contact-card" style="margin-top:20px">
           <h2>Seguici</h2>
@@ -141,7 +146,7 @@
   <div class="wrap footer-main">
     <div>
       <a class="brand" href="index.html" aria-label="CISEI, home"><svg aria-hidden="true"><use href="#i-logo"/></svg><span class="brand__name"><strong>CISEI</strong><span>Archivio dell'emigrazione</span></span></a>
-      <address>Centro Internazionale Studi Emigrazione Italiana<br>Commenda di Prè · Piazza della Commenda 2<br>16126 Genova · Tel. 010 557 4156</address>
+      <address>Centro Internazionale Studi Emigrazione Italiana<br>Commenda di Prè · Piazza della Commenda 2<br>16126 Genova · Tel. <a href="tel:+390105574156">+39 010 557 4156</a></address>
       <div class="social">
         <a href="https://www.facebook.com/cisei.italiana/" aria-label="Facebook"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-facebook"/></svg></a>
         <a href="https://www.youtube.com/@CiseiGenova" aria-label="YouTube"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-youtube"/></svg></a>
@@ -156,6 +161,6 @@
     <div class="wrap"><span>© 2026 CISEI — Con il sostegno della Fondazione Compagnia di San Paolo</span><span>Maquette · Fotografie in pubblico dominio (Wikimedia Commons)</span></div>
   </div>
 </footer>
-<script src="js/menu.js?v=20"></script>
+<script src="js/menu.js?v=29"></script>
 </body>
 </html>

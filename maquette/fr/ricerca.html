@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
-  <link rel="stylesheet" href="../css/style.css?v=20">
+  <link rel="stylesheet" href="../css/style.css?v=29">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -74,9 +74,9 @@
     <div class="wrap">
       <nav class="crumbs" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span><a href="ricerca.html">Archives</a><span aria-hidden="true">/</span><span>Recherche</span></nav>
       <form class="search" role="search">
-        <div class="search__field"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><label for="r-cognome">Nom de famille</label><input id="r-cognome" value="Canepa"></div>
+        <div class="search__field"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><label for="r-cognome">Nom de famille</label><input id="r-cognome" value="Canepa" autocomplete="family-name" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="search"></div>
         <div class="search__field"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg><label for="r-nome">Prénom</label><input id="r-nome" placeholder="Tous"></div>
-        <div class="search__field"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><label for="r-dest">Destination</label><select id="r-dest"><option>Toutes les destinations</option><option>États-Unis</option><option>Argentine</option><option>Brésil</option></select></div>
+        <div class="search__field"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><label for="r-dest">Destination</label><select id="r-dest"><option>Toutes les destinations</option><option selected>États-Unis</option><option>Argentine</option><option>Brésil</option></select></div>
         <div class="search__field"><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg><label for="r-per">Période</label><select id="r-per"><option>1820 – 1950</option><option>1880 – 1919</option></select></div>
         <button class="btn btn--primary" type="submit">Rechercher</button>
       </form>
@@ -103,7 +103,7 @@
           <label><input type="checkbox"> 1890–1899 <span class="count">27</span></label>
           <label><input type="checkbox"> 1900–1909 <span class="count">49</span></label>
           <label><input type="checkbox"> 1910–1919 <span class="count">34</span></label>
-          <label><input type="checkbox" checked> 1920–1929 <span class="count">21</span></label>
+          <label><input type="checkbox"> 1920–1929 <span class="count">21</span></label>
         </div>
       </details>
       <details>
@@ -122,7 +122,7 @@
       <div class="results__head">
         <div>
           <span class="tag tag--warn">Données d'exemple</span>
-          <h1 id="res-title" style="margin-top:12px">128 personnes trouvées pour <em>« Canepa »</em></h1>
+          <h1 id="res-title" style="margin-top:12px">62 personnes trouvées pour <em>« Canepa »</em></h1>
         </div>
         <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
           <button class="btn btn--line filters-toggle" aria-controls="filters" aria-expanded="false"><svg class="icon icon--sm"><use href="#i-filter"/></svg> Filtres</button>
@@ -131,7 +131,6 @@
       </div>
       <div class="chips">
         <span class="chip">États-Unis <button aria-label="Retirer le filtre États-Unis"><svg class="icon icon--sm"><use href="#i-close"/></svg></button></span>
-        <span class="chip">1920–1929 <button aria-label="Retirer le filtre 1920–1929"><svg class="icon icon--sm"><use href="#i-close"/></svg></button></span>
       </div>
 
       <ul class="list">
@@ -157,9 +156,9 @@
       </ul>
 
       <div class="pager">
-        <p>Résultats 1–6 sur 128</p>
+        <p>Résultats 1–6 sur 62</p>
         <nav aria-label="Pages">
-          <a href="#" aria-label="Page précédente" aria-disabled="true">‹</a><a href="#" aria-current="page">1</a><a href="#" aria-disabled="true">2</a><a href="#" aria-disabled="true">3</a><a href="#" aria-disabled="true">…</a><a href="#" aria-disabled="true">22</a><a href="#" aria-label="Page suivante" aria-disabled="true">›</a>
+          <a href="#" aria-label="Page précédente" aria-disabled="true">‹</a><a href="#" aria-current="page">1</a><a href="#" aria-disabled="true">2</a><a href="#" aria-disabled="true">3</a><a href="#" aria-disabled="true">…</a><a href="#" aria-disabled="true">11</a><a href="#" aria-label="Page suivante" aria-disabled="true">›</a>
         </nav>
       </div>
     </section>
@@ -170,7 +169,7 @@
   <div class="wrap footer-main">
     <div>
       <a class="brand" href="index.html" aria-label="CISEI, accueil"><svg aria-hidden="true"><use href="#i-logo"/></svg><span class="brand__name"><strong>CISEI</strong><span>Archives de l'émigration</span></span></a>
-      <address>Centro Internazionale Studi Emigrazione Italiana<br>Commenda di Prè · Piazza della Commenda 2<br>16126 Genova · Tél. 010 557 4156</address>
+      <address>Centro Internazionale Studi Emigrazione Italiana<br>Commenda di Prè · Piazza della Commenda 2<br>16126 Genova · Tél. <a href="tel:+390105574156">+39 010 557 4156</a></address>
       <div class="social">
         <a href="https://www.facebook.com/cisei.italiana/" aria-label="Facebook"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-facebook"/></svg></a>
         <a href="https://www.youtube.com/@CiseiGenova" aria-label="YouTube"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-youtube"/></svg></a>
@@ -185,6 +184,6 @@
     <div class="wrap"><span>© 2026 CISEI — Avec le soutien de la Fondazione Compagnia di San Paolo</span><span>Maquette · Photographies du domaine public (Wikimedia Commons)</span></div>
   </div>
 </footer>
-<script src="../js/menu.js?v=20"></script>
+<script src="../js/menu.js?v=29"></script>
 </body>
 </html>

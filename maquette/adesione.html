@@ -13,8 +13,8 @@
   <link rel="alternate" hreflang="fr" href="fr/adesione.html">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-  <link rel="stylesheet" href="css/style.css?v=20">
-  <link rel="stylesheet" href="css/adesione.css?v=20">
+  <link rel="stylesheet" href="css/style.css?v=29">
+  <link rel="stylesheet" href="css/adesione.css?v=29">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -99,7 +99,7 @@
         </ul>
       </div>
       <figure class="join-top__media">
-        <div class="photo"><img src="img/famiglia.jpg" alt="Madre italiana con i figli nella sala bagagli di Ellis Island, 1905" fetchpriority="high"></div>
+        <div class="photo"><picture><source media="(max-width: 860px)" srcset="img/m/famiglia.jpg"><img src="img/famiglia.jpg" alt="Madre italiana con i figli nella sala bagagli di Ellis Island, 1905" fetchpriority="high"></picture></div>
         <figcaption>Famiglia italiana nella sala bagagli, Ellis Island, 1905 — Lewis Hine</figcaption>
       </figure>
     </div>
@@ -199,16 +199,15 @@
               <div class="choice">
                 <label><input type="radio" name="plan" checked><span><strong>Amico</strong><small>Passaporto CISEI per un anno</small></span><b>15 €</b></label>
                 <label><input type="radio" name="plan"><span><strong>Amico sostenitore</strong><small>Passaporto CISEI e un sostegno più forte</small></span><b>50 €</b></label>
-                <label><input type="radio" name="plan"><span><strong>Amico finanziatore</strong><small>Importo e modalità da concordare</small></span><b>Su misura</b></label>
               </div>
             </fieldset>
 
             <fieldset>
               <legend>2. I tuoi dati</legend>
               <div class="grid2">
-                <div class="field"><label for="f-nome">Nome</label><input id="f-nome" autocomplete="given-name"></div>
-                <div class="field"><label for="f-cognome">Cognome</label><input id="f-cognome" autocomplete="family-name"></div>
-                <div class="field field--full"><label for="f-email">Email</label><input id="f-email" type="email" autocomplete="email"><small>A questo indirizzo riceverai la conferma e l'accesso alle schede.</small></div>
+                <div class="field"><label for="f-nome">Nome</label><input id="f-nome" autocomplete="given-name" required></div>
+                <div class="field"><label for="f-cognome">Cognome</label><input id="f-cognome" autocomplete="family-name" autocapitalize="words" required></div>
+                <div class="field field--full"><label for="f-email">Email</label><input id="f-email" type="email" autocomplete="email" inputmode="email" required><small>A questo indirizzo riceverai la conferma e l'accesso alle schede.</small></div>
                 <div class="field"><label for="f-paese">Paese di residenza</label><select id="f-paese" autocomplete="country-name"><option>Italia</option><option>Argentina</option><option>Brasile</option><option>Stati Uniti</option><option>Francia</option><option>Altro</option></select></div>
                 <div class="field"><label for="f-cerca">Cognome che stai cercando <span style="font-weight:400;color:var(--muted)">(facoltativo)</span></label><input id="f-cerca" placeholder="Es. Canepa"></div>
               </div>
@@ -224,7 +223,7 @@
             </fieldset>
 
             <div class="consent">
-              <label><input type="checkbox"><span>Ho letto l'<a href="note-legali.html">informativa sulla privacy</a> e acconsento al trattamento dei miei dati personali per la gestione dell'adesione.</span></label>
+              <label><input type="checkbox" required><span>Ho letto l'<a href="note-legali.html">informativa sulla privacy</a> e acconsento al trattamento dei miei dati personali per la gestione dell'adesione.</span></label>
               <label><input type="checkbox"><span>Desidero ricevere la lettera mensile del CISEI (facoltativo).</span></label>
             </div>
 
@@ -272,7 +271,7 @@
     <section class="section" id="volontari">
       <div class="wrap">
         <div class="volunteer" data-reveal>
-          <div class="photo"><img src="img/porto.jpg" alt="" loading="lazy"></div>
+          <div class="photo"><picture><source media="(max-width: 860px)" srcset="img/m/porto.jpg"><img src="img/porto.jpg" alt="" loading="lazy"></picture></div>
           <div class="volunteer__body">
             <span class="label label--light">Volontariato</span>
             <h2 class="h2">Hai qualche ora? Aiutaci a trascrivere i registri.</h2>
@@ -289,7 +288,7 @@
   <div class="wrap footer-main">
     <div>
       <a class="brand" href="index.html" aria-label="CISEI, home"><svg aria-hidden="true"><use href="#i-logo"/></svg><span class="brand__name"><strong>CISEI</strong><span>Archivio dell'emigrazione</span></span></a>
-      <address>Centro Internazionale Studi Emigrazione Italiana<br>Commenda di Prè · Piazza della Commenda 2<br>16126 Genova · Tel. 010 557 4156</address>
+      <address>Centro Internazionale Studi Emigrazione Italiana<br>Commenda di Prè · Piazza della Commenda 2<br>16126 Genova · Tel. <a href="tel:+390105574156">+39 010 557 4156</a></address>
       <div class="social">
         <a href="https://www.facebook.com/cisei.italiana/" aria-label="Facebook"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-facebook"/></svg></a>
         <a href="https://www.youtube.com/@CiseiGenova" aria-label="YouTube"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-youtube"/></svg></a>
@@ -304,6 +303,6 @@
     <div class="wrap"><span>© 2026 CISEI — Con il sostegno della Fondazione Compagnia di San Paolo</span><span>Maquette · Fotografie in pubblico dominio (Wikimedia Commons)</span></div>
   </div>
 </footer>
-<script src="js/menu.js?v=20"></script>
+<script src="js/menu.js?v=29"></script>
 </body>
 </html>

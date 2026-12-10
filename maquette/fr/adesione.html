@@ -13,8 +13,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
-  <link rel="stylesheet" href="../css/style.css?v=20">
-  <link rel="stylesheet" href="../css/adesione.css?v=20">
+  <link rel="stylesheet" href="../css/style.css?v=29">
+  <link rel="stylesheet" href="../css/adesione.css?v=29">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -99,7 +99,7 @@
         </ul>
       </div>
       <figure class="join-top__media">
-        <div class="photo"><img src="../img/famiglia.jpg" alt="Mère italienne et ses enfants dans la salle des bagages d'Ellis Island, 1905" fetchpriority="high"></div>
+        <div class="photo"><picture><source media="(max-width: 860px)" srcset="../img/m/famiglia.jpg"><img src="../img/famiglia.jpg" alt="Mère italienne et ses enfants dans la salle des bagages d'Ellis Island, 1905" fetchpriority="high"></picture></div>
         <figcaption>Famille italienne dans la salle des bagages, Ellis Island, 1905 — Lewis Hine</figcaption>
       </figure>
     </div>
@@ -199,16 +199,15 @@
               <div class="choice">
                 <label><input type="radio" name="plan" checked><span><strong>Ami</strong><small>Passeport CISEI pour un an</small></span><b>15 €</b></label>
                 <label><input type="radio" name="plan"><span><strong>Ami bienfaiteur</strong><small>Passeport CISEI et un soutien renforcé</small></span><b>50 €</b></label>
-                <label><input type="radio" name="plan"><span><strong>Ami mécène</strong><small>Montant et modalités à convenir</small></span><b>Sur mesure</b></label>
               </div>
             </fieldset>
 
             <fieldset>
               <legend>2. Vos coordonnées</legend>
               <div class="grid2">
-                <div class="field"><label for="f-nome">Prénom</label><input id="f-nome" autocomplete="given-name"></div>
-                <div class="field"><label for="f-cognome">Nom</label><input id="f-cognome" autocomplete="family-name"></div>
-                <div class="field field--full"><label for="f-email">E-mail</label><input id="f-email" type="email" autocomplete="email"><small>Vous recevrez à cette adresse la confirmation et l'accès aux fiches.</small></div>
+                <div class="field"><label for="f-nome">Prénom</label><input id="f-nome" autocomplete="given-name" required></div>
+                <div class="field"><label for="f-cognome">Nom</label><input id="f-cognome" autocomplete="family-name" autocapitalize="words" required></div>
+                <div class="field field--full"><label for="f-email">E-mail</label><input id="f-email" type="email" autocomplete="email" inputmode="email" required><small>Vous recevrez à cette adresse la confirmation et l'accès aux fiches.</small></div>
                 <div class="field"><label for="f-paese">Pays de résidence</label><select id="f-paese" autocomplete="country-name"><option>Italie</option><option>Argentine</option><option>Brésil</option><option>États-Unis</option><option>France</option><option>Autre</option></select></div>
                 <div class="field"><label for="f-cerca">Nom de famille recherché <span style="font-weight:400;color:var(--muted)">(facultatif)</span></label><input id="f-cerca" placeholder="Par ex. Canepa"></div>
               </div>
@@ -224,7 +223,7 @@
             </fieldset>
 
             <div class="consent">
-              <label><input type="checkbox"><span>J'ai lu la <a href="note-legali.html">politique de confidentialité</a> et j'accepte le traitement de mes données personnelles pour la gestion de mon adhésion.</span></label>
+              <label><input type="checkbox" required><span>J'ai lu la <a href="note-legali.html">politique de confidentialité</a> et j'accepte le traitement de mes données personnelles pour la gestion de mon adhésion.</span></label>
               <label><input type="checkbox"><span>Je souhaite recevoir la lettre mensuelle du CISEI (facultatif).</span></label>
             </div>
 
@@ -272,7 +271,7 @@
     <section class="section" id="volontari">
       <div class="wrap">
         <div class="volunteer" data-reveal>
-          <div class="photo"><img src="../img/porto.jpg" alt="" loading="lazy"></div>
+          <div class="photo"><picture><source media="(max-width: 860px)" srcset="../img/m/porto.jpg"><img src="../img/porto.jpg" alt="" loading="lazy"></picture></div>
           <div class="volunteer__body">
             <span class="label label--light">Bénévolat</span>
             <h2 class="h2">Quelques heures devant vous ? Aidez-nous à transcrire les registres.</h2>
@@ -289,7 +288,7 @@
   <div class="wrap footer-main">
     <div>
       <a class="brand" href="index.html" aria-label="CISEI, accueil"><svg aria-hidden="true"><use href="#i-logo"/></svg><span class="brand__name"><strong>CISEI</strong><span>Archives de l'émigration</span></span></a>
-      <address>Centro Internazionale Studi Emigrazione Italiana<br>Commenda di Prè · Piazza della Commenda 2<br>16126 Genova · Tél. 010 557 4156</address>
+      <address>Centro Internazionale Studi Emigrazione Italiana<br>Commenda di Prè · Piazza della Commenda 2<br>16126 Genova · Tél. <a href="tel:+390105574156">+39 010 557 4156</a></address>
       <div class="social">
         <a href="https://www.facebook.com/cisei.italiana/" aria-label="Facebook"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-facebook"/></svg></a>
         <a href="https://www.youtube.com/@CiseiGenova" aria-label="YouTube"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-youtube"/></svg></a>
@@ -304,6 +303,6 @@
     <div class="wrap"><span>© 2026 CISEI — Avec le soutien de la Fondazione Compagnia di San Paolo</span><span>Maquette · Photographies du domaine public (Wikimedia Commons)</span></div>
   </div>
 </footer>
-<script src="../js/menu.js?v=20"></script>
+<script src="../js/menu.js?v=29"></script>
 </body>
 </html>

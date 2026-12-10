@@ -13,7 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
-  <link rel="stylesheet" href="../css/style.css?v=20">
+  <link rel="stylesheet" href="../css/style.css?v=29">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -75,7 +75,7 @@
 <main id="main">
   <!-- Hero -->
   <section class="hero">
-    <div class="hero__media photo"><img src="../img/santos.jpg" alt="Migrants italiens massés sur le pont d'un paquebot dans le port de Santos, 1907" fetchpriority="high"><span class="grain"></span></div>
+    <div class="hero__media photo"><picture><source media="(max-width: 860px)" srcset="../img/m/santos.jpg"><img src="../img/santos.jpg" alt="Migrants italiens massés sur le pont d'un paquebot dans le port de Santos, 1907" fetchpriority="high"></picture><span class="grain"></span></div>
     <div class="wrap hero__inner">
       <span class="label label--light">Archives de l'émigration italienne · 1820 — 1950</span>
       <h1 class="display">Ils sont partis par millions. <em>Chaque nom est une histoire.</em></h1>
@@ -84,7 +84,7 @@
         <div class="search__field">
           <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
           <label for="q-cognome">Nom de famille</label>
-          <input id="q-cognome" name="cognome" placeholder="Nom de famille de l'ancêtre" autocomplete="family-name">
+          <input id="q-cognome" name="cognome" placeholder="Nom de famille de l'ancêtre" autocomplete="family-name" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="search">
         </div>
         <div class="search__field">
           <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
@@ -112,7 +112,7 @@
   <section class="section">
     <div class="wrap archive">
       <figure class="framed" data-reveal>
-        <div class="photo"><img src="../img/ritratto.jpg" alt="Portrait d'une vieille femme italienne coiffée d'un fichu, Ellis Island" loading="lazy"></div>
+        <div class="photo"><picture><source media="(max-width: 860px)" srcset="../img/m/ritratto.jpg"><img src="../img/ritratto.jpg" alt="Portrait d'une vieille femme italienne coiffée d'un fichu, Ellis Island" loading="lazy"></picture></div>
         <figcaption class="caption"><b>Immigrée italienne à Ellis Island</b>, début du XXᵉ siècle</figcaption>
       </figure>
       <div data-reveal data-reveal-delay="1">
@@ -141,7 +141,7 @@
       </div>
       <div class="acts">
         <article class="act" data-reveal>
-          <div class="photo photo--zoom"><img src="../img/porto.jpg" alt="Carte postale du port de Gênes avec des paquebots à quai, 1900" loading="lazy"></div>
+          <div class="photo photo--zoom"><picture><source media="(max-width: 860px)" srcset="../img/m/porto.jpg"><img src="../img/porto.jpg" alt="Carte postale du port de Gênes avec des paquebots à quai, 1900" loading="lazy"></picture></div>
           <div class="act__text"><span class="act__num">I</span><div><h3>Le départ</h3><p>Le port de Gênes, carte postale de 1900</p></div></div>
         </article>
         <article class="act" data-reveal data-reveal-delay="1">
@@ -170,7 +170,7 @@
   <section class="section section--mist" id="centro">
     <div class="wrap history">
       <figure class="framed" data-reveal>
-        <div class="photo"><img src="../img/commenda.jpg" alt="La Commenda di San Giovanni di Prè à Gênes, siège du CISEI" loading="lazy"></div>
+        <div class="photo"><picture><source media="(max-width: 860px)" srcset="../img/m/commenda.jpg"><img src="../img/commenda.jpg" alt="La Commenda di San Giovanni di Prè à Gênes, siège du CISEI" loading="lazy"></picture></div>
         <figcaption class="caption"><b>La Commenda di Prè</b>, Gênes — siège du CISEI depuis 2005</figcaption>
       </figure>
       <div data-reveal data-reveal-delay="1">
@@ -192,7 +192,7 @@
 
   <!-- Amici -->
   <section class="section amici" id="amici">
-    <div class="amici__media photo"><img src="../img/porto.jpg" alt="" loading="lazy"><span class="grain"></span></div>
+    <div class="amici__media photo"><picture><source media="(max-width: 860px)" srcset="../img/m/porto.jpg"><img src="../img/porto.jpg" alt="" loading="lazy"></picture><span class="grain"></span></div>
     <div class="wrap">
       <div class="amici__head" data-reveal>
         <div>
@@ -222,6 +222,7 @@
           <a class="btn btn--ghost" href="contatti.html">Contactez-nous</a>
         </div>
       </div>
+      <a class="link link--light tiers-more" href="adesione.html#formule">Comparer les trois formules <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <p class="amici__credit">En arrière-plan : le port de Gênes, carte postale de 1900.</p>
     </div>
   </section>
@@ -244,7 +245,7 @@
   <div class="wrap footer-main">
     <div>
       <a class="brand" href="index.html" aria-label="CISEI, accueil"><svg aria-hidden="true"><use href="#i-logo"/></svg><span class="brand__name"><strong>CISEI</strong><span>Archives de l'émigration</span></span></a>
-      <address>Centro Internazionale Studi Emigrazione Italiana<br>Commenda di Prè · Piazza della Commenda 2<br>16126 Genova · Tél. 010 557 4156</address>
+      <address>Centro Internazionale Studi Emigrazione Italiana<br>Commenda di Prè · Piazza della Commenda 2<br>16126 Genova · Tél. <a href="tel:+390105574156">+39 010 557 4156</a></address>
       <div class="social">
         <a href="https://www.facebook.com/cisei.italiana/" aria-label="Facebook"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-facebook"/></svg></a>
         <a href="https://www.youtube.com/@CiseiGenova" aria-label="YouTube"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-youtube"/></svg></a>
@@ -259,6 +260,6 @@
     <div class="wrap"><span>© 2026 CISEI — Avec le soutien de la Fondazione Compagnia di San Paolo</span><span>Maquette · Photographies du domaine public (Wikimedia Commons)</span></div>
   </div>
 </footer>
-<script src="../js/menu.js?v=20"></script>
+<script src="../js/menu.js?v=29"></script>
 </body>
 </html>
