@@ -784,21 +784,32 @@ html { scrollbar-color: #b7c4cf transparent; }
 .nav .btn--primary:hover { background: #fff; color: var(--ink); border-color: #fff; box-shadow: none; }
 @media (max-width: 860px) { .nav .btn--primary { min-height: 48px; justify-content: center; } }
 
-/* Cartes de formules (Amico / Sostenitore / Finanziatore) : plus légères, effet au survol */
-.tier { padding: 34px 32px 30px; border-radius: 10px; transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s, border-color .35s, background-color .35s; }
+/* Cartes de formules (Amico / Sostenitore / Finanziatore) : plus légères ; la carte survolée passe en blanc */
+.tier { padding: 34px 32px 30px; border-radius: 10px; transition: background-color .35s, border-color .35s, box-shadow .35s, color .35s; }
+.tier :is(h3, .price, .price span, ul, li .icon, .tier__badge, .btn) { transition: color .35s, background-color .35s, border-color .35s; }
 .tier ul { align-content: start; gap: 12px; padding-top: 22px; margin-bottom: 30px; font-size: 15px; }
 .tier li .icon { color: var(--ochre-light); }
 .tier--featured li .icon { color: var(--ochre); }
 .tier__badge { top: 30px; right: 28px; padding: 3px 9px; border-radius: 3px; background: none; border: 1px solid currentColor; color: var(--accent-text); font-size: 11px; letter-spacing: .1em; }
 .tier .btn { min-height: 46px; border-radius: 4px; font-size: 15px; font-weight: 600; }
 .tier .btn--ghost { border-width: 1px; border-color: rgba(255, 255, 255, .45); }
-.tier .price { transition: color .35s; }
-.tier::after { content: ""; position: absolute; left: 32px; right: 32px; top: 0; height: 2px; background: var(--ochre-light); transform: scaleX(0); transform-origin: left; transition: transform .45s cubic-bezier(.2, .7, .2, 1); }
-.tier--featured::after { background: var(--ochre); }
 @media (hover: hover) {
-  .tier:hover { transform: translateY(-8px); border-color: rgba(255, 255, 255, .4); background-color: rgba(255, 255, 255, .1); box-shadow: 0 24px 50px rgba(0, 0, 0, .35); }
-  .tier--featured:hover { background-color: #fff; }
-  .tier:hover::after { transform: scaleX(1); }
-  .tier .btn--ghost:hover { background: #fff; color: var(--ink); border-color: #fff; }
+  .tier:hover { transform: none; background-color: #fff; border-color: #fff; color: var(--text); box-shadow: 0 24px 50px rgba(0, 0, 0, .3); }
+  .tier:hover h3 { color: var(--accent-text); }
+  .tier:hover .price { color: var(--navy); }
+  .tier:hover .price span { color: var(--muted); }
+  .tier:hover ul { border-color: var(--line); color: var(--text); }
+  .tier:hover li .icon { color: var(--ochre); }
+  .tier:hover .btn--ghost { background: var(--ochre); border-color: var(--ochre); color: #fff; }
+  .tier:hover .btn--ghost:hover { background: var(--ochre-hover); border-color: var(--ochre-hover); }
+  /* la carte « Amico » rend la place quand on en survole une autre */
+  .tiers:has(.tier:hover) .tier--featured:not(:hover) { background-color: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .14); color: #fff; box-shadow: none; }
+  .tiers:has(.tier:hover) .tier--featured:not(:hover) h3 { color: var(--ochre-light); }
+  .tiers:has(.tier:hover) .tier--featured:not(:hover) .price { color: #fff; }
+  .tiers:has(.tier:hover) .tier--featured:not(:hover) .price span { color: var(--on-dark-soft); }
+  .tiers:has(.tier:hover) .tier--featured:not(:hover) ul { border-color: rgba(255, 255, 255, .14); color: #d5e0e8; }
+  .tiers:has(.tier:hover) .tier--featured:not(:hover) li .icon { color: var(--ochre-light); }
+  .tiers:has(.tier:hover) .tier--featured:not(:hover) .tier__badge { color: var(--ochre-light); }
+  .tiers:has(.tier:hover) .tier--featured:not(:hover) .btn--primary { background: transparent; border-color: rgba(255, 255, 255, .45); color: #fff; }
 }
-@media (prefers-reduced-motion: reduce) { .tier, .tier::after { transition: none; } .tier:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .tier, .tier * { transition: none !important; } }
