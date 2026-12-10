@@ -778,3 +778,8 @@ html { scrollbar-color: #b7c4cf transparent; }
   .search--slim .btn { height: 54px; justify-content: center; border-radius: 0; }
 }
 .search--slim .btn .icon { display: none; }
+
+/* Bouton « Diventa Amico » de l'en-tête : contour fin */
+.nav .btn--primary { min-height: 38px; padding: 0 18px; background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, .55); border-radius: 4px; font-weight: 600; font-size: 15px; box-shadow: none; transition: background .2s, color .2s, border-color .2s; }
+.nav .btn--primary:hover { background: #fff; color: var(--ink); border-color: #fff; box-shadow: none; }
+@media (max-width: 860px) { .nav .btn--primary { min-height: 48px; justify-content: center; } }
