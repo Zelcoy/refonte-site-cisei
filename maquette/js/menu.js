@@ -315,4 +315,49 @@
     rail.addEventListener('scroll', update, { passive: true });
     update();
   });
+  // Cartes de formules : un fond blanc glisse vers la carte survolée, revient sur « Amico » ensuite.
+  // La carte entière est cliquable (même destination que son bouton).
+  document.querySelectorAll('.tier').forEach(card => {
+    const link = card.querySelector('a[href]');
+    if (!link) return;
+    card.addEventListener('click', e => { if (!e.target.closest('a')) link.click(); });
+  });
+  const mqSpot = window.matchMedia('(hover: hover) and (min-width: 861px)');
+  document.querySelectorAll('.tiers').forEach(group => {
+    const cards = [...group.querySelectorAll('.tier')];
+    const home = group.querySelector('.tier--featured') || cards[0];
+    let spot = null, lit = home;
+    const place = (card, instant) => {
+      if (!spot) return;
+      lit = card;
+      cards.forEach(c => c.classList.toggle('is-lit', c === card));
+      if (instant) spot.style.transition = 'none';
+      spot.style.width = card.offsetWidth + 'px';
+      spot.style.height = card.offsetHeight + 'px';
+      spot.style.transform = `translate(${card.offsetLeft}px, ${card.offsetTop}px)`;
+      if (instant) { spot.offsetWidth; spot.style.transition = ''; }
+    };
+    const on = () => {
+      if (spot) return;
+      spot = document.createElement('div');
+      spot.className = 'tier-spot';
+      spot.setAttribute('aria-hidden', 'true');
+      group.prepend(spot);
+      group.classList.add('has-spot');
+      place(home, true);
+    };
+    const off = () => {
+      if (!spot) return;
+      spot.remove(); spot = null;
+      group.classList.remove('has-spot');
+      cards.forEach(c => c.classList.remove('is-lit'));
+    };
+    const sync = () => (mqSpot.matches ? on() : off());
+    sync();
+    mqSpot.addEventListener('change', sync);
+    cards.forEach(c => c.addEventListener('mouseenter', () => place(c)));
+    group.addEventListener('mouseleave', () => place(home));
+    window.addEventListener('resize', () => place(lit, true));
+    window.addEventListener('load', () => place(lit, true));
+  });
 })();
