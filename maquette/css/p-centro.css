@@ -1,0 +1,39 @@
+/* ==========================================================
+   CISEI — Il Centro (IT et FR) : styles propres à la page
+   Chargé après style.css, pagine.css et m-institution.css
+   ========================================================== */
+
+/* ---------- Organes : rubriques repliables (<details>) ---------- */
+.organi { border-top: 1px solid var(--line); }
+.organo { border-bottom: 1px solid var(--line); }
+.organo > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 14px 2px; list-style: none; cursor: pointer; }
+.organo > summary::-webkit-details-marker { display: none; }
+.organo > summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: -5px 6px 0 0; border-right: 1.5px solid var(--navy); border-bottom: 1.5px solid var(--navy); transform: rotate(45deg); transition: transform .25s; }
+.organo[open] > summary::after { transform: rotate(-135deg); margin-top: 5px; }
+.organo__title { margin: 0; font-family: var(--serif); font-weight: 500; font-size: 24px; line-height: 1.2; color: var(--navy); }
+.organo__count { font-family: var(--sans); font-weight: 400; font-size: 15px; color: var(--muted); }
+.organo > summary:hover .organo__title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.organo__body { padding: 4px 0 32px; }
+.organo__sub { margin: 18px 0 12px; font-family: var(--sans); font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.organo__sub:first-child { margin-top: 4px; }
+.organo__sub span { font-weight: 400; letter-spacing: 0; }
+.organo ul.logos, .organo ul.people { margin: 0; padding: 0; list-style: none; }
+
+/* Comité scientifique : liste alphabétique en colonnes, noms seuls */
+.names { margin: 0; padding: 0; list-style: none; columns: 4 180px; column-gap: 32px; }
+.names li { break-inside: avoid; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 16px; color: var(--ink); }
+
+/* ---------- Partenaires : liens externes (nouvel onglet) ---------- */
+.logo-card--ext strong .ext-icon { display: inline; width: 14px; height: 14px; vertical-align: -1px; margin-left: 2px; color: var(--accent-text); }
+.page a.logo-card--ext:hover { transform: none; box-shadow: none; border-color: var(--navy); }
+.page a.logo-card--ext:hover strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+
+@media (max-width: 860px) {
+  .organo > summary { min-height: 56px; padding: 12px 2px; }
+  .organo__title { font-size: 20px; }
+  .organo__count { font-size: 14px; }
+  .organo__body { padding-bottom: 20px; }
+  .names { columns: 2; column-gap: 16px; }
+  .names li { padding: 10px 0; font-size: 15.5px; }
+  .page .organo .people { border-top: 0; }
+}

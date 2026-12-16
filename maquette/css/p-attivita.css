@@ -1,0 +1,64 @@
+/* ==========================================================
+   Attività — archive des initiatives (filtres type / année)
+   et grille des vidéos. Propre à attivita.html (it + fr).
+   ========================================================== */
+
+/* ---------- Archive des initiatives ---------- */
+.ev [hidden] { display: none !important; }
+.ev-note { margin-bottom: 28px; }
+.ev-note .icon { margin-top: 1px; }
+.ev-note strong { font-weight: 700; }
+
+.ev-filter { display: grid; gap: 10px; margin-bottom: 40px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.ev-filter__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ev-filter__label { flex: 0 0 56px; font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.ev-chip {
+  min-height: 36px; padding: 5px 14px; border: 1px solid var(--line); border-radius: 999px;
+  background: #fff; font: inherit; font-size: 14.5px; font-weight: 600; line-height: 1.2; color: var(--navy);
+  cursor: pointer; transition: border-color .2s, background-color .2s, color .2s;
+}
+.ev-chip:hover { border-color: var(--navy); }
+.ev-chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.ev-chip:focus-visible, .ev-reset:focus-visible, .vid:focus-visible, .ev-doc:focus-visible { outline: 2px solid var(--ochre); outline-offset: 3px; }
+.ev-filter__count { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+
+.ev .ev-filter + .year-head, .ev .year-head.is-lead { margin-top: 0; }
+.ev-type { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.ev-doc {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 8px;
+  font-size: 14.5px; font-weight: 600; color: var(--navy);
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+}
+.ev-doc:hover { color: var(--accent-text); }
+.ev-empty { padding: 22px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--muted); }
+.ev-reset { padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: var(--navy); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+/* ---------- Vidéos ---------- */
+.vid-head { margin-bottom: 40px; }
+#video .docs.vids { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 36px 24px; border-top: 0; }
+#video .docs.vids a.vid { display: flex; flex-direction: column; gap: 14px; height: 100%; padding: 0; border: 0; background: none; }
+.vid__thumb { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 6px; background: var(--cool); }
+.vid__thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+#video .vid__thumb .icon { position: absolute; left: 12px; bottom: 12px; width: 38px; height: 38px; border-radius: 50%; background: rgba(11, 31, 46, .72); color: #fff; stroke-width: 1.4; }
+.vid__body { display: block; }
+#video .vid strong { font-size: 18.5px; line-height: 1.3; }
+#video .vid:hover strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.vid__desc { display: block; margin-top: 6px; font-size: 14.5px; line-height: 1.5; }
+#video .vid__meta { display: block; margin-top: 8px; font-size: 13.5px; font-weight: 600; color: var(--accent-text); }
+
+@media (max-width: 860px) {
+  .ev-note { margin-bottom: 18px; }
+  .ev-filter { gap: 8px; margin-bottom: 8px; padding-bottom: 16px; }
+  .ev-filter__row { gap: 6px; }
+  .ev-filter__label { flex-basis: 100%; margin-top: 4px; }
+  .ev-chip { min-height: 38px; padding: 5px 12px; font-size: 14px; }
+  .ev-type { font-size: 11.5px; }
+
+  .vid-head { margin-bottom: 18px; }
+  #video .docs.vids { display: block; border-top: 1px solid var(--line); }
+  #video .docs.vids a.vid { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; align-items: start; height: auto; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .vid__thumb { border-radius: 4px; }
+  #video .vid__thumb .icon { left: 6px; bottom: 6px; width: 26px; height: 26px; }
+  #video .vid strong { font-size: 17px; }
+  #video .vid__meta { margin-top: 4px; font-size: 13.5px; font-weight: 400; color: var(--muted); }
+}
