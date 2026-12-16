@@ -56,6 +56,9 @@
     };
     const un = (t) => t.replace(/&amp;/g, '&');
     const portName = L.port[d] || L.port.us;
+    // la page Adhésion rappelle la fiche qu'on regardait et y ramène après l'adhésion
+    const joinHref = 'adesione.html?fiche=1#aderisci';
+    try { sessionStorage.setItem('cisei-join', JSON.stringify({ name: `${p.get('n')} ${p.get('c') || 'Canepa'}`, place: `${L.country[d] || L.country.us}, ${p.get('a')}`, sur: p.get('c') || 'Canepa', href: 'scheda.html' + location.search })); } catch (e) { /* stockage indisponible */ }
 
     document.title = document.title.replace(/^[^—–|-]+/, `${p.get('n')} ${p.get('c') || 'Canepa'} `);
     document.querySelectorAll('.record-top .crumbs > span')[1].textContent = `${L.arch} / ${L.country[d] || L.country.us} / ${year}`;
@@ -69,7 +72,7 @@
     if (printBtn) {
       printBtn.classList.replace('btn--primary', 'btn--line'); printBtn.classList.remove('btn--sm');
       printBtn.lastChild.textContent = ' ' + L.print;
-      printBtn.insertAdjacentHTML('afterend', `<a class="btn btn--primary" href="adesione.html">${lockSvg} ${L.unlock}</a>`);
+      printBtn.insertAdjacentHTML('afterend', `<a class="btn btn--primary" href="${joinHref}">${lockSvg} ${L.unlock}</a>`);
     }
 
     const step = (s, strong, span, key) => `<li${key ? ' class="is-key"' : ''}><small>${s}</small><strong>${strong}</strong><span>${span}</span></li>`;
@@ -93,7 +96,7 @@
     const cite = aside.querySelector('.cite');
     [...aside.children].forEach((el) => { if (el !== cite) el.remove(); });
     cite.querySelector('#citation').textContent = un(L.cite);
-    cite.insertAdjacentHTML('beforebegin', `<h2 style="margin-bottom:4px">${L.docH}</h2><div class="lock lock--stack"><span class="lock__icon">${lockSvg.replace('icon--sm', 'icon--lg')}</span><div><h2>${L.lockH}</h2><p>${L.lockP}</p></div><a class="btn btn--primary" href="adesione.html">${L.join}</a></div>`);
+    cite.insertAdjacentHTML('beforebegin', `<h2 style="margin-bottom:4px">${L.docH}</h2><div class="lock lock--stack"><span class="lock__icon">${lockSvg.replace('icon--sm', 'icon--lg')}</span><div><h2>${L.lockH}</h2><p>${L.lockP}</p></div><a class="btn btn--primary" href="${joinHref}">${L.join}</a></div>`);
 
     // compagnons et récit associé : propres à la fiche d'exemple
     document.querySelector('.companions')?.closest('section')?.remove();

@@ -540,6 +540,23 @@
     });
     update();
 
+    // Venue d'une fiche gratuite : on rappelle la fiche à débloquer et on préremplit le nom recherché
+    const J = isFr
+      ? { unlock: (n, p) => `Après votre adhésion, vous pourrez consulter la fiche complète de <strong>${n}</strong> (${p}).`, back: 'Revenir à la fiche', welcome: 'Bienvenue parmi les Amis du CISEI', mock: 'Aucune donnée n’a été envoyée.', recap: (plan, price, mail) => `Votre demande d’adhésion <strong>${plan} · ${price}</strong> est enregistrée. Le Centre vous écrira à <strong>${mail}</strong>.`, online: 'Votre adhésion sera active dès la confirmation du paiement.', offline: 'Votre adhésion sera active dès que le Centre aura reçu votre paiement : les modalités vous sont envoyées par e-mail.', passport: 'Vous recevrez ensuite votre Passeport CISEI, valable un an.', toRecord: (n) => `Revenir à la fiche de ${n}`, toSearch: 'Retour à la recherche', home: 'Retour à l’accueil' }
+      : { unlock: (n, p) => `Dopo l’adesione potrai consultare la scheda completa di <strong>${n}</strong> (${p}).`, back: 'Torna alla scheda', welcome: 'Ti diamo il benvenuto tra gli Amici del CISEI', mock: 'Nessun dato è stato inviato.', recap: (plan, price, mail) => `La tua richiesta di adesione <strong>${plan} · ${price}</strong> è registrata. Il Centro ti scriverà a <strong>${mail}</strong>.`, online: 'L’adesione sarà attiva appena confermato il pagamento.', offline: 'L’adesione sarà attiva appena il Centro avrà ricevuto il pagamento: le modalità ti arrivano per email.', passport: 'Riceverai poi il tuo Passaporto CISEI, valido un anno.', toRecord: (n) => `Torna alla scheda di ${n}`, toSearch: 'Torna alla ricerca', home: 'Torna alla home' };
+    const store = (k) => { try { return JSON.parse(sessionStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+    const escH = (t) => String(t || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const fromRec = new URLSearchParams(location.search).has('fiche') ? store('cisei-join') : null;
+    const res = store('cisei-res');
+    const cerca = joinForm.querySelector('#f-cerca');
+    if (cerca && !cerca.value) cerca.value = (fromRec && fromRec.sur) || (res && res.q) || '';
+    if (fromRec) {
+      const note = document.createElement('div');
+      note.className = 'join-from';
+      note.innerHTML = `${svg('file', 'icon')}<p>${J.unlock(escH(fromRec.name), escH(fromRec.place))}</p><a class="link" href="${escH(fromRec.href)}">${J.back}</a>`;
+      joinForm.closest('.join').before(note);
+    }
+
     // Champs obligatoires : message sous le champ, au lieu d'un échec silencieux
     joinForm.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -561,7 +578,23 @@
         first = first || f;
       });
       if (first) { first.focus(); first.closest('.field, label').scrollIntoView({ block: 'center' }); return; }
-      submit.firstChild.textContent = T.done + ' ';
+      // Écran de confirmation à la place du formulaire
+      const r = radios.find((x) => x.checked) || radios[0];
+      const l = r.closest('label');
+      const offline = !!joinForm.querySelector('input[name="pay"]:checked[data-offline]');
+      const links = [];
+      if (fromRec) links.push(`<a class="btn btn--primary" href="${escH(fromRec.href)}">${escH(J.toRecord(fromRec.name))}</a>`);
+      if (res && res.back) links.push(`<a class="btn ${links.length ? 'btn--line' : 'btn--primary'}" href="ricerca.html${escH(res.back)}">${J.toSearch}</a>`);
+      if (!links.length) links.push(`<a class="btn btn--primary" href="index.html">${J.home}</a>`);
+      const done = document.createElement('div');
+      done.className = 'join-done';
+      done.setAttribute('role', 'status');
+      done.innerHTML = `<span class="join-done__icon">${svg('check', 'icon icon--lg')}</span><h3 tabindex="-1">${J.welcome}</h3><p>${J.recap(escH(l.querySelector('strong').textContent.trim()), escH(l.querySelector('b').textContent.trim()), escH(joinForm.querySelector('#f-email').value.trim()))}</p><p>${offline ? J.offline : J.online} ${J.passport}</p><div class="actions">${links.join('')}</div><p class="join-done__mock"><span class="tag tag--warn">Maquette</span> ${J.mock}</p>`;
+      joinForm.replaceWith(done);
+      bar.remove(); document.body.classList.remove('has-bottom-bar');
+      document.querySelector('.join-from')?.remove();
+      done.scrollIntoView({ block: 'start' });
+      done.querySelector('h3').focus({ preventScroll: true });
     });
   }
 
