@@ -102,6 +102,7 @@
     });
     const pref = { us: 'CG', br: 'MI', ar: 'CM', ca: 'CA', au: 'AU' };
     data.forEach((r, i) => { r.id = `${r.year <= 1856 ? 'GE' : pref[r.dest]}-${r.year}-${String(10000 + ((i * 7919) % 89999)).padStart(5, '0')}`; });
+    fixed[0].id = 'CG-1920-04471';
     data.forEach((r) => { r.dec = decades.findIndex(([a, b]) => r.year >= a && r.year <= b); r.fixed = fixed.includes(r); });
 
     const box = (sel) => [...filters.querySelectorAll(sel)];
@@ -116,7 +117,14 @@
     if (params.get('cognome')?.trim()) q.cognome = params.get('cognome').trim();
     if (params.get('nome')?.trim()) q.nome = params.get('nome').trim();
     const dest = params.get('dest');
-    if (dest) {
+    const fromUrl = params.has('f');
+    if (fromUrl) {
+      const f = params.get('f').split(',');
+      if (varBox) varBox.checked = f.includes('v');
+      destBoxes.forEach((b) => { b.checked = f.includes(b.dataset.dest); });
+      decBoxes.forEach((b) => { b.checked = f.includes('d' + b.dataset.dec); });
+      srcBoxes.forEach((b) => { b.checked = f.includes(b.dataset.reg); });
+    } else if (dest) {
       const hit = destBoxes.find((b) => norm(nameOf(b)) === norm(dest));
       destBoxes.forEach((b) => { b.checked = b === hit; });
     }
@@ -138,6 +146,8 @@
     (document.querySelector('.tip--inline') || chipsBox).after(empty);
     const mq = window.matchMedia('(max-width: 860px)');
     const PAGE = 20;
+    const p0 = Math.max(1, +params.get('p') || 1);
+    if (sortSel && params.get('t')) sortSel.selectedIndex = +params.get('t') || 0;
     let page = 1; let shown = PAGE;
 
     const href = (r) => (r === fixed[0] ? 'scheda.html' : 'scheda.html?' + new URLSearchParams({ id: r.id, c: r.sur, n: r.first, e: r.age, o: r.town, s: r.ship, a: r.year, d: r.dest, q: q.cognome }));
@@ -166,6 +176,15 @@
       // 0 = pertinence : les fiches complètes d'exemple d'abord, puis par année
       res.sort((a, b) => (how === 0 && ((b.fixed - a.fixed) || (a.fixed && b.fixed && fixed.indexOf(a) - fixed.indexOf(b)) || (exact(b) - exact(a)))) || (how === 2 ? a.first.localeCompare(b.first) : how === 3 ? a.age - b.age : a.year - b.year));
       const n = res.length;
+      // l'adresse garde la recherche (retour depuis une fiche, lien partagé)
+      const st = new URLSearchParams({ cognome: q.cognome });
+      if (q.nome) st.set('nome', q.nome);
+      st.set('f', [varBox?.checked ? 'v' : '', ...dsel, ...ksel.map((k) => 'd' + k), ...ssel].filter(Boolean).join(','));
+      const pg = mq.matches ? Math.ceil(shown / PAGE) : page;
+      if (pg > 1) st.set('p', pg);
+      if (how) st.set('t', how);
+      history.replaceState(null, '', '?' + st);
+      try { sessionStorage.setItem('cisei-res', JSON.stringify({ back: '?' + st, q: q.cognome, items: res.map((r) => [r.id, href(r)]) })); } catch (e) { /* stockage indisponible */ }
 
       // titre, étiquettes, champ Destination, bouton du panneau
       title.firstChild.textContent = L.found(n) + ' ';
@@ -256,15 +275,26 @@
       q.cognome = inCog.value.trim() || 'Canepa'; q.nome = inNome.value.trim();
       const d = sel.selectedIndex ? norm(sel.value) : '';
       destBoxes.forEach((b) => { b.checked = !!d && norm(nameOf(b)) === d; });
-      const u = new URLSearchParams({ cognome: q.cognome }); if (q.nome) u.set('nome', q.nome); if (d) u.set('dest', sel.value);
-      history.replaceState(null, '', '?' + u);
       page = 1; shown = PAGE; render();
       document.querySelector('.page-top')?.classList.add('is-collapsed');
     });
     inCog.value = q.cognome; inNome.value = q.nome;
     render();
     filters.dispatchEvent(new Event('change', { bubbles: true }));
+    // retour depuis une fiche : on rouvre la page qui contient la dernière fiche consultée
+    let last = null; let pl = p0;
+    try {
+      last = sessionStorage.getItem('cisei-last'); sessionStorage.removeItem('cisei-last');
+      const k = fromUrl && last ? JSON.parse(sessionStorage.getItem('cisei-res') || '{"items":[]}').items.findIndex(([x]) => x === last) : -1;
+      if (k > -1) pl = Math.floor(k / PAGE) + 1;
+    } catch (e) { /* rien */ }
+    if (pl > 1) { page = pl; shown = pl * PAGE; render(); }
     announce = true;
+    const lastRow = fromUrl && last && [...document.querySelectorAll('.results a.row')].find((a) => a.getAttribute('href').includes(last) || (last === 'CG-1920-04471' && a.getAttribute('href') === 'scheda.html'));
+    if (lastRow) {
+      lastRow.classList.add('is-last');
+      requestAnimationFrame(() => { lastRow.scrollIntoView({ block: 'center' }); lastRow.focus({ preventScroll: true }); });
+    }
   }
 
   // Fiche : les données absentes du registre sont atténuées

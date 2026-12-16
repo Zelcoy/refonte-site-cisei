@@ -218,3 +218,23 @@
   .lock.lock--stack h2 { color: var(--navy); }
   .lock.lock--stack p { opacity: 1; }
 }
+
+/* Fiche : fil d'Ariane et navigation entre les fiches des résultats */
+.record-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; margin-bottom: 36px; }
+.record-top .record-nav .crumbs { margin-bottom: 0; }
+.record-pager { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--on-dark-soft); font-variant-numeric: tabular-nums; }
+.record-pager > span:not([aria-hidden]) { padding-inline: 6px; white-space: nowrap; }
+.record-pager a, .record-pager > span[aria-hidden] { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid rgba(255, 255, 255, .22); border-radius: 50%; color: #fff; transition: background .2s, border-color .2s; }
+.record-pager a:hover { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .5); }
+.record-pager > span[aria-hidden] { opacity: .3; }
+.record-title .tools .btn .icon { flex: none; }
+/* Résultats : la fiche qu'on vient de consulter est repérée au retour */
+.results a.row.is-last { background: var(--mist); box-shadow: inset 3px 0 0 var(--ochre); }
+@media (max-width: 860px) {
+  .record-nav { flex-wrap: nowrap; align-items: flex-start; margin-bottom: 8px; }
+  .record-nav .crumbs { flex: 1; min-width: 0; }
+  .record-nav .crumbs > span[aria-hidden] { display: none; }
+  .record-pager { gap: 8px; }
+  .record-pager > span:not([aria-hidden]) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .record-pager a, .record-pager > span[aria-hidden] { width: 44px; height: 44px; }
+}
