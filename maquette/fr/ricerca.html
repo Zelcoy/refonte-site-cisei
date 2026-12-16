@@ -12,7 +12,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
-  <link rel="stylesheet" href="../css/style.css?v=29">
+  <link rel="stylesheet" href="../css/style.css?v=44">
+  <link rel="stylesheet" href="../css/m-ricerca.css?v=44">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -75,9 +76,8 @@
       <nav class="crumbs" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span><a href="ricerca.html">Archives</a><span aria-hidden="true">/</span><span>Recherche</span></nav>
       <form class="search" role="search">
         <div class="search__field"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><label for="r-cognome">Nom de famille</label><input id="r-cognome" value="Canepa" autocomplete="family-name" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="search"></div>
-        <div class="search__field"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg><label for="r-nome">Prénom</label><input id="r-nome" placeholder="Tous"></div>
-        <div class="search__field"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><label for="r-dest">Destination</label><select id="r-dest"><option>Toutes les destinations</option><option selected>États-Unis</option><option>Argentine</option><option>Brésil</option></select></div>
-        <div class="search__field"><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg><label for="r-per">Période</label><select id="r-per"><option>1820 – 1950</option><option>1880 – 1919</option></select></div>
+        <div class="search__field"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg><label for="r-nome">Prénom</label><input id="r-nome" placeholder="Facultatif"></div>
+        <div class="search__field"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><label for="r-dest">Destination</label><select id="r-dest"><option>Toutes les destinations</option><option selected>États-Unis</option><option>Argentine</option><option>Brésil</option><option>Canada</option><option>Australie</option></select></div>
         <button class="btn btn--primary" type="submit">Rechercher</button>
       </form>
     </div>
@@ -86,49 +86,51 @@
   <main id="main" class="wrap results">
     <aside class="filters" id="filters" aria-label="Filtres">
       <div class="filters__head"><h2>Filtrer</h2><a href="ricerca.html">Réinitialiser</a></div>
+      <div class="opts opts--var"><label><input type="checkbox" data-var> Inclure les variantes du nom <span class="count">12</span></label></div>
       <details open>
         <summary>Destination <svg class="icon icon--sm"><use href="#i-chevron"/></svg></summary>
         <div class="opts">
-          <label><input type="checkbox" checked> États-Unis <span class="count">62</span></label>
-          <label><input type="checkbox"> Argentine <span class="count">31</span></label>
-          <label><input type="checkbox"> Brésil <span class="count">24</span></label>
-          <label><input type="checkbox"> Canada <span class="count">7</span></label>
-          <label><input type="checkbox"> Australie <span class="count">4</span></label>
+          <label><input type="checkbox" data-dest="us" checked> États-Unis <span class="count">62</span></label>
+          <label><input type="checkbox" data-dest="ar"> Argentine <span class="count">31</span></label>
+          <label><input type="checkbox" data-dest="br"> Brésil <span class="count">24</span></label>
+          <label><input type="checkbox" data-dest="ca"> Canada <span class="count">7</span></label>
+          <label><input type="checkbox" data-dest="au"> Australie <span class="count">4</span></label>
         </div>
       </details>
       <details open>
         <summary>Décennie de départ <svg class="icon icon--sm"><use href="#i-chevron"/></svg></summary>
         <div class="opts">
-          <label><input type="checkbox"> 1880–1889 <span class="count">18</span></label>
-          <label><input type="checkbox"> 1890–1899 <span class="count">27</span></label>
-          <label><input type="checkbox"> 1900–1909 <span class="count">49</span></label>
-          <label><input type="checkbox"> 1910–1919 <span class="count">34</span></label>
-          <label><input type="checkbox"> 1920–1929 <span class="count">21</span></label>
+          <label><input type="checkbox" data-dec="0"> avant 1880 <span class="count">6</span></label>
+          <label><input type="checkbox" data-dec="1"> 1880–1889 <span class="count">9</span></label>
+          <label><input type="checkbox" data-dec="2"> 1890–1899 <span class="count">13</span></label>
+          <label><input type="checkbox" data-dec="3"> 1900–1909 <span class="count">22</span></label>
+          <label><input type="checkbox" data-dec="4"> 1910–1919 <span class="count">11</span></label>
+          <label><input type="checkbox" data-dec="5"> 1920–1929 <span class="count">1</span></label>
+          <label><input type="checkbox" data-dec="6"> 1930–1950 <span class="count">0</span></label>
         </div>
       </details>
       <details>
-        <summary>Source <svg class="icon icon--sm"><use href="#i-chevron"/></svg></summary>
+        <summary>Registre <svg class="icon icon--sm"><use href="#i-chevron"/></svg></summary>
         <div class="opts">
-          <label><input type="checkbox"> Castle Garden, New York <span class="count">62</span></label>
-          <label><input type="checkbox"> Memorial do Imigrante <span class="count">24</span></label>
-          <label><input type="checkbox"> CEMLA, Buenos Aires <span class="count">31</span></label>
-          <label><input type="checkbox"> Archives d'État de Gênes <span class="count">11</span></label>
+          <label><input type="checkbox" data-reg="dep"> Départs du port de Gênes <span class="count">6</span></label>
+          <label><input type="checkbox" data-reg="arr"> Arrivées dans le pays d'accueil <span class="count">56</span></label>
         </div>
       </details>
-      <div class="tip"><strong><svg class="icon icon--sm"><use href="#i-bulb"/></svg> Conseil</strong>Les noms de famille étaient souvent transcrits à l'oreille par les employés. Essayez aussi les variantes : <a class="link" href="ricerca.html">Canepà</a>, <a class="link" href="ricerca.html">Kanepa</a>, <a class="link" href="ricerca.html">Canevari</a>.</div>
+      <div class="tip"><strong><svg class="icon icon--sm"><use href="#i-bulb"/></svg> Conseil</strong>Les noms de famille étaient souvent transcrits à l'oreille par les employés. Cochez « Inclure les variantes » ou essayez : <a class="link" href="ricerca.html?cognome=Kanepa">Kanepa</a>, <a class="link" href="ricerca.html?cognome=Canapa">Canapa</a>, <a class="link" href="ricerca.html?cognome=Cannepa">Cannepa</a>.</div>
     </aside>
 
     <section aria-labelledby="res-title">
       <div class="results__head">
         <div>
           <span class="tag tag--warn">Données d'exemple</span>
-          <h1 id="res-title" style="margin-top:12px">62 personnes trouvées pour <em>« Canepa »</em></h1>
+          <h1 id="res-title" style="margin-top:12px">62 personnes trouvées <span class="res-q">pour <em>« Canepa »</em></span></h1>
         </div>
         <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
           <button class="btn btn--line filters-toggle" aria-controls="filters" aria-expanded="false"><svg class="icon icon--sm"><use href="#i-filter"/></svg> Filtres</button>
-          <label class="sort">Trier par <select><option>Année de départ</option><option>Nom</option><option>Âge</option></select></label>
+          <label class="sort">Trier par <select><option>Pertinence</option><option>Année de départ</option><option>Nom</option><option>Âge</option></select></label>
         </div>
       </div>
+      <p class="sr-only" id="res-live" aria-live="polite" aria-atomic="true"></p>
       <div class="chips">
         <span class="chip">États-Unis <button aria-label="Retirer le filtre États-Unis"><svg class="icon icon--sm"><use href="#i-close"/></svg></button></span>
       </div>
@@ -184,6 +186,7 @@
     <div class="wrap"><span>© 2026 CISEI — Avec le soutien de la Fondazione Compagnia di San Paolo</span><span>Maquette · Photographies du domaine public (Wikimedia Commons)</span></div>
   </div>
 </footer>
-<script src="../js/menu.js?v=29"></script>
+<script src="../js/menu.js?v=44"></script>
+<script src="../js/m-ricerca.js?v=44"></script>
 </body>
 </html>

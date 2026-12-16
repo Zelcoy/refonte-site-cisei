@@ -187,3 +187,10 @@ a.logo-card:hover { box-shadow: var(--shadow-1); }
   .year-head.is-foldable:not(.is-open) + .timeline { display: none; }
   .year-head:first-child + .timeline { margin-bottom: 24px; }
 }
+@media (max-width: 860px) {
+  /* En-tête de page : le sur-titre répétait le fil d'Ariane */
+  .page-hero .wrap > .label { display: none; }
+  .page-hero .crumbs { margin-bottom: 6px; }
+  .page-hero h1 { margin-top: 4px; }
+  .page-hero .wrap { padding-bottom: 28px; }
+}

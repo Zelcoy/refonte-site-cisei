@@ -202,21 +202,27 @@
 
   // Sous-menu de page : met en évidence la section visible
   const subLinks = [...document.querySelectorAll('.subnav a[href^="#"]')];
-  if (subLinks.length && 'IntersectionObserver' in window) {
-    const map = new Map(subLinks.map((a) => [document.getElementById(a.getAttribute('href').slice(1)), a]));
-    const spy = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        const a = map.get(e.target);
-        subLinks.forEach((l) => l.classList.remove('is-active'));
-        if (!a) return;
-        a.classList.add('is-active');
+  if (subLinks.length) {
+    const secs = subLinks.map((a) => [document.getElementById(a.getAttribute('href').slice(1)), a]).filter(([sec]) => sec);
+    let current = null, ticking = false;
+    const spy = () => {
+      ticking = false;
+      const line = window.innerHeight * 0.4;
+      let hit = secs[0];
+      secs.forEach((pair) => { if (pair[0].getBoundingClientRect().top <= line) hit = pair; });
+      const a = hit && hit[1];
+      if (!a || a === current) return;
+      current = a;
+      subLinks.forEach((l) => l.classList.toggle('is-active', l === a));
+      if (!mqMobile.matches) {
         const ul = a.closest('ul');
         const r = a.getBoundingClientRect(), ur = ul.getBoundingClientRect();
         ul.scrollBy({ left: r.left - ur.left - (ur.width - r.width) / 2, behavior: 'smooth' });
-      });
-    }, { rootMargin: '-40% 0px -55% 0px' });
-    map.forEach((_, sec) => sec && spy.observe(sec));
+      }
+    };
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
+    window.addEventListener('hashchange', () => setTimeout(spy, 50));
+    spy();
   }
 
   // Bouton « retour en haut »
@@ -227,7 +233,14 @@
   toTop.innerHTML = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';
   toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
   document.body.appendChild(toTop);
-  window.addEventListener('scroll', () => toTop.classList.toggle('is-visible', window.scrollY > 900), { passive: true });
+  let lastY = window.scrollY;
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (!mqMobile.matches) toTop.classList.toggle('is-visible', y > 900);
+    else if (y <= 1200 || y > lastY + 2) toTop.classList.remove('is-visible');
+    else if (y < lastY - 2) toTop.classList.add('is-visible');
+    lastY = y;
+  }, { passive: true });
 
   // Défilement doux vers les ancres de la page
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.style.scrollBehavior = 'smooth';
@@ -403,6 +416,24 @@
     }
   }
 
+  // Sous-menu de page sur téléphone : bouton « In questa pagina » qui déplie la liste des sections
+  document.querySelectorAll('.subnav').forEach((sub) => {
+    const ul = sub.querySelector('ul');
+    if (!ul) return;
+    const t = document.createElement('button');
+    t.type = 'button';
+    t.className = 'subnav__toggle';
+    t.setAttribute('aria-expanded', 'false');
+    const first = ul.querySelector('a');
+    t.innerHTML = `<small>${isFr ? 'Dans cette page' : 'In questa pagina'}</small><strong class="subnav__current">${first ? first.textContent : ''}</strong>`;
+    ul.before(t);
+    const set = (open) => { sub.classList.toggle('is-open', open); t.setAttribute('aria-expanded', String(open)); };
+    t.addEventListener('click', () => set(!sub.classList.contains('is-open')));
+    ul.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+    document.addEventListener('click', (e) => { if (!sub.contains(e.target)) set(false); });
+    new MutationObserver(() => { const a = ul.querySelector('a.is-active'); if (a) t.querySelector('strong').textContent = a.textContent; }).observe(ul, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  });
+
   // Sous-menu de page : un dégradé signale les liens cachés à droite
   document.querySelectorAll('.subnav ul').forEach((ul) => {
     const sub = ul.closest('.subnav');
@@ -526,7 +557,7 @@
         const err = document.createElement('small');
         err.className = f.type === 'checkbox' ? 'consent__error' : 'field__error';
         err.textContent = msg;
-        box.appendChild(err);
+        if (f.type === 'checkbox') box.appendChild(err); else f.after(err);
         first = first || f;
       });
       if (first) { first.focus(); first.closest('.field, label').scrollIntoView({ block: 'center' }); return; }

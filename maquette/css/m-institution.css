@@ -1,0 +1,90 @@
+/* ==========================================================
+   CISEI — Il Centro, Trasparenza, Note legali : lecture sur téléphone
+   (chargé après pagine.css sur ces trois pages, IT et FR)
+   ========================================================== */
+
+/* Ordinateur aussi : sous-titre « Altri documenti » (Trasparenza)
+   et icône « page » pour un lien qui n'est pas un PDF (Il Centro). */
+.docs-head { margin: 44px 0 10px; font-family: var(--sans); font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.doc__icon--page .icon { width: 20px; height: 20px; color: var(--navy); }
+
+@media (max-width: 860px) {
+  /* ---------- Rythme commun : moins de vide entre les sections ---------- */
+  .page .section { padding-block: 44px; }
+  .page .page-hero + .section, .page .subnav + .section { padding-top: 26px; }
+  .page .two-col { gap: 0; }
+  .page .h2 { font-size: 31px; line-height: 1.1; }
+  .page .two-col .h2 { margin: 10px 0 18px; }
+  .page .section-head { gap: 8px; margin-bottom: 22px; }
+  .page .section-head .label { margin-bottom: 10px; }
+  .page .section-head .h2 { margin: 0 0 4px; }
+  .page .section-head p { font-size: 16px; line-height: 1.55; }
+  .page .text p { font-size: 16.5px; line-height: 1.65; margin-bottom: 1em; }
+
+  /* Liens dans une phrase : pas de marge verticale qui écarte les lignes */
+  .page .section-head p a.link, .page .legal a.link { display: inline; padding: 0; }
+  .page .section-head p a.link { overflow-wrap: anywhere; }
+
+  /* ---------- Il Centro · Chi siamo ---------- */
+  /* Le menu « In questa pagina » affiche déjà « Chi siamo » juste au-dessus */
+  #chi-siamo .label { display: none; }
+  #chi-siamo .h2 { margin-top: 0; }
+
+  /* Chiffres clés : une bande fine sur trois colonnes */
+  #chi-siamo .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 4px 0 22px; background: none; border: 0; border-block: 1px solid var(--line); border-radius: 0; }
+  #chi-siamo .facts > * { display: block; padding: 14px 8px 14px 0; background: none; }
+  #chi-siamo .facts > * + * { padding-left: 12px; border-left: 1px solid var(--line); }
+  #chi-siamo .facts strong { display: block; flex: none; font-size: 26px; line-height: 1.1; }
+  #chi-siamo .facts span { display: block; margin-top: 4px; font-size: 14px; line-height: 1.3; }
+
+  /* Historique replié (construit par js/m-institution.js) */
+  .m-fold { margin-top: 6px; border-block: 1px solid var(--line); }
+  .m-fold > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 12px 2px; list-style: none; cursor: pointer; font-family: var(--serif); font-weight: 500; font-size: 19px; color: var(--navy); }
+  .m-fold > summary::-webkit-details-marker { display: none; }
+  .m-fold > summary::after { content: ""; flex: none; width: 8px; height: 8px; margin: -4px 4px 0 6px; border-right: 2px solid var(--navy); border-bottom: 2px solid var(--navy); transform: rotate(45deg); transition: transform .25s; }
+  .m-fold[open] > summary::after { transform: rotate(-135deg); margin-top: 4px; }
+  .m-fold[open] { padding-bottom: 6px; }
+  .text .m-fold p:last-child { margin-bottom: 8px; }
+
+  /* ---------- Il Centro · La sede : titre, photo pleine largeur, texte ---------- */
+  #sede .history { display: flex; flex-direction: column; gap: 0; }
+  #sede .history > div { display: contents; }
+  #sede .label { order: 1; align-self: flex-start; }
+  #sede .h2 { order: 2; margin: 10px 0 18px; }
+  #sede .framed { order: 3; max-width: none; margin: 0 calc(-1 * var(--gutter)) 20px; }
+  #sede .framed .photo { aspect-ratio: 3 / 2; margin: 0; border-radius: 0; overflow: hidden; box-shadow: none; }
+  #sede .framed .caption { margin-top: 8px; padding-inline: var(--gutter); }
+  #sede .text { order: 4; }
+  #sede .link { order: 5; align-self: flex-start; min-height: 44px; padding-block: 0; }
+
+  /* ---------- Il Centro · Staff ---------- */
+  #staff .section-head p a.link { display: flex; width: fit-content; align-items: center; min-height: 44px; }
+  #staff .member small { font-size: 14px; letter-spacing: .06em; }
+
+  /* ---------- Documents (Il Centro, Trasparenza) ---------- */
+  .page .docs a { gap: 14px; padding: 14px 0; min-height: 64px; }
+  .page .docs strong { font-size: 18.5px; }
+  .page .docs small { display: block; font-size: 14.5px; line-height: 1.35; }
+  .page .docs a > .icon { margin-right: 4px; }
+  .docs-head { margin: 32px 0 8px; font-size: 13.5px; }
+  .page .doc__icon { font-size: 12.5px; }
+
+  /* ---------- Trasparenza ---------- */
+  /* « Documenti » répétait le titre de la page : on garde le titre de section */
+  .two-col:has(.docs-head) > div:first-child .label { display: none; }
+  .two-col:has(.docs-head) .h2 { margin-top: 0; }
+  .two-col:has(.docs-head) .text { margin-bottom: 14px !important; }
+  .two-col:has(.docs-head) .text p { font-size: 16px; line-height: 1.55; color: var(--muted); }
+
+  /* ---------- Note legali ---------- */
+  /* Colonne de gauche réduite à un sur-titre qui répète l'en-tête */
+  .two-col > div:has(+ .legal) { display: none; }
+  .legal h2 { margin: 26px 0 8px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 23px; }
+  .legal h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+  .legal p, .legal li { font-size: 16.5px; line-height: 1.6; color: var(--text); }
+  .legal p { margin: 0; }
+  .legal ul { margin: 0; padding-left: 20px; }
+  .legal li + li { margin-top: 6px; }
+  .legal a.link { overflow-wrap: anywhere; }
+  .legal h2[id] { scroll-margin-top: 96px; }
+}

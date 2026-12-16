@@ -1094,3 +1094,92 @@ body.is-locked .mockup-badge, body.is-locked .to-top { display: none; }
   a.row:hover { background: none; }
   .card:hover h3 { text-decoration: none; }
 }
+
+/* ==========================================================
+   Reprise écran par écran — éléments communs
+   ========================================================== */
+.subnav__toggle { display: none; }
+@media (max-width: 860px) {
+  /* Fil d'Ariane : liens et séparateurs alignés */
+  .crumbs { align-items: center; row-gap: 0; }
+  .crumbs a { padding-block: 10px; }
+
+  /* Badge « Maquette » : en bas de page, ne recouvre plus le contenu */
+  body { position: relative; }
+  .mockup-badge, body.has-record-bar .mockup-badge, body.has-bottom-bar .mockup-badge { position: absolute; top: auto; bottom: 14px; left: 14px; right: auto; z-index: 40; padding: 4px 10px; font-size: 12px; }
+  .footer-bottom .wrap { padding-bottom: 56px; }
+  body.has-record-bar .footer-bottom .wrap { padding-bottom: 56px; }
+  .mockup-badge::before { width: 6px; height: 6px; }
+
+  /* Sous-menu de page : un seul bouton « In questa pagina » qui déplie la liste */
+  .subnav .wrap::before, .subnav .wrap::after { display: none !important; }
+  .subnav__toggle { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 0; border: 0; background: none; font: inherit; text-align: left; color: var(--ink); cursor: pointer; }
+  .subnav__toggle small { font-size: 14px; color: var(--muted); white-space: nowrap; }
+  .subnav__toggle strong { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px; color: var(--navy); }
+  .subnav__toggle::after { content: ""; flex: none; width: 8px; height: 8px; margin: -4px 6px 0 0; border-right: 2px solid var(--navy); border-bottom: 2px solid var(--navy); transform: rotate(45deg); transition: transform .25s; }
+  .subnav.is-open .subnav__toggle::after { transform: rotate(-135deg); margin-top: 4px; }
+  .subnav .wrap ul { flex-direction: column; gap: 0; overflow: visible; padding-bottom: 8px; }
+  .subnav:not(.is-open) .wrap ul { display: none; }
+  .subnav.is-open ul { display: flex; }
+  .subnav li a { padding: 13px 2px; border-bottom: 1px solid var(--line); border-left: 0; font-size: 16px; }
+  .subnav li:last-child a { border-bottom: 0; }
+  .subnav a.is-active { color: var(--navy); border-color: var(--line); }
+}
+@media (max-width: 860px) {
+  /* Corrections signalées par la reprise page par page */
+  .label, .page .label { font-size: 14px; }
+  .crumbs a { padding-block: 11px; }
+  p a.link, li p a.link, .prose a.link { padding-block: 0; }
+  .member small, .page .member small { font-size: 14px; }
+  .to-top { right: 12px; width: 44px; height: 44px; background: rgba(13, 31, 45, .78); }
+}
+
+/* ==========================================================
+   Accueil — retours du 11/12
+   ========================================================== */
+/* Badge « Maquette » : en bas de page sur ordinateur aussi, plus jamais sur la recherche */
+@media (min-width: 861px) {
+  body { position: relative; }
+  .mockup-badge, body.has-record-bar .mockup-badge, body.has-bottom-bar .mockup-badge { position: absolute; top: auto; bottom: 18px; left: 24px; right: auto; z-index: 40; padding: 5px 12px; font-size: 12.5px; box-shadow: none; }
+  .footer-bottom .wrap { padding-bottom: 64px; }
+}
+/* Hero : la recherche reste visible sans défiler, même sur un écran de 768 px */
+@media (min-width: 861px) {
+  .hero { min-height: clamp(620px, 100svh, 960px); }
+  .hero__inner { padding-top: calc(var(--header-h) + clamp(28px, 6vh, 80px)); }
+  .hero .display { font-size: clamp(50px, min(8.6vw, 11.2vh), 128px); margin: clamp(14px, 2.4vh, 26px) 0 clamp(22px, 4.4vh, 44px); }
+  .hero__intro { margin: clamp(-18px, -1.6vh, -6px) 0 clamp(20px, 3.4vh, 36px); }
+  .hero__foot { margin-top: clamp(24px, 5vh, 64px); }
+  .hero__foot .wrap { justify-content: flex-end; padding-block: 16px 20px; }
+}
+/* Ligne gratuit / Amis sous la recherche */
+.hero__note { margin: 16px 0 0; font-size: 14.5px; color: rgba(255, 255, 255, .78); }
+.hero__note a { color: #fff; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .45); text-underline-offset: 3px; }
+.hero__note a:hover { text-decoration-color: #fff; }
+/* Destinations : trois ports, puis une ligne pour les autres pays */
+.routes-strip { flex-wrap: wrap; }
+.routes-strip ul { grid-template-columns: repeat(3, 1fr); }
+.routes-strip__more { flex: 1 0 100%; margin: 0; font-size: 14.5px; color: var(--on-dark); text-align: right; }
+.routes-strip .routes-strip__more a, .routes-strip .routes-strip__more a:hover { display: inline; min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; color: #fff; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .4); text-underline-offset: 3px; }
+/* Bloc « un récit » sur l'accueil */
+.archive--rev { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+.story-teaser .framed .photo { aspect-ratio: 4 / 4.6; }
+.story-teaser .lead { margin-bottom: 28px; }
+.story-teaser__quote { margin: 0 0 36px; padding-left: 22px; border-left: 2px solid var(--ochre); font-family: var(--serif); font-style: italic; font-weight: 300; font-size: clamp(21px, 1.9vw, 26px); line-height: 1.3; color: var(--navy); }
+.story-teaser__quote cite { display: block; margin-top: 10px; font-family: var(--sans); font-style: normal; font-size: 13.5px; font-weight: 600; color: var(--muted); }
+.story-teaser__links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
+@media (max-width: 860px) {
+  .hero__note { margin-top: 12px; font-size: 14px; line-height: 1.5; }
+  .routes-strip__more { margin-top: 14px; text-align: left; font-size: 15px; }
+  .routes-strip .routes-strip__more a { display: inline-block; padding-block: 10px; }
+  .routes-strip .routes-strip__more a::after { content: none; }
+  .story-teaser .framed .photo { aspect-ratio: 3 / 2; }
+  .story-teaser__quote { order: 5; font-size: 21px; margin-bottom: 28px; }
+  .story-teaser__links { order: 6; }
+  .story-teaser__links .btn { flex: 1 1 100%; justify-content: center; }
+  .story-teaser__links .link { min-height: 44px; display: inline-flex; align-items: center; }
+}
+/* Accueil : « Notre histoire » en version courte (la frise complète est sur la page Le Centre) */
+.history--short .framed .photo { aspect-ratio: 4 / 3.6; }
+.history--short .lead + .lead { margin-top: -12px; font-size: 17px; }
+@media (max-width: 860px) { .history--short .lead + .lead { margin-top: -12px; font-size: 16px; } }

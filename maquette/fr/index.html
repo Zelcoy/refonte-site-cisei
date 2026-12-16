@@ -13,7 +13,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
-  <link rel="stylesheet" href="../css/style.css?v=29">
+  <link rel="stylesheet" href="../css/style.css?v=44">
+  <link rel="stylesheet" href="../css/m-home.css?v=44">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -95,14 +96,10 @@
         </div>
         <button class="btn btn--primary" type="submit">Rechercher <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
       </form>
+      <p class="hero__note">Recherche libre et gratuite · les fiches complètes sont réservées aux <a href="adesione.html">Amis du CISEI</a></p>
     </div>
     <div class="hero__foot">
       <div class="wrap">
-        <div class="stats tabular">
-          <div><strong>5 M+</strong><span>fiches nominatives</span></div>
-          <div><strong>1820–1950</strong><span>période couverte</span></div>
-          <div><strong>5</strong><span>pays d'arrivée</span></div>
-        </div>
         <p class="hero__credit">Migrants italiens débarquant à Santos du paquebot Rio Amazonas, 1907.</p>
       </div>
     </div>
@@ -122,7 +119,7 @@
         <div class="figures tabular">
           <div><strong>5<sup>M+</sup></strong><span>fiches nominatives</span></div>
           <div><strong>130</strong><span>ans de départs</span></div>
-          <div><strong>5</strong><span>archives partenaires</span></div>
+          <div><strong>5</strong><span>pays d'arrivée</span></div>
         </div>
         <a class="link" href="guida.html">Comment rechercher un ancêtre <svg class="icon icon--sm"><use href="#i-arrow"/></svg></a>
       </div>
@@ -156,34 +153,47 @@
       <nav class="routes-strip" aria-label="Ports d'arrivée" data-reveal>
         <span class="routes-strip__title">Où sont-ils allés ?</span>
         <ul>
-          <li><a href="ricerca.html"><strong>New York</strong><small>États-Unis · 1820–1912</small></a></li>
-          <li><a href="ricerca.html"><strong>Santos</strong><small>Brésil · 1888–1912</small></a></li>
-          <li><a href="ricerca.html"><strong>Buenos Aires</strong><small>Argentine · 1926–1950</small></a></li>
-          <li><a href="ricerca.html"><strong>Montréal</strong><small>Canada</small></a></li>
-          <li><a href="ricerca.html"><strong>Sydney</strong><small>Australie</small></a></li>
+          <li><a href="ricerca.html?dest=%C3%89tats-Unis"><strong>New York</strong><small>États-Unis · 1820–1912</small></a></li>
+          <li><a href="ricerca.html?dest=Br%C3%A9sil"><strong>Santos</strong><small>Brésil · 1888–1912</small></a></li>
+          <li><a href="ricerca.html?dest=Argentine"><strong>Buenos Aires</strong><small>Argentine · 1926–1950</small></a></li>
         </ul>
+        <p class="routes-strip__more">Aussi dans la base : <a href="ricerca.html?dest=Canada">Canada</a>, <a href="ricerca.html?dest=Australie">Australie</a></p>
       </nav>
+    </div>
+  </section>
+
+  <!-- Un racconto -->
+  <section class="section story-teaser">
+    <div class="wrap archive archive--rev">
+      <div data-reveal>
+        <span class="label">03 · Récits de migrants</span>
+        <h2 class="h2">Derrière un nom, toute une vie.</h2>
+        <p class="lead">En 1920, Giuseppe Davide Canepa quitte Leivi, près de Chiavari. En Californie, il travaille la terre des autres, puis la sienne : quarante acres gagnés à force de travail et d'épargne.</p>
+        <blockquote class="story-teaser__quote">« Paysan il était en Italie, à Leivi ; paysan il a continué de l'être aux U.S.A. »<cite>— Stefano Lanza (traduit de l'italien)</cite></blockquote>
+        <div class="story-teaser__links">
+          <a class="btn btn--primary" href="racconto.html">Lire le récit <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="link" href="storie.html">Tous les récits <svg class="icon icon--sm"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+      <figure class="framed" data-reveal data-reveal-delay="1">
+        <div class="photo"><picture><source media="(max-width: 860px)" srcset="../img/m/famiglia.jpg"><img src="../img/famiglia.jpg" alt="Mère italienne et ses enfants dans la salle des bagages d'Ellis Island, 1905" loading="lazy"></picture></div>
+        <figcaption class="caption"><b>Famille italienne à Ellis Island</b>, 1905</figcaption>
+      </figure>
     </div>
   </section>
 
   <!-- La nostra storia -->
   <section class="section section--mist" id="centro">
-    <div class="wrap history">
+    <div class="wrap history history--short">
       <figure class="framed" data-reveal>
         <div class="photo"><picture><source media="(max-width: 860px)" srcset="../img/m/commenda.jpg"><img src="../img/commenda.jpg" alt="La Commenda di San Giovanni di Prè à Gênes, siège du CISEI" loading="lazy"></picture></div>
         <figcaption class="caption"><b>La Commenda di Prè</b>, Gênes — siège du CISEI depuis 2005</figcaption>
       </figure>
       <div data-reveal data-reveal-delay="1">
-        <span class="label">03 · Notre histoire</span>
+        <span class="label">04 · Notre histoire</span>
         <h2 class="h2">Au port de Gênes, un centre pour la mémoire.</h2>
         <p class="lead">Le CISEI est né là où des millions d'Italiens ont embarqué : à deux pas du port, dans l'ancien hospice des pèlerins de la Commenda di Prè.</p>
-        <ol class="history__list">
-          <li><b>2001</b><span>L'Autorité portuaire de Gênes lance le projet d'un centre consacré à l'émigration italienne.</span></li>
-          <li><b>2004</b><span>Gênes, capitale européenne de la culture : création du comité promoteur.</span></li>
-          <li><b>2005</b><span>Inauguration du siège à la Commenda di Prè.</span></li>
-          <li><b>2006</b><span>Constitution de l'association CISEI, dotée d'un comité scientifique universitaire.</span></li>
-          <li class="is-now"><b>Aujourd'hui</b><span>Plus de 5 millions de fiches dans les archives. Le CISEI collabore avec le Musée national de l'émigration italienne (MEI) et est membre de l'AEMI (Association of European Migration Institutions).</span></li>
-        </ol>
+        <p class="lead">Fondé en 2006, il collabore aujourd'hui avec le Musée national de l'émigration italienne (MEI) et est membre de l'AEMI, le réseau européen des instituts des migrations.</p>
         <a class="link" href="centro.html">Découvrir le Centre <svg class="icon icon--sm"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
@@ -196,23 +206,23 @@
     <div class="wrap">
       <div class="amici__head" data-reveal>
         <div>
-          <span class="label label--light">04 · Amis du CISEI</span>
+          <span class="label label--light">05 · Amis du CISEI</span>
           <h2 class="h2">Aidez-nous à ne perdre aucun nom.</h2>
         </div>
-        <p>Un demi-million de données attendent encore d'être numérisées. En adhérant, vous accédez aux fiches complètes et soutenez le travail du Centre.</p>
+        <p>Plus de 5 millions de fiches sont déjà consultables, mais environ 500 000 attendent encore d'être numérisées. En adhérant, vous accédez aux fiches complètes et soutenez le travail du Centre.</p>
       </div>
       <div class="tiers">
         <div class="tier tier--featured" data-reveal>
           <span class="tier__badge">Recommandé</span>
           <h3>Ami</h3>
           <p class="price">15 € <span>/ an</span></p>
-          <ul><li><svg class="icon icon--sm"><use href="#i-check"/></svg>Le Passeport CISEI pour un an</li><li><svg class="icon icon--sm"><use href="#i-check"/></svg>Accès privilégié aux archives en ligne</li><li><svg class="icon icon--sm"><use href="#i-check"/></svg>Lettre d'information et actualité des événements</li></ul>
+          <ul><li><svg class="icon icon--sm"><use href="#i-check"/></svg>Le Passeport CISEI, votre carte d'Ami valable un an</li><li><svg class="icon icon--sm"><use href="#i-check"/></svg>Accès aux fiches complètes des archives</li><li><svg class="icon icon--sm"><use href="#i-check"/></svg>Lettre d'information et actualité des événements</li></ul>
           <a class="btn btn--primary" href="adesione.html#aderisci">Devenez Ami</a>
         </div>
         <div class="tier" data-reveal data-reveal-delay="1">
           <h3>Ami bienfaiteur</h3>
           <p class="price">50 € <span>/ an</span></p>
-          <ul><li><svg class="icon icon--sm"><use href="#i-check"/></svg>Tous les avantages du Passeport CISEI</li><li><svg class="icon icon--sm"><use href="#i-check"/></svg>Un soutien renforcé à la recherche des noms</li></ul>
+          <ul><li><svg class="icon icon--sm"><use href="#i-check"/></svg>Tous les avantages de l'Ami</li><li><svg class="icon icon--sm"><use href="#i-check"/></svg>Un soutien renforcé à la recherche des noms</li></ul>
           <a class="btn btn--ghost" href="adesione.html#aderisci">Devenez bienfaiteur</a>
         </div>
         <div class="tier" data-reveal data-reveal-delay="2">
@@ -231,7 +241,7 @@
 <footer class="site-footer">
   <div class="newsletter">
     <div class="wrap">
-      <h2 class="h2">Une lettre par mois, depuis le port de Gênes.</h2>
+      <h2 class="h2">Les nouvelles du CISEI, depuis le port de Gênes.</h2>
       <div>
         <form onsubmit="return false">
           <label class="sr-only" for="nl-email">E-mail</label>
@@ -260,6 +270,6 @@
     <div class="wrap"><span>© 2026 CISEI — Avec le soutien de la Fondazione Compagnia di San Paolo</span><span>Maquette · Photographies du domaine public (Wikimedia Commons)</span></div>
   </div>
 </footer>
-<script src="../js/menu.js?v=29"></script>
+<script src="../js/menu.js?v=44"></script>
 </body>
 </html>
