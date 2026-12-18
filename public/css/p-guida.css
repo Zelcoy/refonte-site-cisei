@@ -1,0 +1,79 @@
+/* =========================================================
+   Guida alla ricerca — styles propres à guida.html
+   ========================================================= */
+
+/* En-tête : un seul bouton vers la recherche */
+.page-hero .guide-cta { margin-top: 10px; }
+
+/* Le formulaire, champ par champ */
+.guide-form { margin: 0 0 36px; }
+.guide-form div { grid-template-columns: 180px minmax(0, 1fr); }
+.guide-form dt { padding-top: 2px; }
+.guide-form dd strong { font-weight: 600; color: var(--navy); }
+.guide-form dd small { display: block; margin-top: 4px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+#modulo .text > p a { color: var(--navy); font-weight: 600; text-decoration: underline; text-decoration-color: rgba(14, 59, 92, .3); text-underline-offset: 3px; }
+#modulo .text > .link { margin-top: 10px; }
+
+/* Sources : frise par pays de destination (échelle 1820–1965) */
+.src-chart { --y0: 1820; --span: 145; margin: 0; }
+.src-chart__cap { font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+.src-chart__axis, .src-chart__rows li { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr) 110px; column-gap: 32px; }
+.src-chart__scale { grid-column: 2; position: relative; height: 22px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.src-chart__scale span { position: absolute; bottom: 4px; left: calc((var(--y) - var(--y0)) / var(--span) * 100%); transform: translateX(-50%); }
+.src-chart__scale span:first-child { transform: none; }
+.src-chart__scale span:last-child { transform: translateX(-100%); }
+.src-chart__rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.src-chart__rows li { align-items: center; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.src-chart__txt small { font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-text); }
+.src-chart__txt h3 { font-family: var(--serif); font-weight: 500; font-size: 20px; line-height: 1.25; color: var(--navy); margin: 2px 0 2px; }
+.src-chart__txt p { font-size: 15px; color: var(--muted); }
+.src-chart__track { position: relative; height: 100%; min-height: 24px;
+  background: repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px calc(100% * 30 / 145)); }
+.src-chart__track::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--line); }
+.src-chart__bar { position: absolute; z-index: 1; top: 50%; height: 6px; margin-top: -3px; border-radius: 3px; background: var(--navy);
+  left: calc((var(--from) - var(--y0)) / var(--span) * 100%); width: calc((var(--to) - var(--from)) / var(--span) * 100%); }
+.src-chart__years { font-family: var(--serif); font-weight: 500; font-size: 18px; color: var(--accent-text); text-align: right; font-variant-numeric: tabular-nums; }
+.src-note { max-width: 70ch; margin-top: 28px; font-size: 15px; line-height: 1.55; color: var(--muted); }
+.src-note a { margin-left: 4px; font-weight: 700; color: var(--navy); text-decoration: underline; text-decoration-color: rgba(14, 59, 92, .3); text-underline-offset: 3px; }
+
+/* Ressources : trois cartes sur une ligne */
+@media (min-width: 861px) { #risorse .logos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Bandeau d'aide */
+#aiuto { padding-top: 0; }
+#aiuto .cta-band p { max-width: 62ch; }
+#aiuto .cta-band p a { color: #fff; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; overflow-wrap: anywhere; }
+.cta-band__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+@media (max-width: 860px) {
+  .page-hero .guide-cta { width: 100%; justify-content: center; min-height: 50px; }
+  #modulo, #fonti, #risorse { padding-block: 44px; }
+  #aiuto { padding-block: 0 44px; }
+  #modulo .two-col { gap: 18px; }
+  #modulo .h2, #fonti .h2, #risorse .h2 { margin-top: 12px; font-size: 32px; line-height: 1.1; }
+  .guide-form div { grid-template-columns: 1fr; gap: 2px; }
+  .guide-form { margin-bottom: 24px; }
+  #modulo .text > .link { min-height: 44px; margin-top: 4px; }
+
+  .src-chart__axis, .src-chart__rows li { grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; }
+  .src-chart__scale { grid-column: 1 / -1; font-size: 12px; }
+  .src-chart__rows li { padding: 16px 0; row-gap: 10px; align-items: baseline; }
+  .src-chart__txt { grid-column: 1; }
+  .src-chart__years { grid-column: 2; grid-row: 1; font-size: 16px; }
+  .src-chart__track { grid-column: 1 / -1; min-height: 14px; }
+  .src-chart__txt h3 { font-size: 19px; }
+  #fonti .section-head, #risorse .section-head { gap: 10px; margin-bottom: 20px; }
+  #fonti .section-head p, #risorse .section-head p { font-size: 15.5px; }
+  .src-note { margin-top: 20px; font-size: 14.5px; }
+
+  .logos { gap: 0; border-top: 1px solid var(--line); }
+  #risorse .logo-card { position: relative; gap: 2px; padding: 14px 32px 14px 2px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; transform: none !important; }
+  #risorse .logo-card strong { font-size: 18px; line-height: 1.3; }
+  #risorse .logo-card strong .icon { position: absolute; right: 4px; top: 18px; }
+  .page .logo-card span { font-size: 14.5px; }
+
+  #aiuto .cta-band { gap: 18px; padding: 24px 20px; }
+  #aiuto .cta-band h2 { font-size: 28px; }
+  .cta-band__actions { flex-direction: column; }
+  #aiuto .cta-band .btn { justify-content: center; min-height: 50px; width: 100%; }
+}

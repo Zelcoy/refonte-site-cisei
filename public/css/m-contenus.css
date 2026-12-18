@@ -1,0 +1,118 @@
+/* ==========================================================
+   Téléphone — pages de contenu (Storie, Racconto, Pubblicazioni, Attività)
+   Relecture écran par écran. Le rendu ordinateur n'est pas modifié :
+   seules les deux règles ci-dessous sont hors media query, pour masquer
+   sur ordinateur des éléments ajoutés pour le téléphone.
+   ========================================================== */
+.m-only { display: none; }
+.docs__more { display: none; }
+
+@media (max-width: 860px) {
+  .m-only { display: inline; }
+
+  /* ---------- Rythme vertical : moins de vide entre les sections ---------- */
+  .page .section { padding-block: 40px; }
+  .page .subnav + .section { padding-top: 24px; }
+  .page .section-head { gap: 8px; margin-bottom: 18px; }
+  .page .section-head .label { margin-bottom: 8px; }
+  .page .section .h2 { font-size: 28px; line-height: 1.12; letter-spacing: -.005em; }
+  .page .two-col { gap: 16px; }
+  .page .two-col .h2 { margin-top: 8px; }
+  .page .section-head > p, .page .two-col .lead { font-size: 15.5px; line-height: 1.55; color: var(--muted); }
+  .page .two-col .lead { margin-top: 8px !important; }
+
+  /* ---------- Listes de documents (pubblicazioni, attività) ---------- */
+  .page .docs a, .page .docs .doc-row { gap: 14px; padding: 14px 0; }
+  .page .docs strong { font-size: 17.5px; line-height: 1.3; }
+  .page .docs small { display: block; margin-top: 3px; font-size: 14.5px; line-height: 1.45; }
+  .page .docs .doc-row > span:empty { display: none; }
+  .page .docs .doc-row { grid-template-columns: 44px minmax(0, 1fr); }
+
+  /* ---------- Pubblicazioni ---------- */
+  /* La collection : pas de second titre « Dal porto al mondo » (déjà le titre de page),
+     les livres d'abord, la présentation de la collection après la liste */
+  #collana .wrap { display: flex; flex-direction: column; }
+  #collana .section-head { display: contents; }
+  #collana .section-head .h2 { display: none; }
+  #collana .section-head .label { margin-bottom: 12px; }
+  .label > .m-only { margin-left: -12px; white-space: pre; }
+  #collana .section-head > p { order: 1; margin-top: 18px; font-size: 15px; }
+  .page .book .meta-line { color: var(--muted); font-weight: 600; }
+  .page .book p { font-size: 15.5px; line-height: 1.5; }
+  .page .book .meta-line { font-size: 14px; line-height: 1.45; }
+
+  /* Lettre d'information : grille de numéros « n. 11 » */
+  #newsletter .docs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #newsletter .docs a { min-height: 52px; align-items: center; padding: 8px 4px; }
+  #newsletter .docs strong { font-size: 16px; white-space: nowrap; }
+  #newsletter .nl-word { display: none; }
+
+  /* ---------- Storie ---------- */
+  #racconti .section-head .label, #tracce .section-head .label { display: none; }
+  .page .story-card { position: relative; }
+  .page .story-card__body { padding: 16px 36px 16px 2px; }
+  .page .story-card .link { display: none; }
+  .page .story-card::after, .page a.logo-card::after {
+    content: ""; position: absolute; right: 8px; top: 50%; width: 8px; height: 8px; margin-top: -4px;
+    border-top: 2px solid var(--navy); border-right: 2px solid var(--navy); transform: rotate(45deg);
+  }
+  .story-card[href^="http"] small::after { content: " · sito attuale"; }
+  :lang(fr) .story-card[href^="http"] small::after { content: " · site actuel, en italien"; }
+  .page a.logo-card { position: relative; padding: 14px 36px 14px 2px; }
+  .page .logo-card strong { font-size: 17.5px; line-height: 1.3; }
+  #racconta .cta-band { padding: 24px 20px; gap: 18px; }
+  #racconta .cta-band h2 { font-size: 26px; }
+
+  /* ---------- Attività ---------- */
+  /* « Le iniziative del Centro » répétait l'en-tête : on ouvre directement sur 2018 */
+  #notizie .two-col > div:first-child { display: none; }
+  #notizie .timeline li { padding: 14px 0; }
+  .page .timeline time { font-size: 16px; }
+  .page .timeline h3 { font-size: 19px; }
+  .page .timeline p { font-size: 15.5px; line-height: 1.5; }
+  #aemi .timeline li { padding: 14px 0; }
+
+  /* Vidéos : petite pastille lecture, trois vidéos puis « Mostra gli altri » */
+  #video .doc__icon { width: 36px; height: 36px; border-radius: 50%; background: #fff; border: 1px solid var(--line); }
+  #video .docs a { grid-template-columns: 36px minmax(0, 1fr) auto; }
+  .docs.is-folded > li:nth-child(n+4):not(.docs__more) { display: none; }
+  .docs__more { display: block; }
+  .docs__more-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; margin-top: 14px; padding: 0 16px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font: inherit; font-size: 16px; font-weight: 600; color: var(--navy); cursor: pointer; }
+  .docs__more-btn::after { content: ""; width: 7px; height: 7px; margin-top: -4px; border-right: 2px solid var(--navy); border-bottom: 2px solid var(--navy); transform: rotate(45deg); }
+  #mei .text p { font-size: 16px; line-height: 1.65; }
+
+  /* ---------- Racconto ---------- */
+  /* Sur-titre lisible : le haut de la photo est assombri */
+  .story-hero__media::before { background: linear-gradient(180deg, rgba(11, 31, 46, .72) 0%, rgba(11, 31, 46, .6) 40%, rgba(11, 31, 46, .9) 72%, rgba(11, 31, 46, .97) 100%); }
+  .article .wide { margin: 28px auto 30px; }
+  /* Pas de double marge autour des photos, citations et intertitres */
+  .article > .prose > p:last-child { margin-bottom: 0; }
+  .article > .prose > h2:first-child { margin-top: 8px; }
+  .article > .prose + .chrono { margin-top: 36px; }
+  .wide figcaption { display: block; margin-top: 10px; line-height: 1.5; }
+  .wide figcaption b { margin-right: 4px; }
+  /* Deux photos côte à côte plutôt que 900 px de photos empilées */
+  .duo { grid-template-columns: 1fr 1fr; gap: 8px; align-items: stretch; }
+  .duo .photo:first-child, .duo .photo:last-child { aspect-ratio: 3 / 4; }
+  .article .record-note { margin: 28px 0; padding: 16px; gap: 14px; }
+  .article .pull { margin: 36px auto; font-size: 26px; }
+  .article .pull::before { margin-bottom: 18px; }
+  .article .chrono { margin: 32px 0 8px; }
+  .article .chrono li { padding-bottom: 18px; }
+  .article .chrono b { font-size: 20px; }
+  .article .byline-box { margin-top: 24px; padding-top: 20px; gap: 16px; }
+  .article { padding-bottom: 40px; }
+  /* « Altre storie » : le récit 02 est déjà proposé juste au-dessus (« Racconto successivo ») */
+  .story-hero ~ .section:not(.tell) { padding-top: 8px; }
+  .story-hero ~ .section .cards > .card:first-child { display: none; }
+  .story-hero ~ .section .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  .story-hero ~ .section .section-head .label { display: none; }
+  .story-hero ~ .section .section-head .h2 { font-size: 26px; }
+  .story-hero ~ .section .section-head p { flex: none; }
+  .tell { padding-block: 48px; }
+  .tell .wrap { gap: 28px; }
+  .tell .actions { margin-top: 22px !important; }
+  .tell__steps { gap: 8px; }
+  .tell__steps li { grid-template-columns: 32px minmax(0, 1fr); gap: 14px; }
+  .tell__steps li::before { font-size: 24px; }
+}

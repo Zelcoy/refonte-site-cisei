@@ -1,0 +1,194 @@
+/* ==========================================================
+   CISEI — Il Centro et Organizzazione (IT et FR) : styles propres
+   Chargé après style.css, pagine.css et m-institution.css.
+   Toutes les règles sont limitées à main.p-centro (ces deux pages).
+   ========================================================== */
+
+/* ---------- Rythme : sections un peu moins hautes ---------- */
+.p-centro .section { padding-block: clamp(80px, 8vw, 116px); }
+.p-centro .section-head { margin-bottom: clamp(36px, 4vw, 56px); }
+
+/* Un seul titre court par section (plus d'étiquette au-dessus) */
+.p-centro .two-col > div > .h2:first-child,
+.p-centro .history .h2 { margin-top: 0; }
+.p-centro .history .h2 { margin-bottom: 26px; }
+
+/* Bandeau sans photo : fond encre, titre serif, filet fin en bas */
+.p-centro .page-hero { border-bottom: 1px solid rgba(108, 199, 255, .18); }
+.p-centro .page-hero .wrap { padding-block: 40px clamp(52px, 6vw, 76px); }
+.p-centro .page-hero h1 { margin-top: 0; }
+.p-centro .page-hero .lead a { color: #fff; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--ochre-light); text-underline-offset: 4px; transition: color .2s; }
+.p-centro .page-hero .lead a:hover { color: var(--ochre-light); }
+
+.p-centro .nowrap { white-space: nowrap; }
+
+/* Équipe : trois fiches sur toute la largeur */
+@media (min-width: 861px) { .p-centro .team { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Lien dans une phrase */
+.p-centro .inline-link { color: var(--navy); text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: rgba(14, 59, 92, .35); text-underline-offset: 4px; transition: text-decoration-color .2s, color .2s; }
+.p-centro .inline-link:hover { color: var(--accent-text); text-decoration-color: currentColor; }
+
+/* En-tête : « Il Centro » reste souligné sur la sous-page Organizzazione */
+.nav > a[aria-current="true"] { color: #fff; }
+.nav > a[aria-current="true"]::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 2px; height: 2px; background: var(--ochre); border-radius: 2px; }
+
+/* Sommaire : le dernier onglet mène à une autre page */
+.subnav a.subnav__page { display: flex; align-items: center; gap: 6px; color: var(--navy); }
+.subnav a.subnav__page .icon { transition: transform .3s var(--ease); }
+.subnav a.subnav__page:hover .icon { transform: translateX(3px); }
+
+/* ---------- Partner ---------- */
+.partner-intro { margin-top: 22px; max-width: 22em; font-size: 17px; line-height: 1.6; color: var(--muted); }
+.partner-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.partner-list > li { border-bottom: 1px solid var(--line); }
+.partner-list > li > strong, .partner-list > li > a { display: block; }
+.partner-list > li:not(:has(a)), .partner-list > li > a { padding: 18px 2px 20px; }
+.partner-list strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 19px; line-height: 1.25; color: var(--navy); }
+.partner-list span:not(.sr-only) { display: block; margin-top: 5px; font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+.partner-list strong .icon { display: inline; width: 14px; height: 14px; margin-left: 3px; vertical-align: -1px; color: var(--accent-text); }
+.partner-list a:hover strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+
+.partner-features { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px; margin-top: clamp(48px, 5vw, 72px); }
+.partner-feature { padding: clamp(28px, 3vw, 40px); border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.partner-feature h3 { margin: 0 0 10px; font-family: var(--serif); font-weight: 500; font-size: 26px; line-height: 1.2; letter-spacing: -.003em; color: var(--navy); }
+.partner-feature > p { margin: 0 0 22px; font-size: 16px; line-height: 1.6; color: var(--muted); }
+.timeline--compact li { grid-template-columns: 64px minmax(0, 1fr); gap: 20px; padding: 14px 0; }
+.timeline--compact time { font-size: 17px; line-height: 1.5; }
+.timeline--compact h4 { margin: 0 0 2px; font-family: var(--serif); font-weight: 500; font-size: 18px; line-height: 1.3; color: var(--navy); }
+.timeline--compact p { font-size: 15px; line-height: 1.5; }
+
+/* MEI : carte sombre, texte en serif */
+.partner-feature--mei { display: flex; flex-direction: column; justify-content: center; border-color: var(--ink); background: var(--ink); }
+.partner-feature--mei h3 { color: #fff; }
+.partner-feature--mei::before { content: ""; width: 40px; height: 2px; margin-bottom: 26px; background: var(--ochre-light); }
+.partner-feature--mei > p.partner-feature__quote { margin: 18px 0 0; font-family: var(--serif); font-weight: 400; font-size: clamp(21px, 1.9vw, 27px); line-height: 1.45; color: #d5e1ea; }
+
+/* ---------- Organizzazione ---------- */
+.org-count { margin-top: 14px; font-size: 15px; color: var(--muted); }
+.org-groups { display: grid; gap: 40px; }
+.org-sub { margin: 0 0 10px; font-family: var(--sans); font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.org-sub span { font-weight: 400; letter-spacing: 0; }
+.org-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.org-list li { padding: 13px 0; border-bottom: 1px solid var(--line); font-family: var(--serif); font-weight: 400; font-size: 18px; line-height: 1.3; color: var(--navy); }
+.org-list small { display: block; margin-top: 3px; font-family: var(--sans); font-size: 14px; color: var(--muted); }
+.p-org .people { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+
+/* Comité scientifique : liste alphabétique en colonnes, noms seuls */
+.names { margin: 0; padding: 0; list-style: none; columns: 3 180px; column-gap: 40px; border-top: 1px solid var(--line); }
+.names li { break-inside: avoid; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 16.5px; color: var(--ink); }
+
+@media (min-width: 861px) {
+  .subnav li:has(> .subnav__page) { margin-left: auto; }
+}
+
+@media (max-width: 860px) {
+  .nav > a[aria-current="true"]::after { display: none; }
+  .p-centro .section { padding-block: 44px; }
+  .p-centro .page-hero .wrap { padding-block: 22px 32px; }
+  .p-centro .two-col .h2 { margin-bottom: 18px; }
+  .p-centro #sede .h2 { align-self: flex-start; margin: 0 0 18px; }
+  .partner-intro { margin: 0 0 20px; font-size: 16px; }
+  .partner-list, .org-list { grid-template-columns: minmax(0, 1fr); }
+  .partner-list > li:not(:has(a)), .partner-list > li > a { padding: 14px 2px 15px; }
+  .partner-list strong { font-size: 18px; }
+  .partner-features { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 32px; }
+  .partner-feature { padding: 22px 20px; }
+  .partner-feature h3 { font-size: 22px; }
+  .partner-feature--mei::before { margin-bottom: 18px; }
+  .timeline--compact li { grid-template-columns: 52px minmax(0, 1fr); gap: 14px; padding: 12px 0; }
+  .org-groups { gap: 28px; }
+  .org-list li { padding: 12px 0; font-size: 17px; }
+  .org-count { margin: 0 0 16px; }
+  .names { columns: 2; column-gap: 16px; }
+  .names li { padding: 10px 0; font-size: 15.5px; }
+  .p-org .people { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+
+/* Qui sommes-nous : chiffres clés sous le titre (colonne de gauche) */
+@media (min-width: 861px) {
+  #chi-siamo .facts--side { display: block; max-width: 330px; margin-top: 44px; background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; overflow: visible; }
+  #chi-siamo .facts--side > div { display: block; padding: 22px 0 20px; background: none; border-bottom: 1px solid var(--line); }
+  #chi-siamo .facts--side strong { font-size: 54px; font-weight: 300; line-height: 1; letter-spacing: -.01em; color: var(--navy); }
+  #chi-siamo .facts--side span { display: block; margin-top: 8px; font-size: 15px; color: var(--muted); }
+  #chi-siamo .two-col > div:first-child { align-self: start; }
+}
+.partner-list > li[id] { scroll-margin-top: 110px; }
+
+/* Partenaires : sources des archives mises en valeur, puis soutien et réseaux */
+#partner .partner-top { align-items: end; }
+#partner .partner-intro { margin: 0; max-width: 34em; }
+.partner-group { margin-top: clamp(40px, 4.5vw, 60px); }
+.partner-group > .label { margin: 0 0 18px; font-size: 12px; }
+.src-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.src-card { position: relative; display: flex; flex-direction: column; height: 100%; padding: 28px 28px 26px; border: 1px solid var(--line); border-radius: 14px; background: #fff; color: inherit; text-decoration: none; transition: border-color .2s, box-shadow .2s, transform .2s; }
+.src-card::before { content: ""; position: absolute; top: -1px; left: 28px; width: 40px; height: 2px; background: var(--ochre); }
+.src-card:hover { border-color: #b9c8d4; box-shadow: 0 10px 28px rgba(11, 31, 46, .08); transform: translateY(-2px); }
+.src-card__where { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-text); }
+.src-card__years { margin: 14px 0 18px; font-family: var(--serif); font-weight: 400; font-size: clamp(38px, 3.4vw, 50px); line-height: 1; letter-spacing: -.003em; color: var(--navy); font-variant-numeric: lining-nums; }
+.src-card__name { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); font-family: var(--serif); font-weight: 500; font-size: 19px; line-height: 1.3; color: var(--navy); }
+.src-card__name .icon { display: inline; width: 14px; height: 14px; margin-left: 2px; vertical-align: -1px; color: var(--accent-text); }
+.src-card__desc { margin-top: 6px; font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+.src-card:hover .src-card__name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.partner-list--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (prefers-reduced-motion: reduce) { .src-card { transition: none; } .src-card:hover { transform: none; } }
+@media (max-width: 1100px) and (min-width: 861px) { .partner-list--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 860px) {
+  #partner .partner-intro { margin: 0 0 4px; }
+  .partner-group { margin-top: 32px; }
+  .src-cards { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .src-card { padding: 22px 20px 20px; }
+  .src-card::before { left: 20px; }
+  .src-card__years { margin: 10px 0 14px; font-size: 36px; }
+  .partner-list--3 { grid-template-columns: minmax(0, 1fr); }
+}
+.partner-list strong .nowrap { display: inline; margin: 0; font: inherit; color: inherit; }
+.src-card__years { padding-bottom: 18px; margin-bottom: 0; border-bottom: 1px solid var(--line); }
+.src-card__name { margin-top: 16px; padding-top: 0; border-top: 0; }
+
+/* ===== Qui sommes-nous : mission, histoire à côté de la photo, siège ===== */
+#chi-siamo .about-head { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 40px clamp(40px, 6vw, 96px); align-items: start; }
+#chi-siamo .about-head .h2 { margin: 0; }
+.about-lead { margin: 6px 0 0; font-family: var(--serif); font-weight: 400; font-size: clamp(22px, 2vw, 28px); line-height: 1.45; letter-spacing: -.002em; color: var(--ink); }
+.about-kicker { display: inline-flex; align-items: center; gap: 12px; margin: 0 0 26px; font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-text); }
+.about-kicker::before { content: ""; width: 28px; height: 1px; background: currentColor; opacity: .6; }
+.about-history { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 40px clamp(40px, 6vw, 96px); align-items: start; margin-top: clamp(64px, 7vw, 104px); }
+.about-history .framed { margin: 0; }
+.about-history .framed .photo { aspect-ratio: 2 / 3; }
+.about-history .framed .caption { margin-top: 40px; }
+.about-history .history__list { max-width: 640px; margin: 0; }
+.about-history .history__list li:nth-child(n) { display: block; padding: 0 0 30px 30px; }
+.about-history .history__list li:last-child { padding-bottom: 4px; }
+.about-history .history__list li::before { top: 6px; }
+.about-history .history__list b { display: block; font-weight: 500; font-size: 22px; line-height: 1.2; }
+.about-history .history__list p { margin: 8px 0 0; padding: 0; font-size: 16px; line-height: 1.65; color: var(--muted); }
+.about-seat { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 20px clamp(40px, 6vw, 96px); margin-top: clamp(64px, 7vw, 104px); padding-top: clamp(48px, 5vw, 72px); border-top: 1px solid var(--line); }
+.about-seat__title { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 2.8vw, 42px); line-height: 1.15; color: var(--navy); }
+.about-seat .text { max-width: 640px; }
+.about-seat .text p { font-size: 16.5px; line-height: 1.75; }
+.about-seat .link { margin-top: 8px; }
+@media (max-width: 860px) {
+  #chi-siamo .about-head { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .about-lead { font-size: 20px; }
+  .about-kicker { margin-bottom: 18px; }
+  .about-history { margin-top: 44px; gap: 44px; }
+  .about-history .framed .photo { aspect-ratio: 4 / 3; }
+  .about-history { grid-template-columns: minmax(0, 1fr); }
+  .about-history .framed .caption { margin-top: 26px; }
+  .about-history .history__list li:nth-child(n) { padding: 0 0 22px 24px; }
+  .about-history .history__list b { font-size: 20px; }
+  .about-history .history__list p { margin-top: 4px; font-size: 15.5px; }
+  .about-seat { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 52px; padding-top: 36px; }
+  .about-seat__title { font-size: 28px; margin-bottom: 18px; }
+  .about-seat .link { min-height: 44px; }
+}
+
+/* ===== En-têtes de section alignés : titre à gauche, intro dans la même colonne que « Qui sommes-nous » ===== */
+#staff .section-head, #partner .partner-top { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 20px clamp(40px, 6vw, 96px); align-items: end; margin-bottom: clamp(44px, 5vw, 64px); }
+#staff .section-head .h2, #partner .partner-top .h2 { margin: 0; }
+#staff .section-head p, #partner .partner-intro { margin: 0; max-width: 40em; font-size: 17px; line-height: 1.6; color: var(--muted); }
+@media (max-width: 860px) {
+  #staff .section-head, #partner .partner-top { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-bottom: 32px; }
+  #staff .section-head p, #partner .partner-intro { font-size: 16px; }
+}
+#staff .section-head { grid-template-columns: minmax(0, 1fr); }

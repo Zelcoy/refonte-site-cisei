@@ -1,0 +1,519 @@
+/* Archivio : pages Recherche (ricerca.html) et Fiche (scheda.html), it + fr.
+   Au chargement, on interroge api/stato.php :
+   - s'il répond {ok:true}, l'API est là : mode réel (recherche et fiches lues dans la banca dati) ;
+   - sinon (site statique, lien en ligne) : mode démo, la page statique reste telle quelle
+     (quatre fiches réelles d'exemple, et la fiche BRA 516416).
+   Les données sont toujours écrites avec textContent, jamais avec innerHTML.
+   À charger après menu.js (le menu déroulant « Destinazione » est construit par menu.js).
+   menu.js intercepte tous les formulaires et suit `action` sans paramètres : le formulaire de recherche
+   porte onsubmit="event.stopImmediatePropagation()" pour garder l'envoi GET natif (?cognome=…&dest=…). */
+(() => {
+  const res = document.getElementById('res');
+  const record = document.querySelector('.record');
+  if (!res && !record) return;
+
+  const fr = document.documentElement.lang === 'fr';
+  const API = fr ? '../api/' : 'api/';
+  const LANG = fr ? 'fr' : 'it';
+  const PER = 15;
+  const NS = 'http://www.w3.org/2000/svg';
+
+  // Textes : ceux du site d'origine (tabelle.asp, Dettagli_*.asp), traduits pour le français
+  const T = fr ? {
+    none: 'Aucun nom ne correspond aux critères de recherche',
+    one: 'La base de données contient un nom qui correspond aux critères de recherche',
+    many: (n) => `La base de données contient ${n} noms qui correspondent aux critères de recherche`,
+    esito: 'Résultat de la recherche',
+    loading: 'Recherche en cours…',
+    error: 'La recherche n’a pas abouti. Réessayez dans quelques instants.',
+    prev: '‹ Précédents', next: 'Suivants ›',
+    page: (p, n) => `Page ${p} sur ${n}`,
+    range: (a, b, n) => `Noms ${a} à ${b} sur ${n}`,
+    pages: 'Pages des résultats',
+    only: (t) => `Rechercher seulement « ${t} »`,
+    newSearch: 'Nouvelle recherche',
+    open: (t) => `Fiche de ${t}`,
+    q: (t) => `« ${t} »`,
+    title: (t) => `Recherche « ${t} » — Archives du CISEI`,
+    dest: { br: 'Brésil', cg: 'USA', ar: 'Argentine', ca: 'Canada', au: 'Australie' },
+    ficheLoading: 'Chargement de la fiche…',
+    ficheError: 'Cette fiche n’est pas disponible.',
+    ficheDemo: 'Version de démonstration : la fiche affichée est la fiche d’exemple.',
+    family: 'Groupe familial enregistré',
+    capo: 'chef de famille',
+    years: (n) => `${n} ans`,
+    source: 'Source',
+    back: (t) => ` Résultats pour « ${t} »`,
+    ficheTitle: (t) => `${t} — Fiche · Archives du CISEI`,
+  } : {
+    none: 'Nessun nominativo corrisponde ai criteri di ricerca',
+    one: 'È presente nella banca dati un nominativo che corrisponde ai criteri di ricerca',
+    many: (n) => `Sono presenti nella banca dati ${n} nominativi che corrispondono ai criteri di ricerca`,
+    esito: 'Esito della ricerca',
+    loading: 'Ricerca in corso…',
+    error: 'La ricerca non è riuscita. Riprova tra qualche istante.',
+    prev: '‹ Precedenti', next: 'Successivi ›',
+    page: (p, n) => `Pagina ${p} di ${n}`,
+    range: (a, b, n) => `Nominativi ${a}–${b} di ${n}`,
+    pages: 'Pagine dei risultati',
+    only: (t) => `Cerca solo «${t}»`,
+    newSearch: 'Nuova ricerca',
+    open: (t) => `Scheda di ${t}`,
+    q: (t) => `«${t}»`,
+    title: (t) => `Ricerca «${t}» — Archivio CISEI`,
+    dest: { br: 'Brasile', cg: 'Usa', ar: 'Argentina', ca: 'Canada', au: 'Australia' },
+    ficheLoading: 'Caricamento della scheda…',
+    ficheError: 'Questa scheda non è disponibile.',
+    ficheDemo: 'Versione dimostrativa: è mostrata la scheda di esempio.',
+    family: 'Gruppo familiare registrato',
+    capo: 'capofamiglia',
+    years: (n) => `anni ${n}`,
+    source: 'Fonte',
+    back: (t) => ` Risultati per «${t}»`,
+    ficheTitle: (t) => `${t} — Scheda · Archivio CISEI`,
+  };
+
+  // ---------------------------------------------------------------
+  // Outils
+  // ---------------------------------------------------------------
+  const el = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = String(text);
+    return n;
+  };
+  const icon = (id, cls = 'icon') => {
+    const s = document.createElementNS(NS, 'svg');
+    s.setAttribute('class', cls);
+    s.setAttribute('aria-hidden', 'true');
+    const u = document.createElementNS(NS, 'use');
+    u.setAttribute('href', '#' + id);
+    s.append(u);
+    return s;
+  };
+  const str = (v) => (v == null ? '' : String(v).trim());
+  const norm = (t) => str(t).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  // « TIRABASSI VENERIO » → « Tirabassi Venerio » (titre de la fiche seulement)
+  const titleCase = (t) => str(t).toLowerCase().replace(/(^|[\s'’\-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
+
+  const getJSON = async (url, ms = 10000) => {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), ms);
+    try {
+      const r = await fetch(url, { headers: { Accept: 'application/json' }, signal: ctl.signal, cache: 'no-store' });
+      const data = await r.json(); // un .php servi en texte brut (site statique) échoue ici
+      if (!data || typeof data !== 'object') throw new Error('json');
+      if (!r.ok && data.ok !== false) throw new Error('HTTP ' + r.status);
+      return data;
+    } finally { clearTimeout(timer); }
+  };
+  const apiReady = getJSON(API + 'stato.php', 6000).then((d) => d.ok === true).catch(() => false);
+
+  // Le sélecteur de langue garde la recherche ou la fiche en cours
+  const syncLang = () => {
+    document.querySelectorAll('.lang-switch__menu a[hreflang]:not([aria-current])').forEach((a) => {
+      a.setAttribute('href', a.getAttribute('href').split('?')[0] + location.search);
+    });
+  };
+  syncLang();
+
+  // Valeurs « dest » du site d'origine ; on accepte aussi les anciens libellés de la maquette
+  const DEST = ['tutti', 'br', 'cg', 'ar', 'ca', 'au'];
+  const ALIAS = {
+    '': 'tutti', al: 'tutti', tutte: 'tutti', tous: 'tutti', 'tutte le destinazioni': 'tutti', 'toutes les destinations': 'tutti',
+    us: 'cg', usa: 'cg', 'stati uniti': 'cg', 'etats-unis': 'cg', brasile: 'br', bresil: 'br',
+    argentina: 'ar', argentine: 'ar', canada: 'ca', australia: 'au', australie: 'au',
+  };
+  const normDest = (v) => { const t = norm(v); return DEST.includes(t) ? t : (ALIAS[t] || 'tutti'); };
+
+  // ===============================================================
+  // Recherche (ricerca.html)
+  // ===============================================================
+  if (res) {
+    const form = document.querySelector('.page-top .search');
+    const inCog = document.getElementById('r-cognome');
+    const inNome = document.getElementById('r-nome');
+    const sel = document.getElementById('r-dest');
+    const intro = document.getElementById('archive-intro');
+    const head = res.querySelector('.results__head');
+    const demoTag = document.getElementById('res-demo');
+    const titleEl = document.getElementById('res-title');
+    const countEl = document.getElementById('res-count');
+    const status = document.getElementById('res-status');
+    const live = document.getElementById('res-live');
+    const table = res.querySelector('.esito-wrap');
+    const tbody = res.querySelector('.esito tbody');
+    const pager = res.querySelector('.pager');
+    const baseTitle = document.title;
+
+    const readURL = () => {
+      const p = new URLSearchParams(location.search);
+      return {
+        cognome: str(p.get('cognome')),
+        nome: str(p.get('nome')),
+        dest: normDest(p.get('dest')),
+        pagina: Math.max(1, parseInt(p.get('pagina'), 10) || 1),
+      };
+    };
+    const qs = (q, pagina = q.pagina) => {
+      const s = new URLSearchParams({ cognome: q.cognome });
+      if (q.nome) s.set('nome', q.nome);
+      if (q.dest !== 'tutti') s.set('dest', q.dest);
+      if (pagina > 1) s.set('pagina', String(pagina));
+      return s.toString();
+    };
+    const fillForm = (q) => {
+      if (inCog) inCog.value = q.cognome;
+      if (inNome) inNome.value = q.nome;
+      if (sel && sel.value !== q.dest) {
+        sel.value = q.dest;
+        if (sel.value !== q.dest) sel.selectedIndex = 0;
+        sel.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    };
+    const who = (q) => q.cognome + (q.nome ? ' ' + q.nome : '');
+    const setStatus = (text, isError) => {
+      status.textContent = text || '';
+      status.hidden = !text;
+      status.classList.toggle('is-error', !!isError);
+    };
+
+    const q0 = readURL();
+    fillForm(q0);
+
+    // -------- Mode démo : la page statique, avec ses quatre fiches réelles d'exemple --------
+    const demo = (q) => {
+      const on = q.cognome.length >= 2;
+      if (intro) intro.hidden = on;
+      res.hidden = !on;
+      if (on && live) live.textContent = countEl ? countEl.textContent : '';
+    };
+
+    // -------- Mode réel --------
+    let token = 0;
+    let shown = false;
+
+    const go = (q, push) => {
+      if (push) history.pushState(null, '', 'ricerca.html' + (q.cognome ? '?' + qs(q) : ''));
+      syncLang();
+      search(q);
+    };
+
+    const pageLink = (q, p, label, rel) => {
+      const a = el('a', 'pager__step', label);
+      if (p) {
+        a.href = 'ricerca.html?' + qs(q, p);
+        a.rel = rel;
+        a.addEventListener('click', (e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+          e.preventDefault();
+          go({ ...q, pagina: p }, true);
+          res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      } else a.setAttribute('aria-disabled', 'true');
+      return a;
+    };
+
+    const render = (q, d) => {
+      const total = Math.max(0, parseInt(d.totale, 10) || 0);
+      const pagina = Math.max(1, parseInt(d.pagina, 10) || 1);
+      const per = Math.max(1, parseInt(d.per_pagina, 10) || PER);
+      const pagine = Math.max(1, parseInt(d.pagine, 10) || Math.ceil(total / per) || 1);
+      const rows = Array.isArray(d.risultati) ? d.risultati : [];
+
+      if (demoTag) demoTag.remove();
+      head.querySelector('.label').textContent = T.esito;
+      titleEl.textContent = T.q(who(q));
+      if (q.dest !== 'tutti' && T.dest[q.dest]) {
+        const s = el('span', 'res-q');
+        s.append(' · ', el('span', 'nw', T.dest[q.dest]));
+        titleEl.append(s);
+      }
+      const sentence = total === 0 ? T.none : total === 1 ? T.one : T.many(total.toLocaleString(fr ? 'fr-FR' : 'it-IT'));
+      countEl.textContent = sentence;
+      if (live) live.textContent = sentence;
+      document.title = T.title(who(q));
+
+      res.querySelector('.empty')?.remove();
+      if (!total) {
+        table.hidden = true;
+        pager.hidden = true;
+        const box = el('div', 'empty');
+        const links = el('div', 'empty__links');
+        if (q.nome || q.dest !== 'tutti') {
+          const only = { cognome: q.cognome, nome: '', dest: 'tutti', pagina: 1 };
+          const a = el('a', 'btn btn--primary', T.only(q.cognome));
+          a.href = 'ricerca.html?' + qs(only);
+          a.addEventListener('click', (e) => { e.preventDefault(); fillForm(only); go(only, true); });
+          links.append(a);
+        }
+        const again = el('a', 'link', T.newSearch);
+        again.href = '#r-cognome';
+        again.addEventListener('click', (e) => { e.preventDefault(); inCog.focus(); inCog.select(); });
+        links.append(again);
+        box.append(el('p', null, T.none), links);
+        countEl.hidden = true;
+        table.before(box);
+        return;
+      }
+      countEl.hidden = false;
+
+      // Tableau : N. | Nominativo | Età | Data viaggio | Luogo registrazione | Scheda
+      const from = (pagina - 1) * per;
+      const frag = document.createDocumentFragment();
+      rows.forEach((r, i) => {
+        const tr = el('tr');
+        const cog = str(r.cognome).toUpperCase();
+        const nom = str(r.nome).toUpperCase();
+        const n = el('td', 'esito__n tabular', from + i + 1);
+        const name = el('td', 'esito__nome');
+        name.append(el('span', 'esito__cog', cog));
+        if (nom) name.append(' ', nom);
+        const eta = el('td', 'esito__eta tabular', str(r.eta));
+        eta.dataset.label = fr ? 'Âge' : 'Età';
+        const data = el('td', 'esito__data tabular', str(r.data_viaggio));
+        const luogo = el('td', 'esito__luogo', str(r.luogo_registrazione));
+        const go2 = el('td', 'esito__go');
+        if (r.fonte && r.src_id != null) {
+          const a = el('a');
+          a.href = 'scheda.html?' + new URLSearchParams({ fonte: str(r.fonte), id: str(r.src_id) });
+          a.setAttribute('aria-label', T.open(`${cog} ${nom}`.trim()));
+          a.append(icon('i-arrow'));
+          go2.append(a);
+        }
+        tr.append(n, name, eta, data, luogo, go2);
+        frag.append(tr);
+      });
+      tbody.replaceChildren(frag);
+      table.hidden = false;
+
+      // Pagination : 15 par page, « Precedenti / Successivi » comme l'original
+      if (pagine > 1) {
+        pager.hidden = false;
+        pager.querySelector('p').textContent = T.range(from + 1, from + rows.length, total.toLocaleString(fr ? 'fr-FR' : 'it-IT'));
+        const nav = pager.querySelector('nav');
+        nav.setAttribute('aria-label', T.pages);
+        nav.replaceChildren(
+          pageLink(q, pagina > 1 ? pagina - 1 : 0, T.prev, 'prev'),
+          el('span', 'pager__where', T.page(pagina, pagine)),
+          pageLink(q, pagina < pagine ? pagina + 1 : 0, T.next, 'next'),
+        );
+      } else pager.hidden = true;
+
+      try { sessionStorage.setItem('cisei-res', JSON.stringify({ back: '?' + qs({ ...q, pagina }), q: q.cognome })); } catch (e) { /* stockage indisponible */ }
+    };
+
+    const search = async (q) => {
+      const mine = ++token;
+      if (q.cognome.length < 2) {
+        res.hidden = true;
+        if (intro) intro.hidden = false;
+        document.title = baseTitle;
+        return;
+      }
+      if (intro) intro.hidden = true;
+      res.hidden = false;
+      res.setAttribute('aria-busy', 'true');
+      res.classList.toggle('is-loading', shown);
+      if (!shown) { table.hidden = true; pager.hidden = true; countEl.hidden = true; res.querySelector('.empty')?.remove(); }
+      setStatus(T.loading);
+      try {
+        const d = await getJSON(API + 'recherche.php?' + new URLSearchParams({
+          cognome: q.cognome, nome: q.nome, dest: q.dest, pagina: String(q.pagina), lang: LANG,
+        }));
+        if (mine !== token) return;
+        if (d.ok !== true) throw new Error(str(d.errore));
+        setStatus('');
+        render(q, d);
+        shown = true;
+      } catch (err) {
+        if (mine !== token) return;
+        if (demoTag) demoTag.remove();
+        head.querySelector('.label').textContent = T.esito;
+        titleEl.textContent = T.q(who(q));
+        countEl.hidden = true;
+        table.hidden = true;
+        pager.hidden = true;
+        res.querySelector('.empty')?.remove();
+        setStatus(err && err.message && !/^(HTTP|json|Failed|NetworkError|Load failed|The )/i.test(err.message) && err.name !== 'AbortError' ? err.message : T.error, true);
+      } finally {
+        if (mine === token) { res.removeAttribute('aria-busy'); res.classList.remove('is-loading'); }
+      }
+    };
+
+    apiReady.then((ok) => {
+      if (!ok) { demo(q0); return; }
+      res.classList.add('is-live');
+      if (form) {
+        // phase de capture : passe avant le gestionnaire générique de menu.js (qui enverrait sans paramètres)
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          const q = { cognome: str(inCog.value), nome: str(inNome && inNome.value), dest: normDest(sel && sel.value), pagina: 1 };
+          go(q, true);
+        }, true);
+      }
+      window.addEventListener('popstate', () => { const q = readURL(); fillForm(q); syncLang(); search(q); });
+      search(q0);
+    });
+  }
+
+  // ===============================================================
+  // Fiche (scheda.html)
+  // ===============================================================
+  if (record) {
+    const main = document.getElementById('record-main');
+    const status = document.getElementById('record-status');
+    const p = new URLSearchParams(location.search);
+    const fonte = str(p.get('fonte')).toLowerCase();
+    const id = str(p.get('id'));
+    // la fiche statique de démo : BRA, Venerio Tirabassi (src_id = r_ID de l'original)
+    const STATIC = { fonte: 'bra', ids: ['516278'] };
+    const isStatic = fonte === STATIC.fonte && STATIC.ids.includes(id);
+    const asked = /^[a-z0-9]{1,8}$/.test(fonte) && /^\d{1,9}$/.test(id);
+
+    const markEmpty = () => record.querySelectorAll('.data dd').forEach((dd) => {
+      const t = dd.textContent.trim().toLowerCase();
+      dd.classList.toggle('is-empty', t === '' || t === 'nd' || t === 'n.d.');
+    });
+    const setStatus = (text, isError) => {
+      if (!status) return;
+      status.textContent = text || '';
+      status.hidden = !text;
+      status.classList.toggle('is-error', !!isError);
+    };
+    // lien de retour : la recherche telle qu'on l'a laissée
+    const setBack = (cognome) => {
+      const back = document.querySelector('.record-top .crumbs a');
+      if (!back) return;
+      let st = null;
+      try { st = JSON.parse(sessionStorage.getItem('cisei-res') || 'null'); } catch (e) { /* stockage indisponible */ }
+      const q = (st && st.q) || cognome;
+      if (!q) return;
+      back.href = 'ricerca.html' + (st && st.back ? st.back : '?' + new URLSearchParams({ cognome: q }));
+      back.lastChild.textContent = T.back(q);
+    };
+    markEmpty();
+    setBack('');
+    // étiquette « Scheda di esempio » et son séparateur dans le fil d'Ariane
+    const dropDemo = () => {
+      const tag = document.getElementById('record-demo');
+      if (!tag) return;
+      const sep = tag.previousElementSibling;
+      if (sep && sep.getAttribute('aria-hidden') === 'true') sep.remove();
+      tag.remove();
+    };
+
+    const renderFiche = (d) => {
+      const cognome = str(d.titolo && d.titolo.cognome);
+      const nome = str(d.titolo && d.titolo.nome);
+      const full = titleCase(`${nome} ${cognome}`);
+      const f = d.fonte || {};
+
+      dropDemo();
+      document.title = T.ficheTitle(full);
+      const t = document.querySelector('.record-title');
+      t.querySelector('h1').textContent = full;
+      t.querySelector('p').textContent = [str(f.luogo_registrazione), str(f.periodo)].filter(Boolean).join(' · ');
+
+      // sections : titre, puis libellés et valeurs tels que l'API les donne
+      const keep = main.querySelector('.record__fix');
+      const frag = document.createDocumentFragment();
+      (Array.isArray(d.sezioni) ? d.sezioni : []).forEach((s) => {
+        const campi = Array.isArray(s.campi) ? s.campi : [];
+        if (!campi.length) return;
+        if (str(s.titolo)) frag.append(el('h2', null, str(s.titolo)));
+        const dl = el('dl', 'data');
+        campi.forEach((c) => {
+          const row = el('div');
+          row.append(el('dt', null, str(c.etichetta)), el('dd', null, str(c.valore)));
+          dl.append(row);
+        });
+        frag.append(dl);
+      });
+
+      // gruppo familiare, s'il existe
+      const fam = Array.isArray(d.famiglia) ? d.famiglia : [];
+      if (fam.length) {
+        frag.append(el('h2', null, T.family));
+        const ul = el('ul', 'famiglia');
+        fam.forEach((m) => {
+          const li = el('li');
+          const label = `${str(m.cognome).toUpperCase()} ${str(m.nome).toUpperCase()}`.trim();
+          const same = str(m.fonte) === str(f.code) && str(m.src_id) === id;
+          let nameEl;
+          if (m.fonte && m.src_id != null && !same) {
+            nameEl = el('a', 'famiglia__nome', label);
+            nameEl.href = 'scheda.html?' + new URLSearchParams({ fonte: str(m.fonte), id: str(m.src_id) });
+          } else {
+            nameEl = el('strong', 'famiglia__nome', label);
+            if (same) nameEl.setAttribute('aria-current', 'page');
+          }
+          const meta = [str(m.parentela), str(m.eta) ? T.years(str(m.eta)) : ''].filter(Boolean).join(' · ');
+          li.append(nameEl);
+          if (meta) li.append(el('span', 'famiglia__meta', meta));
+          ul.append(li);
+        });
+        frag.append(ul);
+      }
+      main.replaceChildren(frag);
+      if (keep) main.append(keep);
+      if (status) main.prepend(status);
+      markEmpty();
+
+      // mention de la source
+      const cite = document.querySelector('.aside .cite');
+      if (cite) {
+        // « Fonte: … » : le mot est déjà dans l'intitulé du bloc
+        const src = (str(f.fonte) || [str(f.nome), str(f.luogo_registrazione), str(f.periodo)].filter(Boolean).join(', '))
+          .replace(/^(fonte|source)\s*:?\s*/i, '');
+        cite.replaceChildren(el('strong', null, T.source), el('p', null, src));
+        // description d'archive (titre, puis libellés et valeurs) si l'API la donne
+        const arch = d.archivio && typeof d.archivio === 'object' ? d.archivio : null;
+        const voci = arch && Array.isArray(arch.voci) ? arch.voci.filter((v) => str(v.valore)) : [];
+        if (arch && (str(arch.titolo) || voci.length)) {
+          const dl = el('dl', 'cite__desc');
+          if (str(arch.titolo)) dl.append(el('dt', 'cite__desc-title', str(arch.titolo)));
+          voci.forEach((v) => dl.append(el('dt', null, str(v.etichetta)), el('dd', null, str(v.valore))));
+          cite.append(dl);
+        }
+      }
+      setBack(cognome);
+    };
+
+    if (asked && !isStatic) {
+      // une autre fiche que l'exemple : on la masque le temps de savoir si l'API répond
+      record.classList.add('is-loading');
+      setStatus(T.ficheLoading);
+    }
+    apiReady.then(async (ok) => {
+      if (!asked) { record.classList.remove('is-loading'); setStatus(''); return; }
+      if (!ok) {
+        record.classList.remove('is-loading');
+        setStatus(isStatic ? '' : T.ficheDemo);
+        return;
+      }
+      record.classList.add('is-loading');
+      record.setAttribute('aria-busy', 'true');
+      setStatus(T.ficheLoading);
+      try {
+        const d = await getJSON(API + 'scheda.php?' + new URLSearchParams({ fonte, id, lang: LANG }));
+        if (d.ok !== true) throw new Error(str(d.errore));
+        setStatus('');
+        renderFiche(d);
+      } catch (err) {
+        dropDemo();
+        const t = document.querySelector('.record-title');
+        t.querySelector('h1').textContent = T.ficheError;
+        t.querySelector('p').textContent = '';
+        main.replaceChildren(...[status].filter(Boolean));
+        const cite = document.querySelector('.aside .cite');
+        if (cite) cite.remove();
+        setStatus(err && err.message && !/^(HTTP|json|Failed|NetworkError|Load failed|The )/i.test(err.message) && err.name !== 'AbortError' ? err.message : T.ficheError, true);
+      } finally {
+        record.classList.remove('is-loading');
+        record.removeAttribute('aria-busy');
+      }
+    });
+  }
+})();

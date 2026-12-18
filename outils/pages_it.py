@@ -155,7 +155,7 @@ contatti = page_hero('Contatti', 'Contatti', 'Venite a <em>trovarci.</em>',
             <g stroke="#dfe5ea" stroke-width="6" fill="none"><path d="M240 60 L260 290"/><path d="M450 70 L470 280"/></g>
             <text x="70" y="104" font-family="Source Sans 3, sans-serif" font-size="14" fill="#5a6874">Stazione Piazza Principe</text>
             <text x="420" y="390" font-family="Source Sans 3, sans-serif" font-size="14" fill="#5a6874">Porto Antico</text>
-            <text x="250" y="420" font-family="Fraunces, serif" font-style="italic" font-size="16" fill="#174d75">Mar Ligure</text>
+            <text x="250" y="420" font-family="Newsreader, serif" font-style="italic" font-size="16" fill="#174d75">Mar Ligure</text>
           </svg>
           <div class="map-pin"><span>CISEI · Commenda di Prè</span><i></i></div>
           <a class="btn btn--line map-link" href="https://www.openstreetmap.org/search?query=Piazza%20della%20Commenda%202%2C%20Genova">{icon('pin')} Apri la mappa</a>

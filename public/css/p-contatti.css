@@ -1,0 +1,9 @@
+/* ==========================================================
+   CISEI — Contatti (IT et FR) : styles propres à la page
+   Chargé après style.css, pagine.css et m-adesione.css
+   ========================================================== */
+
+/* Itinéraire : un simple lien sous l'adresse (pas de plan dessiné) */
+.m-dir { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font-weight: 700; color: var(--navy); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.m-dir .icon { color: var(--ochre); }
+.m-dir:hover { color: var(--accent-text); }

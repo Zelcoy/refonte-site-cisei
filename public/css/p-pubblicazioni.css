@@ -1,0 +1,91 @@
+/* ==========================================================
+   Page Pubblicazioni (IT + FR) : trois blocs (livres, articles,
+   lettre d'information), sans filtre.
+   Chargée après style.css, pagine.css et m-contenus.css.
+   ========================================================== */
+
+/* ---------- En-tête : sous-titre ---------- */
+.page-hero .pub-sub { margin-top: -4px; font-family: var(--serif); font-style: italic; font-weight: 300; font-size: clamp(22px, 2.3vw, 32px); line-height: 1.25; letter-spacing: -.01em; color: var(--ochre-light); }
+.nw { white-space: nowrap; }
+
+/* ---------- Livres : une rangée de couvertures, puis les fiches sans couverture ---------- */
+#libri .section-head { margin-bottom: clamp(40px, 5vw, 64px); }
+.books--shelf { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 40px 24px; align-items: start; }
+.books--list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 48px; }
+.page .book__cover { aspect-ratio: 5 / 7; box-shadow: var(--shadow-1); }
+.page .book__cover--img { border: 1px solid var(--line); background: #fff; }
+/* Pas d'effet de survol : les fiches ne sont pas cliquables */
+.page .book:hover .book__cover { transform: none; box-shadow: var(--shadow-1); }
+.page .book:hover .book__cover--img img { transform: none; }
+.page .book { gap: 6px; }
+.page .book h3 { margin-top: 10px; font-size: 19px; font-weight: 400; line-height: 1.25; }
+.book__sub { display: block; margin-top: 5px; font-family: var(--sans); font-size: 14px; line-height: 1.4; font-weight: 400; color: var(--text); }
+/* Auteur et année : gris, pas en bleu (rien n'est cliquable) */
+.page .book .meta-line { font-size: 13.5px; font-weight: 600; line-height: 1.45; color: var(--muted); }
+/* Livres sans couverture sur le site d'origine : fiche texte seule */
+.page .book--text { padding-top: 18px; border-top: 1px solid var(--navy); }
+.page .book--text h3 { margin-top: 0; font-size: 21px; }
+
+/* ---------- Articles : sans icône décorative ---------- */
+
+/* ---------- Lettre d'information ---------- */
+.nl-sub { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line); }
+.nl-sub p { margin: 0 0 14px; font-size: 15.5px; color: var(--muted); }
+.nl-sub .btn { gap: 10px; }
+.nl-sub .btn:hover .icon { transform: none; }
+.nl-sub small { display: block; margin-top: 10px; font-size: 14px; color: var(--muted); }
+.nl-sub small a { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.nl-sub small a:hover { color: var(--accent-text); }
+
+.nl-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.nl-list a { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 18px; align-items: center; padding: 16px 10px; border-bottom: 1px solid var(--line); color: inherit; transition: background-color .2s; }
+.nl-list a:hover { background: var(--mist); }
+.nl-list__num { font-family: var(--serif); font-size: 30px; font-weight: 400; line-height: 1; color: var(--navy); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.nl-list__num small { margin-right: 3px; font-family: var(--sans); font-size: 12.5px; letter-spacing: .04em; color: var(--muted); }
+.nl-list__date { display: block; font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-text); }
+.nl-list strong { display: block; margin-top: 3px; font-family: var(--serif); font-size: 18px; font-weight: 500; line-height: 1.3; color: var(--navy); }
+.nl-list__file { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--muted); white-space: nowrap; }
+.nl-list__file .icon { width: 18px; height: 18px; }
+
+@media (max-width: 1100px) {
+  .books--shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ---------- Téléphone ---------- */
+@media (max-width: 860px) {
+  .page-hero .pub-sub { margin-top: 0; font-size: 21px; }
+  #libri .section-head { margin-bottom: 18px; }
+  .books--list { margin-top: 0; border-top: 0; }
+
+  /* Fiche livre : couverture à gauche, texte à droite */
+  .page .book > :not(.book__cover) { grid-column: 2; }
+  .page .book__cover { grid-row: 1 / span 4; align-self: start; }
+  .page .book h3 { margin-top: 0; font-size: 18.5px; }
+  .page .book--text { grid-template-columns: minmax(0, 1fr); padding-top: 18px; border-top: 0; }
+  .page .book.book--text > * { grid-column: 1; }
+  .page .book--text h3 { font-size: 18.5px; }
+  .book__sub { font-size: 14.5px; }
+
+  .nl-sub { margin-top: 18px; padding-top: 16px; }
+  .nl-sub .btn { width: 100%; justify-content: center; min-height: 48px; }
+  .nl-list a { grid-template-columns: 44px minmax(0, 1fr); gap: 4px 14px; align-items: start; padding: 14px 0; }
+  .nl-list a:hover { background: none; }
+  .nl-list__num { grid-row: 1 / span 2; font-size: 26px; }
+  .nl-list__num small { display: block; margin: 0 0 2px; font-size: 11.5px; }
+  .nl-list strong { font-size: 17px; }
+  .nl-list__file { grid-column: 2; font-size: 13.5px; }
+  .nl-list__file .icon { width: 16px; height: 16px; }
+}
+
+/* Liens directs vers les trois parties, dans le sous-titre */
+.page-hero .pub-sub a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: rgba(108,199,255,.45); text-underline-offset: 6px; transition: text-decoration-color .2s; }
+.page-hero .pub-sub a:hover { text-decoration-color: var(--ochre-light); }
+/* Les 3 livres sans couverture prolongent l'étagère (suite chronologique) */
+.page .book--text { border-top: 1px solid var(--line); }
+html:root:has(.pub-sub) { scroll-padding-top: var(--header-h); }
+
+/* Titres des livres : écriture droite, plus lisible que l'italique fin */
+.page .book h3 i { font-style: normal; }
+.page .book h3 { font-weight: 500; color: var(--navy); letter-spacing: -.005em; }
+.page .book .book__sub { color: var(--muted); }
+.page .book .meta-line { margin-top: 8px; font-weight: 600; color: var(--accent-text); }

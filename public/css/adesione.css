@@ -1,0 +1,91 @@
+/* ---------- Page d'adhésion ---------- */
+.join-top { background: var(--ink); color: #fff; overflow: hidden; }
+.join-top .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 96px); align-items: end; padding-top: 36px; }
+.join-top .crumbs { grid-column: 1 / -1; margin-bottom: 0; }
+.join-top__text { padding-bottom: 88px; }
+.join-top .display { color: #fff; font-size: clamp(48px, 6.4vw, 96px); margin: 24px 0 28px; }
+.join-top .display em { font-style: italic; color: var(--ochre-light); }
+.join-top .lead { color: #cbd7e0; margin-bottom: 36px; }
+.join-top__media { position: relative; align-self: stretch; min-height: 540px; margin: 0; }
+.join-top__media .photo { position: absolute; inset: 0; border-radius: 2px 2px 0 0; }
+.join-top__media .photo::before { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, rgba(11, 31, 46, 0) 55%, rgba(11, 31, 46, .85) 100%); }
+.join-top__media figcaption { position: absolute; left: 20px; right: 20px; bottom: 18px; z-index: 4; font-size: 12.5px; color: rgba(255, 255, 255, .78); }
+
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
+.plan { position: relative; display: flex; flex-direction: column; padding: 36px 32px; border-radius: 16px; background: #fff; border: 1px solid var(--line); transition: transform .3s var(--ease), box-shadow .3s; }
+.plan:hover { transform: translateY(-4px); box-shadow: var(--shadow-2); }
+.plan--featured { background: var(--ink); color: #fff; border-color: var(--ink); }
+.plan h3 { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-text); }
+.plan--featured h3 { color: var(--ochre-light); }
+.plan .price { display: flex; align-items: baseline; gap: 6px; margin: 16px 0 8px; font-family: var(--serif); font-weight: 400; font-size: 56px; line-height: 1; letter-spacing: -.01em; color: var(--navy); }
+.plan--featured .price { color: #fff; }
+.plan .price span { font-family: var(--sans); font-size: 15px; letter-spacing: 0; color: var(--muted); }
+.plan--featured .price span { color: var(--on-dark-soft); }
+.plan > p:not(.price) { font-size: 15.5px; color: var(--muted); min-height: 3.2em; }
+.plan--featured > p:not(.price) { color: var(--on-dark); }
+.plan ul { list-style: none; margin: 24px 0 32px; padding: 24px 0 0; border-top: 1px solid var(--line); display: grid; gap: 12px; flex: 1; font-size: 15.5px; }
+.plan--featured ul { border-color: rgba(255, 255, 255, .14); }
+.plan li { display: flex; gap: 10px; }
+.plan li .icon { color: var(--ochre); margin-top: 3px; }
+.plan .btn { width: 100%; }
+.plan .btn--line { min-height: 52px; }
+
+/* Ordinateur : la formule Ami et ses avantages à gauche, les deux autres formules empilées à droite */
+@media (min-width: 1101px) {
+  .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plan--featured { grid-row: span 2; }
+  .plan:not(.plan--featured) { padding-block: 28px; }
+  .plan:not(.plan--featured) .price { margin: 12px 0 8px; font-size: 48px; }
+  .plan:not(.plan--featured) > p:not(.price) { min-height: 0; }
+  .plan:not(.plan--featured) ul { margin: 16px 0 22px; padding-top: 16px; }
+}
+
+.join { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(40px, 6vw, 80px); align-items: start; }
+.summary { position: sticky; top: 140px; padding: 32px; border-radius: 16px; background: var(--mist); }
+.summary p { margin-top: 18px; font-size: 14.5px; line-height: 1.6; color: var(--muted); }
+.passport { display: flex; gap: 16px; align-items: center; padding: 18px; border-radius: 12px; background: #fff; border: 1px solid var(--line); }
+.passport__card { flex: 0 0 auto; width: 64px; height: 84px; border-radius: 6px; background: var(--navy); color: #fff; display: grid; place-items: center; box-shadow: var(--shadow-1); }
+.passport__card svg { width: 32px; height: 42px; }
+.passport strong { display: block; font-size: 15px; color: var(--ink); }
+.passport span { font-size: 13.5px; color: var(--muted); }
+
+/* Comment adhérer : les deux étapes de l'association (don, puis coordonnées) */
+.howto { list-style: none; margin: 0; padding: 0; counter-reset: how; border-top: 1px solid var(--line); }
+.howto > li { counter-increment: how; display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 28px; padding: 40px 0 44px; border-bottom: 1px solid var(--line); }
+.howto > li:first-child { padding-top: 36px; }
+.howto > li::before { content: counter(how, decimal-leading-zero); font-family: var(--serif); font-weight: 400; font-size: 64px; line-height: .86; letter-spacing: -.013em; color: var(--accent-text); }
+.howto h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 2.4vw, 32px); line-height: 1.15; letter-spacing: -.003em; color: var(--navy); margin-bottom: 12px; }
+.howto > li > div > p { max-width: 58ch; color: var(--muted); }
+.howto .btn { margin-top: 24px; }
+.paylist { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.paylist li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 14px; align-items: start; padding: 18px 20px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.paylist .icon { grid-row: 1 / span 2; margin-top: 2px; color: var(--ochre); }
+.paylist strong { font-size: 16px; font-weight: 600; color: var(--ink); }
+.paylist small { font-size: 14px; line-height: 1.45; color: var(--muted); }
+.howto .pay-note { max-width: none; margin-top: 16px; font-size: 14.5px; }
+.summary .passport { margin-top: 0; }
+/* Deux sections blanches qui se suivent : un seul espace entre elles */
+#aderisci + #volontari { padding-top: 0; }
+
+.volunteer { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); border-radius: 16px; overflow: hidden; background: var(--ink); color: #fff; }
+.volunteer .photo { min-height: 400px; }
+.volunteer__body { padding: clamp(32px, 5vw, 64px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 18px; }
+.volunteer .h2 { color: #fff; font-size: clamp(32px, 3.4vw, 46px); }
+.volunteer p { color: var(--on-dark); }
+
+@media (max-width: 1100px) {
+  .join-top .wrap, .join, .volunteer { grid-template-columns: 1fr; }
+  .join-top__text { padding-bottom: 0; }
+  .join-top__media { min-height: 360px; }
+  .plans { grid-template-columns: 1fr; }
+  .summary { position: static; }
+}
+@media (max-width: 860px) {
+  .howto > li { grid-template-columns: 44px minmax(0, 1fr); gap: 14px; padding: 26px 0 30px; }
+  .howto > li::before { font-size: 36px; line-height: 1; }
+  .howto h3 { font-size: 24px; margin-bottom: 8px; }
+  .paylist { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 18px; }
+  .paylist li { padding: 14px 16px; }
+  .howto .btn { width: 100%; justify-content: center; min-height: 52px; }
+  .volunteer .photo { min-height: 260px; }
+}

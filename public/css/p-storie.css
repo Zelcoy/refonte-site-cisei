@@ -1,0 +1,26 @@
+/* ---------- Page « Storie » : compléments propres à la page ---------- */
+
+/* Liens vers le site actuel : icône « externe » discrète */
+.story-card .link .icon, .logo-card .db-open .icon { flex: none; }
+.logo-card .db-sub { color: var(--muted); }
+.logo-card .db-open { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 6px; font-size: 13px; font-weight: 600; color: var(--accent-text); }
+.logos .logo-card { height: 100%; }
+#tracce .logos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 1100px) { #tracce .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Contact sobre en bas de page */
+
+@media (max-width: 860px) {
+  .page .logos .logo-card .db-open { display: none; }
+  .page .logo-card .db-sub { font-size: 14.5px; }
+}
+
+/* Huit récits sur trois colonnes : le premier, seul lisible ici, occupe deux colonnes,
+   ce qui remplit la grille (2 + 1, 3, 3) sans carte orpheline */
+@media (min-width: 1100px) {
+  #racconti .cards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #racconti .story-card:first-child { grid-column: span 2; }
+  #racconti .story-card:first-child .story-card__body { padding: 28px 32px 30px; }
+  #racconti .story-card:first-child h3 { font-size: 30px; line-height: 1.15; }
+  #racconti .story-card:first-child p { font-size: 16.5px; }
+}

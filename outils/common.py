@@ -38,7 +38,7 @@ NAV = [('ricerca.html', 'Archivio'), ('storie.html', 'Storie'), ('centro.html', 
 def head(page, title, desc, css=()):
     extra = ''.join(f'  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-  <link rel="stylesheet" href="css/{c}?v=47">\n' for c in css)
+  <link rel="stylesheet" href="css/{c}?v=111">\n' for c in css)
     return f'''<!doctype html>
 <html lang="it">
 <head>
@@ -47,12 +47,10 @@ def head(page, title, desc, css=()):
   <title>{title}</title>
   <meta name="description" content="{html.escape(desc, quote=True)}">
   <meta name="theme-color" content="#0b1f2e">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/fonts.css?v=111">
   <link rel="alternate" hreflang="it" href="{page}">
   <link rel="alternate" hreflang="fr" href="fr/{page}">
-  <link rel="stylesheet" href="css/style.css?v=47">
+  <link rel="stylesheet" href="css/style.css?v=111">
 {extra}</head>
 <body>
 '''
@@ -116,7 +114,7 @@ FOOTER = f'''<footer class="site-footer">
     <div class="wrap"><span>© 2026 CISEI — Con il sostegno della Fondazione Compagnia di San Paolo</span><span>Maquette · Fotografie in pubblico dominio (Wikimedia Commons)</span></div>
   </div>
 </footer>
-<script src="js/menu.js?v=47"></script>
+<script src="js/menu.js?v=111"></script>
 </body>
 </html>
 '''
