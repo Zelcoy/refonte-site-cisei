@@ -43,6 +43,8 @@ final class SchedaVue
     {
         $t = $conf['titolo'];
         $titolo = ['cognome' => self::cella($row, $t[0]), 'nome' => self::cella($row, $t[1])];
+        // « nd » (non disponible dans le registre) ne fait pas partie du nom
+        $titolo = array_map(static fn($s) => self::vuoto($s) ? '' : $s, $titolo);
         if (($t[2] ?? '') === 'maiuscolo') {
             $titolo = array_map(static fn($s) => mb_strtoupper($s, 'UTF-8'), $titolo);
         }

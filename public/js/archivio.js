@@ -405,9 +405,11 @@
     };
 
     const renderFiche = (d) => {
+      // « nd » / « n.d. » = non disponible dans le registre : on ne l'affiche pas dans le nom
+      const absent = (v) => /^(n\.?\s?d\.?|n\/d|\?+|-+)$/i.test(v);
       const cognome = str(d.titolo && d.titolo.cognome);
       const nome = str(d.titolo && d.titolo.nome);
-      const full = titleCase(`${nome} ${cognome}`);
+      const full = titleCase([nome, cognome].filter((v) => v && !absent(v)).join(' '));
       const f = d.fonte || {};
 
       dropDemo();
