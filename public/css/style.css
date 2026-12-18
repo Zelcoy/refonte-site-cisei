@@ -1411,3 +1411,52 @@ body .subnav { top: var(--header-h); }
 @media (max-width: 860px) { .section-head > p { font-size: 15.5px; line-height: 1.55; } }
 /* Le bouton de recherche ne se soulève pas au survol : sinon un liseré blanc apparaît dessous */
 .search .btn:hover, .search--slim .btn:hover { transform: none; }
+
+/* Remplissage automatique du navigateur : pas de fond bleu dans les champs de recherche */
+.search input:-webkit-autofill,
+.search input:-webkit-autofill:hover,
+.search input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--ink);
+  -webkit-box-shadow: 0 0 0 1000px #fff inset;
+  caret-color: var(--ink);
+  transition: background-color 9999s ease-out 0s;
+}
+.search input:autofill { background: transparent; }
+
+/* Pied de page : un seul bandeau. Adresse, horaires et contacts sont sur la page Contact. */
+.footer-pro { padding-block: 24px 18px; }
+.footer-pro__main { display: flex; align-items: center; gap: 16px 32px; padding-bottom: 18px; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+.footer-pro .brand { flex-shrink: 0; margin: 0; }
+.footer-pro .brand__name > span { display: none; } /* nom complet repris dans la ligne du bas */
+.footer-pro__more { display: inline-flex; align-items: center; gap: 8px; padding-left: 32px; border-left: 1px solid rgba(255, 255, 255, .14); color: #e6edf2; font-size: 15px; font-weight: 600; white-space: nowrap; }
+.footer-pro__more .icon { width: 16px; height: 16px; color: var(--ochre-light); transition: transform .2s; }
+.footer-pro__more:hover { color: #fff; }
+.footer-pro__more:hover .icon { transform: translateX(3px); }
+.footer-pro__social { margin-left: auto; }
+.footer-pro .footer-social { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px 22px; }
+.footer-pro .footer-social a { display: inline-flex; align-items: center; gap: 8px; color: #e6edf2; font-size: 14px; }
+.footer-pro .footer-social a:hover { color: #fff; }
+.footer-pro__meta { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px 40px; padding-top: 14px; }
+.footer-legal { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.footer-legal a { color: #a9bccb; font-size: 13px; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: text-decoration-color .2s, color .2s; }
+.footer-legal a:hover { color: #fff; text-decoration-color: var(--ochre-light); }
+.footer-pro__note { margin: 0; font-size: 12.5px; line-height: 1.6; color: #8ea3b3; }
+.footer-pro__note span { display: block; }
+@media (min-width: 1181px) { .footer-pro__note { text-align: right; } }
+@media (max-width: 1180px) { .footer-pro__meta { flex-direction: column; } }
+@media (max-width: 860px) {
+  .footer-pro { padding-block: 18px 70px; } /* bas réservé à l'étiquette « Maquette » */
+  .footer-pro .brand { display: none; } /* le logo est déjà dans la barre du haut */
+  .footer-pro__main { flex-direction: column; align-items: flex-start; gap: 6px; padding-bottom: 14px; }
+  .footer-pro__more { padding-left: 0; border-left: 0; min-height: 44px; }
+  .footer-pro__social { margin-left: -9px; } /* icônes alignées sur le texte */
+  .footer-pro .footer-social { gap: 4px; }
+  .footer-pro .footer-social a { justify-content: center; min-width: 44px; min-height: 44px; }
+  .footer-pro .footer-social li:last-child a { padding-inline: 8px; }
+  .footer-social__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .footer-pro .footer-social .icon--brand { width: 26px; height: 26px; }
+  .footer-pro__meta { gap: 10px; padding-top: 12px; }
+  .footer-legal { gap: 0 16px; }
+  .footer-legal a { display: inline-flex; align-items: center; min-height: 34px; font-size: 13.5px; }
+  .footer-pro__note { font-size: 12px; }
+}

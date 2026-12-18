@@ -6,17 +6,17 @@
   <title>Da Isola del Cantone al mondo — Bases de données · CISEI</title>
   <meta name="description" content="Base de données du CISEI : D&#x27;Isola del Cantone au monde, 763 noms.">
   <meta name="theme-color" content="#0b1f2e">
-  <link rel="stylesheet" href="../css/fonts.css?v=111">
+  <link rel="stylesheet" href="../css/fonts.css?v=120">
   <link rel="alternate" hreflang="it" href="../banca-dati-cantone.html">
   <link rel="alternate" hreflang="fr" href="banca-dati-cantone.html">
-  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../img/favicon.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
-  <link rel="stylesheet" href="../css/style.css?v=111">
-  <link rel="stylesheet" href="../css/pagine.css?v=111">
-  <link rel="stylesheet" href="../css/m-contenus.css?v=111">
-  <link rel="stylesheet" href="../css/p-storie.css?v=111">
-  <link rel="stylesheet" href="../css/m-ricerca.css?v=111">
-  <link rel="stylesheet" href="../css/p-banche.css?v=111">
+  <link rel="stylesheet" href="../css/style.css?v=120">
+  <link rel="stylesheet" href="../css/pagine.css?v=120">
+  <link rel="stylesheet" href="../css/m-contenus.css?v=120">
+  <link rel="stylesheet" href="../css/p-storie.css?v=120">
+  <link rel="stylesheet" href="../css/m-ricerca.css?v=120">
+  <link rel="stylesheet" href="../css/p-banche.css?v=120">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -77,8 +77,8 @@
         <p class="db-count"><strong>763</strong><span>noms</span></p>
       </div>
       <form class="search db-search" action="banca-dati-cantone.html" role="search">
-        <div class="search__field"><label for="d-cognome">Nom de famille</label><input id="d-cognome" name="cognome" required placeholder="Obligatoire" autocomplete="family-name" autocapitalize="words" spellcheck="false" enterkeyhint="search"></div>
-        <div class="search__field"><label for="d-nome">Prénom</label><input id="d-nome" name="nome" placeholder="Facultatif" autocomplete="given-name" autocapitalize="words" spellcheck="false" enterkeyhint="search"></div>
+        <div class="search__field"><label for="d-cognome">Nom de famille</label><input id="d-cognome" name="cognome" required placeholder="Obligatoire" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search"></div>
+        <div class="search__field"><label for="d-nome">Prénom</label><input id="d-nome" name="nome" placeholder="Facultatif" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search"></div>
         <button class="btn btn--primary" type="submit">Rechercher</button>
       </form>
       <p class="search-help">Saisissez les informations dont vous disposez sur la personne recherchée. Le nom de famille est obligatoire.</p>
@@ -110,33 +110,20 @@
 </div>
 
 <footer class="site-footer">
-  <div class="wrap footer-grid">
-    <div class="footer-grid__id">
+  <div class="wrap footer-pro">
+    <div class="footer-pro__main">
       <a class="brand" href="index.html" aria-label="CISEI, accueil"><svg aria-hidden="true"><use href="#i-logo"/></svg><span class="brand__name"><strong>CISEI</strong><span>Centro Internazionale Studi<br>Emigrazione Italiana</span></span></a>
+      <a class="footer-pro__more" href="contatti.html">Adresse, horaires et contact<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <div class="footer-pro__social"><h2 class="sr-only">Suivre le CISEI</h2><ul class="footer-social"><li><a href="https://www.facebook.com/cisei.italiana/"><svg class="icon icon--brand" aria-hidden="true"><use href="#i-facebook"/></svg><span class="footer-social__label">Facebook</span></a></li><li><a href="https://www.youtube.com/@CiseiGenova"><svg class="icon icon--brand" aria-hidden="true"><use href="#i-youtube"/></svg><span class="footer-social__label">YouTube</span></a></li><li><a href="https://www.ciseionline.it/ciseinet/network/default.asp"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-external"/></svg>CiseiNet</a></li></ul></div>
     </div>
-    <div class="footer-col">
-      <h2 class="footer-col__title">Nous trouver</h2>
-      <address>Commenda di Prè<br>Piazza della Commenda 2<br>16126 Genova (Italie)<br><a href="tel:+390105574156">+39 010 557 4156</a><br><a href="mailto:segreteria@ciseionline.it">segreteria@ciseionline.it</a></address>
+    <div class="footer-pro__meta">
+      <nav aria-label="Informations légales"><h2 class="sr-only">Informations légales</h2><ul class="footer-legal"><li><a href="note-legali.html#legal">Mentions légales</a></li><li><a href="note-legali.html#privacy">Confidentialité</a></li><li><a href="note-legali.html#cookie">Cookies</a></li><li><a href="note-legali.html#access">Accessibilité</a></li><li><a href="trasparenza.html">Transparence</a></li><li><a href="note-legali.html#credits">Crédits photographiques</a></li></ul></nav>
+      <p class="footer-pro__note"><span>© 2006–2026 CISEI — Centro Internazionale Studi Emigrazione Italiana</span></p>
     </div>
-    <div class="footer-col">
-      <h2 class="footer-col__title">Horaires</h2>
-      <p>Du mardi au vendredi<br>9 h – 13 h<br>Après-midi sur rendez-vous</p>
-    </div>
-    <nav class="footer-col" aria-label="Informations légales">
-      <h2 class="footer-col__title">Informations légales</h2>
-      <ul><li><a href="note-legali.html#legal">Mentions légales</a></li><li><a href="note-legali.html#privacy">Confidentialité</a></li><li><a href="note-legali.html#cookie">Cookies</a></li><li><a href="note-legali.html#access">Accessibilité</a></li><li><a href="trasparenza.html">Transparence</a></li></ul>
-    </nav>
-    <div class="footer-col">
-      <h2 class="footer-col__title">Suivre le CISEI</h2>
-      <ul class="footer-social"><li><a href="https://www.facebook.com/cisei.italiana/"><svg class="icon icon--brand" aria-hidden="true"><use href="#i-facebook"/></svg>Facebook</a></li><li><a href="https://www.youtube.com/@CiseiGenova"><svg class="icon icon--brand" aria-hidden="true"><use href="#i-youtube"/></svg>YouTube</a></li><li><a href="https://www.ciseionline.it/ciseinet/network/default.asp"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-external"/></svg>CiseiNet</a></li></ul>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <div class="wrap"><span>© 2006–2026 CISEI — Centro Internazionale Studi Emigrazione Italiana · Code fiscal : 95104350103</span><span>Archive en ligne : projet soutenu par la Compagnia di San Paolo · <a href="note-legali.html#credits">Crédits photographiques</a></span></div>
   </div>
 </footer>
-<script src="../js/menu.js?v=111"></script>
-<script src="../js/m-contenus.js?v=111"></script>
-<script src="../js/banca-dati.js?v=111"></script>
+<script src="../js/menu.js?v=120"></script>
+<script src="../js/m-contenus.js?v=120"></script>
+<script src="../js/banca-dati.js?v=120"></script>
 </body>
 </html>
