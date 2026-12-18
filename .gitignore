@@ -1,0 +1,26 @@
+# --- Données et secrets : ne jamais publier sur GitHub ---
+# Bases de données (archives d'émigrants : reconstruites localement avec outils/import_mdb.py)
+*.sqlite
+*.sqlite3
+*.db
+*.mdb
+*.accdb
+*.mdb_ARUBA_BACKUP
+# Archives téléchargées chez l'hébergeur
+*.zip
+# Configuration locale de l'API (chemin de la base, mots de passe MySQL)
+config/config.php
+web.config
+# … sauf nos propres web.config, qui ne contiennent aucun secret (ils bloquent l'accès sous IIS)
+!src/web.config
+!config/web.config
+.env
+# Fichiers de travail de la maquette
+public/_mobile.html
+public/fr/_essai-*.html
+public/_essai-*.html
+# Divers
+__pycache__/
+*.pyc
+Thumbs.db
+.DS_Store

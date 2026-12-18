@@ -1,0 +1,18 @@
+# CISEI — dossier src/ : le code PHP du site (modèles, contrôleurs, vues).
+#
+# Ce dossier ne doit JAMAIS être servi sur Internet. Normalement, il est placé
+# un niveau au-dessus de la racine web et ce fichier ne sert à rien.
+# Si l'hébergeur oblige à le mettre dans la racine web, ce fichier interdit
+# tout accès par le navigateur (Apache, Linux). Sous IIS (Windows), c'est le
+# fichier web.config voisin qui fait ce travail : là-bas, .htaccess est ignoré.
+
+# Apache 2.4 et plus récent
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+
+# Apache 2.2 (ancienne syntaxe)
+<IfModule !mod_authz_core.c>
+    Order deny,allow
+    Deny from all
+</IfModule>
