@@ -582,6 +582,9 @@ a.row:hover .icon { transform: translateX(4px); color: var(--navy); }
 .lang-switch__menu a[aria-current] small { color: var(--accent-text); }
 .lang-switch__menu a[aria-current]::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ochre); }
 .lang-switch__menu a[aria-current] small { margin-left: auto; margin-right: 2px; }
+/* Cinq langues : un globe plutôt qu'un drapeau (l'anglais, l'espagnol et le portugais se parlent dans plusieurs pays) */
+.lang-switch__btn .lang-switch__globe { width: 17px; height: 17px; opacity: .9; }
+.lang-switch.is-open .lang-switch__btn .lang-switch__globe { transform: none; }
 
 /* En-tête qui se masque au défilement */
 .site-header { transition: transform .35s var(--ease), background .35s var(--ease), box-shadow .35s; }
