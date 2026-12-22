@@ -566,6 +566,11 @@ a.row:hover .icon { transform: translateX(4px); color: var(--navy); }
 .flag--it { background: linear-gradient(90deg, #009246 0 33.34%, #f4f5f0 33.34% 66.67%, #ce2b37 66.67%); }
 .flag--fr { background: linear-gradient(90deg, #0055a4 0 33.34%, #f4f5f0 33.34% 66.67%, #ef4135 66.67%); }
 .flag--de { background: linear-gradient(180deg, #000 0 33.34%, #dd0000 33.34% 66.67%, #ffce00 66.67%); }
+.flag--en { background: linear-gradient(#3c3b6e, #3c3b6e) 0 0 / 42% 54% no-repeat, repeating-linear-gradient(180deg, #b22234 0 15.38%, #f4f5f0 15.38% 30.76%); }
+.flag--es { background: radial-gradient(circle, #f6b40e 0 1.6px, transparent 2.1px), linear-gradient(180deg, #74acdf 0 33.34%, #f4f5f0 33.34% 66.67%, #74acdf 66.67%); }
+.flag--pt { position: relative; background: #009c3b; overflow: hidden; }
+.flag--pt::before { content: ""; position: absolute; inset: 14% 9%; background: #fedf00; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.flag--pt::after { content: ""; position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%; background: #002776; }
 
 .lang-switch { position: relative; margin-left: 6px; }
 .lang-switch__btn { display: inline-flex; align-items: center; gap: 9px; height: 42px; padding: 0 12px 0 14px; border: 1px solid rgba(255, 255, 255, .28); border-radius: 8px; background: transparent; color: #fff; font-size: 14.5px; font-weight: 700; letter-spacing: .04em; cursor: pointer; transition: background .2s, border-color .2s; }
@@ -582,9 +587,6 @@ a.row:hover .icon { transform: translateX(4px); color: var(--navy); }
 .lang-switch__menu a[aria-current] small { color: var(--accent-text); }
 .lang-switch__menu a[aria-current]::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ochre); }
 .lang-switch__menu a[aria-current] small { margin-left: auto; margin-right: 2px; }
-/* Cinq langues : un globe plutôt qu'un drapeau (l'anglais, l'espagnol et le portugais se parlent dans plusieurs pays) */
-.lang-switch__btn .lang-switch__globe { width: 17px; height: 17px; opacity: .9; }
-.lang-switch.is-open .lang-switch__btn .lang-switch__globe { transform: none; }
 
 /* En-tête qui se masque au défilement */
 .site-header { transition: transform .35s var(--ease), background .35s var(--ease), box-shadow .35s; }

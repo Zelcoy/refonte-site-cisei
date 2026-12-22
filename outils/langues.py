@@ -7,9 +7,14 @@ import re, glob, os, sys
 
 LANGS = ['it', 'fr', 'en', 'es', 'pt']
 HREFLANG = {'it': 'it', 'fr': 'fr', 'en': 'en', 'es': 'es', 'pt': 'pt-BR'}
-# Chaque langue est nommée dans sa propre langue : un visiteur reconnaît la sienne
-# même s'il ne lit pas la langue de la page.
-NAME = {'it': 'Italiano', 'fr': 'Français', 'en': 'English', 'es': 'Español', 'pt': 'Português'}
+# Comme avant : chaque langue est nommée dans la langue de la page (« Francese » sur une page italienne).
+NAMES = {
+    'it': {'it': 'Italiano', 'fr': 'Francese', 'en': 'Inglese', 'es': 'Spagnolo', 'pt': 'Portoghese'},
+    'fr': {'it': 'Italien', 'fr': 'Français', 'en': 'Anglais', 'es': 'Espagnol', 'pt': 'Portugais'},
+    'en': {'it': 'Italian', 'fr': 'French', 'en': 'English', 'es': 'Spanish', 'pt': 'Portuguese'},
+    'es': {'it': 'Italiano', 'fr': 'Francés', 'en': 'Inglés', 'es': 'Español', 'pt': 'Portugués'},
+    'pt': {'it': 'Italiano', 'fr': 'Francês', 'en': 'Inglês', 'es': 'Espanhol', 'pt': 'Português'},
+}
 LABEL = {
     'it': 'Lingua: {n}. Scegli la lingua',
     'fr': 'Langue : {n}. Choisir la langue',
@@ -17,9 +22,13 @@ LABEL = {
     'es': 'Idioma: {n}. Elegir idioma',
     'pt': 'Idioma: {n}. Escolher idioma',
 }
-GLOBE = ('<svg class="icon lang-switch__globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/>'
-         '<path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>')
 CHEVRON = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
+
+
+def flag(lang):
+    """Drapeau du pays visé par chaque version : Italie, France, États-Unis (anglais américain),
+    Argentine (espagnol d'Amérique latine), Brésil (portugais du Brésil)."""
+    return f'<span class="flag flag--{lang}" aria-hidden="true"></span>'
 
 
 def href(page_lang, target, name):
@@ -32,12 +41,12 @@ def href(page_lang, target, name):
 
 def switch(page_lang, name):
     items = ''.join(
-        f'<li><a href="{href(page_lang, l, name)}" hreflang="{HREFLANG[l]}" lang="{HREFLANG[l]}"'
-        f'{" aria-current=\"true\"" if l == page_lang else ""}>{NAME[l]}<small>{l.upper()}</small></a></li>'
+        f'<li><a href="{href(page_lang, l, name)}" hreflang="{HREFLANG[l]}"'
+        f'{" aria-current=\"true\"" if l == page_lang else ""}>{flag(l)}{NAMES[page_lang][l]}<small>{l.upper()}</small></a></li>'
         for l in LANGS)
     return (f'<div class="lang-switch"><button class="lang-switch__btn" type="button" aria-haspopup="true" '
-            f'aria-expanded="false" aria-label="{LABEL[page_lang].format(n=NAME[page_lang])}">{GLOBE}'
-            f'<span class="lang-switch__name">{NAME[page_lang]}</span><span class="lang-switch__code">'
+            f'aria-expanded="false" aria-label="{LABEL[page_lang].format(n=NAMES[page_lang][page_lang])}">{flag(page_lang)}'
+            f'<span class="lang-switch__name">{NAMES[page_lang][page_lang]}</span><span class="lang-switch__code">'
             f'{page_lang.upper()}</span>{CHEVRON}</button><ul class="lang-switch__menu" role="list">{items}</ul></div>')
 
 
