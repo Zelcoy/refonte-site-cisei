@@ -1,5 +1,10 @@
 // Interactions de la maquette CISEI
 (() => {
+  // Langue de la page : 2 premières lettres de <html lang> (« pt-BR » → « pt ») ;
+  // pick({ it, fr, en, es, pt }) rend le texte de cette langue, sinon l'italien.
+  const lg = (document.documentElement.lang || 'it').slice(0, 2).toLowerCase();
+  const pick = (o) => (lg in o ? o[lg] : o.it);
+
   // En-tête : fond plein après le défilement
   const header = document.querySelector('.site-header');
   if (header && !header.classList.contains('site-header--solid')) {
@@ -82,7 +87,7 @@
       if (!text) return;
       try { await navigator.clipboard.writeText(text); } catch (e) { /* maquette */ }
       const old = btn.lastChild.textContent;
-      btn.lastChild.textContent = ' ' + (btn.dataset.copied || 'Copiato');
+      btn.lastChild.textContent = ' ' + (btn.dataset.copied || pick({ it: 'Copiato', fr: 'Copié', en: 'Copied', es: 'Copiado', pt: 'Copiado' }));
       setTimeout(() => { btn.lastChild.textContent = old; }, 1800);
     });
   });
@@ -217,7 +222,7 @@
   const toTop = document.createElement('button');
   toTop.className = 'to-top';
   toTop.type = 'button';
-  toTop.setAttribute('aria-label', document.documentElement.lang === 'fr' ? 'Revenir en haut de la page' : 'Torna in cima alla pagina');
+  toTop.setAttribute('aria-label', pick({ it: 'Torna in cima alla pagina', fr: 'Revenir en haut de la page', en: 'Back to top', es: 'Volver arriba', pt: 'Voltar ao topo' }));
   toTop.innerHTML = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';
   toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
   document.body.appendChild(toTop);
@@ -244,21 +249,18 @@
   // Partager : feuille de partage du système, sinon copie du lien
   document.querySelectorAll('[data-share]').forEach((btn) => {
     btn.addEventListener('click', async () => {
-      const fr = document.documentElement.lang === 'fr';
       try {
         if (navigator.share) { await navigator.share({ title: document.title, url: location.href }); return; }
         await navigator.clipboard.writeText(location.href);
       } catch (e) { /* refus ou indisponible */ }
       const label = btn.lastChild;
       const old = label.textContent;
-      label.textContent = fr ? ' Lien copié' : ' Link copiato';
+      label.textContent = ' ' + pick({ it: 'Link copiato', fr: 'Lien copié', en: 'Link copied', es: 'Enlace copiado', pt: 'Link copiado' });
       setTimeout(() => { label.textContent = old; }, 1800);
     });
   });
 
   const menuBtn = document.querySelector('.bar .menu-btn');
-
-  const isFr = document.documentElement.lang === 'fr';
 
   // Pied de page : rubriques repliables sur mobile
   document.querySelectorAll('.footer-main > div > h3').forEach((h) => {
@@ -274,6 +276,7 @@
   });
 
   // Activités : sur téléphone, une ligne repliable par année (« 2017 · 5 »), la plus récente ouverte
+  const EVENTS = pick({ it: ['evento', 'eventi'], fr: ['événement', 'événements'], en: ['event', 'events'], es: ['evento', 'eventos'], pt: ['evento', 'eventos'] });
   document.querySelectorAll('.year-head').forEach((h, i, all) => {
     const list = h.nextElementSibling;
     if (all.length < 2 || !list || !list.matches('.timeline')) return;
@@ -281,7 +284,7 @@
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'year-toggle';
-    b.innerHTML = `<span>${h.textContent}</span><span class="year-toggle__count">${n} ${isFr ? (n > 1 ? 'événements' : 'événement') : (n > 1 ? 'eventi' : 'evento')}</span>`;
+    b.innerHTML = `<span>${h.textContent}</span><span class="year-toggle__count">${n} ${EVENTS[(lg === 'fr' ? n > 1 : n !== 1) ? 1 : 0]}</span>`;
     h.textContent = '';
     h.appendChild(b);
     h.classList.add('is-foldable');
@@ -312,9 +315,13 @@
     if (link) card.addEventListener('click', e => { if (!e.target.closest('a')) link.click(); });
   });
 
-  const T = isFr
-    ? { search: 'Rechercher un ancêtre', other: 'Version italienne', edit: 'Modifier', all: 'Tous', show: (n) => `Voir les ${n} résultats`, close: 'Fermer les filtres', total: 'Total', months: '12 mois', required: 'Champ obligatoire', email: 'Adresse e-mail non valide', consent: 'Merci d’accepter la politique de confidentialité', confirm: 'Confirmer l’adhésion', done: 'Adhésion enregistrée (maquette)' }
-    : { search: 'Cerca un antenato', other: 'Versione francese', edit: 'Modifica', all: 'Tutti', show: (n) => `Mostra ${n} risultati`, close: 'Chiudi i filtri', total: 'Totale', months: '12 mesi', required: 'Campo obbligatorio', email: 'Indirizzo email non valido', consent: 'Accetta l’informativa sulla privacy per continuare', confirm: "Conferma l'adesione", done: 'Adesione registrata (maquette)' };
+  const T = pick({
+    fr: { search: 'Rechercher un ancêtre', other: 'Version italienne', edit: 'Modifier', all: 'Tous', show: (n) => `Voir les ${n} résultats`, close: 'Fermer les filtres', total: 'Total', months: '12 mois', required: 'Champ obligatoire', email: 'Adresse e-mail non valide', consent: 'Merci d’accepter la politique de confidentialité', confirm: 'Confirmer l’adhésion', done: 'Adhésion enregistrée (maquette)', join: 'Adhérer', perYear: '/ an', mockTag: 'Maquette' },
+    it: { search: 'Cerca un antenato', other: 'Versione francese', edit: 'Modifica', all: 'Tutti', show: (n) => `Mostra ${n} risultati`, close: 'Chiudi i filtri', total: 'Totale', months: '12 mesi', required: 'Campo obbligatorio', email: 'Indirizzo email non valido', consent: 'Accetta l’informativa sulla privacy per continuare', confirm: "Conferma l'adesione", done: 'Adesione registrata (maquette)', join: 'Aderisci', perYear: '/ anno', mockTag: 'Maquette' },
+    en: { search: 'Search for an ancestor', other: 'Italian version', edit: 'Edit', all: 'All', show: (n) => `Show ${n} results`, close: 'Close filters', total: 'Total', months: '12 months', required: 'Required field', email: 'Invalid email address', consent: 'Please accept the privacy policy to continue', confirm: 'Confirm membership', done: 'Membership recorded (mockup)', join: 'Join', perYear: '/ year', mockTag: 'Mockup' },
+    es: { search: 'Buscar un antepasado', other: 'Versión italiana', edit: 'Modificar', all: 'Todos', show: (n) => `Ver ${n} resultados`, close: 'Cerrar los filtros', total: 'Total', months: '12 meses', required: 'Campo obligatorio', email: 'Dirección de correo electrónico no válida', consent: 'Acepte la política de privacidad para continuar', confirm: 'Confirmar la adhesión', done: 'Adhesión registrada (maqueta)', join: 'Hágase socio', perYear: 'al año', mockTag: 'Maqueta' },
+    pt: { search: 'Pesquisar um antepassado', other: 'Versão italiana', edit: 'Editar', all: 'Todos', show: (n) => `Ver ${n} resultados`, close: 'Fechar os filtros', total: 'Total', months: '12 meses', required: 'Campo obrigatório', email: 'Endereço de e-mail inválido', consent: 'Aceite a política de privacidade para continuar', confirm: 'Confirmar a adesão', done: 'Adesão registrada (protótipo)', join: 'Associe-se', perYear: 'por ano', mockTag: 'Protótipo' },
+  });
   const svg = (id, cls = 'icon icon--sm') => `<svg class="${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
 
   // Menu mobile : « Cerca un antenato » en premier, liens de service à la fin
@@ -349,7 +356,7 @@
     t.className = 'subnav__toggle';
     t.setAttribute('aria-expanded', 'false');
     const first = ul.querySelector('a');
-    t.innerHTML = `<small>${isFr ? 'Dans cette page' : 'In questa pagina'}</small><strong class="subnav__current">${first ? first.textContent : ''}</strong>`;
+    t.innerHTML = `<small>${pick({ it: 'In questa pagina', fr: 'Dans cette page', en: 'On this page', es: 'En esta página', pt: 'Nesta página' })}</small><strong class="subnav__current">${first ? first.textContent : ''}</strong>`;
     ul.before(t);
     const set = (open) => { sub.classList.toggle('is-open', open); t.setAttribute('aria-expanded', String(open)); };
     t.addEventListener('click', () => set(!sub.classList.contains('is-open')));
@@ -436,7 +443,7 @@
     const heroCta = document.querySelector('.join-top .actions');
     const bar = document.createElement('div');
     bar.className = 'bottom-bar join-bar';
-    bar.innerHTML = `<p></p><a class="btn btn--primary" href="#aderisci">${isFr ? 'Adhérer' : 'Aderisci'}</a>`;
+    bar.innerHTML = `<p></p><a class="btn btn--primary" href="#aderisci">${T.join}</a>`;
     document.body.appendChild(bar);
     const barText = bar.querySelector('p');
     if (heroCta && 'IntersectionObserver' in window) {
@@ -455,7 +462,7 @@
       update0();
       const r = radios.find((x) => x.checked) || radios[0];
       const l = r.closest('label');
-      barText.innerHTML = `<strong>${l.querySelector('strong').textContent.trim()}</strong> · ${l.querySelector('b').textContent.trim()} ${isFr ? '/ an' : "/ anno"}`;
+      barText.innerHTML = `<strong>${l.querySelector('strong').textContent.trim()}</strong> · ${l.querySelector('b').textContent.trim()} ${T.perYear}`;
     };
     radios.forEach((r) => r.addEventListener('change', update));
     document.querySelectorAll('.plans .plan').forEach((plan, i) => {
@@ -465,9 +472,13 @@
     update();
 
     // Venue d'une fiche gratuite : on rappelle la fiche à débloquer et on préremplit le nom recherché
-    const J = isFr
-      ? { unlock: (n, p) => `Après votre adhésion, vous pourrez consulter la fiche complète de <strong>${n}</strong> (${p}).`, back: 'Revenir à la fiche', welcome: 'Bienvenue parmi les Amis du CISEI', mock: 'Aucune donnée n’a été envoyée.', recap: (plan, price, mail) => `Votre demande d’adhésion <strong>${plan} · ${price}</strong> est enregistrée. Le Centre vous écrira à <strong>${mail}</strong>.`, online: 'Votre adhésion sera active dès la confirmation du paiement.', offline: 'Votre adhésion sera active dès que le Centre aura reçu votre paiement : les modalités vous sont envoyées par e-mail.', passport: 'Vous recevrez ensuite votre Passeport CISEI, valable un an.', toRecord: (n) => `Revenir à la fiche de ${n}`, toSearch: 'Retour à la recherche', home: 'Retour à l’accueil' }
-      : { unlock: (n, p) => `Dopo l’adesione potrai consultare la scheda completa di <strong>${n}</strong> (${p}).`, back: 'Torna alla scheda', welcome: 'Ti diamo il benvenuto tra gli Amici del CISEI', mock: 'Nessun dato è stato inviato.', recap: (plan, price, mail) => `La tua richiesta di adesione <strong>${plan} · ${price}</strong> è registrata. Il Centro ti scriverà a <strong>${mail}</strong>.`, online: 'L’adesione sarà attiva appena confermato il pagamento.', offline: 'L’adesione sarà attiva appena il Centro avrà ricevuto il pagamento: le modalità ti arrivano per email.', passport: 'Riceverai poi il tuo Passaporto CISEI, valido un anno.', toRecord: (n) => `Torna alla scheda di ${n}`, toSearch: 'Torna alla ricerca', home: 'Torna alla home' };
+    const J = pick({
+      fr: { unlock: (n, p) => `Après votre adhésion, vous pourrez consulter la fiche complète de <strong>${n}</strong> (${p}).`, back: 'Revenir à la fiche', welcome: 'Bienvenue parmi les Amis du CISEI', mock: 'Aucune donnée n’a été envoyée.', recap: (plan, price, mail) => `Votre demande d’adhésion <strong>${plan} · ${price}</strong> est enregistrée. Le Centre vous écrira à <strong>${mail}</strong>.`, online: 'Votre adhésion sera active dès la confirmation du paiement.', offline: 'Votre adhésion sera active dès que le Centre aura reçu votre paiement : les modalités vous sont envoyées par e-mail.', passport: 'Vous recevrez ensuite votre Passeport CISEI, valable un an.', toRecord: (n) => `Revenir à la fiche de ${n}`, toSearch: 'Retour à la recherche', home: 'Retour à l’accueil' },
+      it: { unlock: (n, p) => `Dopo l’adesione potrai consultare la scheda completa di <strong>${n}</strong> (${p}).`, back: 'Torna alla scheda', welcome: 'Ti diamo il benvenuto tra gli Amici del CISEI', mock: 'Nessun dato è stato inviato.', recap: (plan, price, mail) => `La tua richiesta di adesione <strong>${plan} · ${price}</strong> è registrata. Il Centro ti scriverà a <strong>${mail}</strong>.`, online: 'L’adesione sarà attiva appena confermato il pagamento.', offline: 'L’adesione sarà attiva appena il Centro avrà ricevuto il pagamento: le modalità ti arrivano per email.', passport: 'Riceverai poi il tuo Passaporto CISEI, valido un anno.', toRecord: (n) => `Torna alla scheda di ${n}`, toSearch: 'Torna alla ricerca', home: 'Torna alla home' },
+      en: { unlock: (n, p) => `Once you join, you’ll be able to view the full record for <strong>${n}</strong> (${p}).`, back: 'Back to the record', welcome: 'Welcome to the Friends of CISEI', mock: 'No data has been sent.', recap: (plan, price, mail) => `Your <strong>${plan} · ${price}</strong> membership request has been recorded. The Center will write to you at <strong>${mail}</strong>.`, online: 'Your membership will be active as soon as your payment is confirmed.', offline: 'Your membership will be active as soon as the Center receives your payment. You’ll get the payment instructions by email.', passport: 'You will then receive your CISEI Passport, valid for one year.', toRecord: (n) => `Back to the record for ${n}`, toSearch: 'Back to search', home: 'Back to home' },
+      es: { unlock: (n, p) => `Después de su adhesión podrá consultar la ficha completa de <strong>${n}</strong> (${p}).`, back: 'Volver a la ficha', welcome: 'Le damos la bienvenida a los Amigos del CISEI', mock: 'No se envió ningún dato.', recap: (plan, price, mail) => `Su solicitud de adhesión <strong>${plan} · ${price}</strong> quedó registrada. El Centro le escribirá a <strong>${mail}</strong>.`, online: 'Su adhesión estará activa en cuanto se confirme el pago.', offline: 'Su adhesión estará activa en cuanto el Centro reciba el pago: recibirá las instrucciones por correo electrónico.', passport: 'Luego recibirá su Pasaporte CISEI, válido por un año.', toRecord: (n) => `Volver a la ficha de ${n}`, toSearch: 'Volver a la búsqueda', home: 'Volver al inicio' },
+      pt: { unlock: (n, p) => `Depois da adesão, você poderá consultar a ficha completa de <strong>${n}</strong> (${p}).`, back: 'Voltar à ficha', welcome: 'Damos as boas-vindas a você entre os Amigos do CISEI', mock: 'Nenhum dado foi enviado.', recap: (plan, price, mail) => `Sua solicitação de adesão <strong>${plan} · ${price}</strong> foi registrada. O Centro vai escrever para você em <strong>${mail}</strong>.`, online: 'Sua adesão estará ativa assim que o pagamento for confirmado.', offline: 'Sua adesão estará ativa assim que o Centro receber o pagamento: você vai receber as instruções por e-mail.', passport: 'Depois, você receberá seu Passaporte CISEI, válido por um ano.', toRecord: (n) => `Voltar à ficha de ${n}`, toSearch: 'Voltar à pesquisa', home: 'Voltar ao início' },
+    });
     const store = (k) => { try { return JSON.parse(sessionStorage.getItem(k) || 'null'); } catch (e) { return null; } };
     const escH = (t) => String(t || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const fromRec = new URLSearchParams(location.search).has('fiche') ? store('cisei-join') : null;
@@ -513,7 +524,7 @@
       const done = document.createElement('div');
       done.className = 'join-done';
       done.setAttribute('role', 'status');
-      done.innerHTML = `<span class="join-done__icon">${svg('check', 'icon icon--lg')}</span><h3 tabindex="-1">${J.welcome}</h3><p>${J.recap(escH(l.querySelector('strong').textContent.trim()), escH(l.querySelector('b').textContent.trim()), escH(joinForm.querySelector('#f-email').value.trim()))}</p><p>${offline ? J.offline : J.online} ${J.passport}</p><div class="actions">${links.join('')}</div><p class="join-done__mock"><span class="tag tag--warn">Maquette</span> ${J.mock}</p>`;
+      done.innerHTML = `<span class="join-done__icon">${svg('check', 'icon icon--lg')}</span><h3 tabindex="-1">${J.welcome}</h3><p>${J.recap(escH(l.querySelector('strong').textContent.trim()), escH(l.querySelector('b').textContent.trim()), escH(joinForm.querySelector('#f-email').value.trim()))}</p><p>${offline ? J.offline : J.online} ${J.passport}</p><div class="actions">${links.join('')}</div><p class="join-done__mock"><span class="tag tag--warn">${T.mockTag}</span> ${J.mock}</p>`;
       joinForm.replaceWith(done);
       bar.remove(); document.body.classList.remove('has-bottom-bar');
       document.querySelector('.join-from')?.remove();
@@ -527,13 +538,17 @@
   const citation = document.getElementById('citation');
   if (recordTools && citation) {
     const id = (document.querySelector('.record-title .label')?.textContent.match(/[A-Z]{2}-\d{4}-\d+/) || [location.pathname])[0];
-    const L = isFr
-      ? { share: 'Partager', copy: 'Copier la référence', save: 'Enregistrer', saved: 'Enregistrée', copied: 'Copiée', linked: 'Lien copié' }
-      : { share: 'Condividi', copy: 'Copia riferimento', save: 'Salva', saved: 'Salvata', copied: 'Copiato', linked: 'Link copiato' };
+    const L = pick({
+      fr: { share: 'Partager', copy: 'Copier la référence', save: 'Enregistrer', saved: 'Enregistrée', copied: 'Copiée', linked: 'Lien copié', bar: 'Actions sur la fiche' },
+      it: { share: 'Condividi', copy: 'Copia riferimento', save: 'Salva', saved: 'Salvata', copied: 'Copiato', linked: 'Link copiato', bar: 'Azioni sulla scheda' },
+      en: { share: 'Share', copy: 'Copy reference', save: 'Save', saved: 'Saved', copied: 'Copied', linked: 'Link copied', bar: 'Record actions' },
+      es: { share: 'Compartir', copy: 'Copiar referencia', save: 'Guardar', saved: 'Guardada', copied: 'Copiada', linked: 'Enlace copiado', bar: 'Acciones de la ficha' },
+      pt: { share: 'Compartilhar', copy: 'Copiar referência', save: 'Salvar', saved: 'Salva', copied: 'Copiada', linked: 'Link copiado', bar: 'Ações da ficha' },
+    });
     const rb = document.createElement('div');
     rb.className = 'bottom-bar record-bar is-visible';
     rb.setAttribute('role', 'toolbar');
-    rb.setAttribute('aria-label', isFr ? 'Actions sur la fiche' : 'Azioni sulla scheda');
+    rb.setAttribute('aria-label', L.bar);
     rb.innerHTML = `<button type="button" data-a="share">${svg('share', 'icon')}<span>${L.share}</span></button><button type="button" data-a="copy">${svg('copy', 'icon')}<span>${L.copy}</span></button><button type="button" data-a="save" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>${L.save}</span></button>`;
     document.body.appendChild(rb);
     document.body.classList.add('has-record-bar');
@@ -579,10 +594,15 @@ document.querySelectorAll('.lang-switch__menu a[hreflang]').forEach((a) => {
 (() => {
   const grid = document.querySelector('.contact-grid');
   if (!grid) return;
-  const fr = document.documentElement.lang === 'fr';
-  const L = fr
-    ? { tel: 'Copier le numéro', mail: "Copier l'adresse e-mail", addr: "Copier l'adresse", done: 'Copié', said: 'copié dans le presse-papiers' }
-    : { tel: 'Copia il numero', mail: "Copia l'indirizzo e-mail", addr: "Copia l'indirizzo", done: 'Copiato', said: 'copiato negli appunti' };
+  const lg = (document.documentElement.lang || 'it').slice(0, 2).toLowerCase();
+  const TEXTS = {
+    fr: { tel: 'Copier le numéro', mail: "Copier l'adresse e-mail", addr: "Copier l'adresse", done: 'Copié', said: 'copié dans le presse-papiers', sep: ' : ' },
+    it: { tel: 'Copia il numero', mail: "Copia l'indirizzo e-mail", addr: "Copia l'indirizzo", done: 'Copiato', said: 'copiato negli appunti', sep: ' : ' },
+    en: { tel: 'Copy phone number', mail: 'Copy email address', addr: 'Copy address', done: 'Copied', said: 'copied to clipboard', sep: ': ' },
+    es: { tel: 'Copiar el número', mail: 'Copiar la dirección de correo electrónico', addr: 'Copiar la dirección', done: 'Copiado', said: 'copiado al portapapeles', sep: ': ' },
+    pt: { tel: 'Copiar o número', mail: 'Copiar o endereço de e-mail', addr: 'Copiar o endereço', done: 'Copiado', said: 'copiado para a área de transferência', sep: ': ' },
+  };
+  const L = TEXTS[lg] || TEXTS.it;
   const ICON_COPY = '<svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
   const ICON_OK = '<svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
   const live = document.createElement('p');
@@ -617,7 +637,7 @@ document.querySelectorAll('.lang-switch__menu a[hreflang]').forEach((a) => {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'copy-btn';
-    b.setAttribute('aria-label', `${isTel ? L.tel : L.mail} : ${text}`);
+    b.setAttribute('aria-label', `${isTel ? L.tel : L.mail}${L.sep}${text}`);
     b.title = isTel ? L.tel : L.mail;
     b.innerHTML = ICON_COPY;
     b.addEventListener('click', () => copy(b, text));

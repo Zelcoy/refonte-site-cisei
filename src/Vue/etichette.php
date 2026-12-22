@@ -7,41 +7,247 @@
  * Deux sections, comme l'original : « Scheda dell'emigrante » puis « Altre informazioni disponibili ».
  *
  * Format d'un champ : [colonne (minuscules), libellé IT, libellé FR, transformation facultative]
+ * Les libellés anglais, espagnols et portugais (Brésil) sont dans « etichette », indexés par le
+ * libellé italien ; s'il en manque un, l'API affiche le libellé italien.
  * Les transformations (voir SchedaVue.php) reprennent le décodage écrit en dur dans les ASP.
  * « ASP: lu, non affiché » = colonne lue par la page d'origine mais jamais montrée ;
  * libellé emprunté à une autre page d'origine.
+ * Langues : it (fait foi), fr, en (anglais américain), es (Amérique latine), pt (Brésil).
+ * Les valeurs tirées des registres (professions, lieux, états civils écrits en clair) ne se traduisent pas.
  */
 return [
 
     'sezioni' => [
         'it' => ['Scheda dell\'emigrante', 'Altre informazioni disponibili'],
         'fr' => ["Fiche de l'émigrant", 'Autres informations disponibles'],
+        'en' => ['Emigrant record', 'Other available information'],
+        'es' => ['Ficha del emigrante', 'Otra información disponible'],
+        'pt' => ['Ficha do emigrante', 'Outras informações disponíveis'],
     ],
 
-    // valeurs produites par les décodages des ASP → français
-    'valori_fr' => [
-        'MASCHILE' => 'MASCULIN', 'FEMMINILE' => 'FÉMININ',
-        'SPOSATO' => 'MARIÉ', 'NON SPOSATO' => 'NON MARIÉ', 'VEDOVO' => 'VEUF',
-        'SI' => 'OUI', 'NO' => 'NON', 'ITALIANA' => 'ITALIENNE',
-        'Self' => 'Self',
-        'Husband (Marito)' => 'Husband (Mari)',
-        'Brother (Fratello)' => 'Brother (Frère)',
-        'Uncle (Zio)' => 'Uncle (Oncle)',
-        'Son (Figlio)' => 'Son (Fils)',
-        'Cousin (Cugino)' => 'Cousin (Cousin)',
-        'Father (Padre)' => 'Father (Père)',
-        'In-Law (Suocero/Cognato/Genero)' => 'In-Law (Beau-père/Beau-frère/Gendre)',
-        'Grandparent (Nonno/Nonna)' => 'Grandparent (Grand-père/Grand-mère)',
-        'Step-parent (Patrigno/Matrigna)' => 'Step-parent (Beau-père/Belle-mère)',
-        'Friend (Amico)' => 'Friend (Ami)',
-        'Wife (Moglie)' => 'Wife (Épouse)',
-        'Sister (Sorella)' => 'Sister (Sœur)',
-        'Aunt (Zia)' => 'Aunt (Tante)',
-        'Daughter (Figlia)' => 'Daughter (Fille)',
-        'Nephew (Nipote)' => 'Nephew (Neveu)',
-        'Mother (Madre)' => 'Mother (Mère)',
-        'Returns to Family (Congiugimento famiglia)' => 'Returns to Family (Regroupement familial)',
-        'Unknown (Non definito)' => 'Unknown (Non défini)',
+    // libellés des champs : libellé italien (tel quel, coquilles comprises) → en, es, pt
+    'etichette' => [
+        'Cognome' => ['en' => 'Last name', 'es' => 'Apellido', 'pt' => 'Sobrenome'],
+        'Nome' => ['en' => 'First name', 'es' => 'Nombre', 'pt' => 'Nome'],
+        'Sesso' => ['en' => 'Sex', 'es' => 'Sexo', 'pt' => 'Sexo'],
+        'Genere' => ['en' => 'Gender', 'es' => 'Género', 'pt' => 'Gênero'],
+        'Età' => ['en' => 'Age', 'es' => 'Edad', 'pt' => 'Idade'],
+        'Età alla registrazione' => ['en' => 'Age at registration', 'es' => 'Edad al momento del registro', 'pt' => 'Idade no momento do registro'],
+        'Data del viaggio (Arrivo a New York)' => ['en' => 'Travel date (arrival in New York)', 'es' => 'Fecha del viaje (llegada a Nueva York)', 'pt' => 'Data da viagem (chegada a Nova York)'],
+        'Data del viaggio (Sbarco a Buenos Aires)' => ['en' => 'Travel date (arrival in Buenos Aires)', 'es' => 'Fecha del viaje (desembarco en Buenos Aires)', 'pt' => 'Data da viagem (desembarque em Buenos Aires)'],
+        'Data del viaggio (Sbarco a San Paolo)' => ['en' => 'Travel date (arrival in São Paulo)', 'es' => 'Fecha del viaje (desembarco en São Paulo)', 'pt' => 'Data da viagem (desembarque em São Paulo)'],
+        "Data dell'evento di registrazione" => ['en' => 'Date of registration', 'es' => 'Fecha del registro', 'pt' => 'Data do registro'],
+        'Data evento giorno' => ['en' => 'Event date: day', 'es' => 'Fecha del evento: día', 'pt' => 'Data do evento: dia'],
+        'Data evento mese' => ['en' => 'Event date: month', 'es' => 'Fecha del evento: mes', 'pt' => 'Data do evento: mês'],
+        'Data evento anno' => ['en' => 'Event date: year', 'es' => 'Fecha del evento: año', 'pt' => 'Data do evento: ano'],
+        'Data di arrivo' => ['en' => 'Arrival date', 'es' => 'Fecha de llegada', 'pt' => 'Data de chegada'],
+        'Data di partenza' => ['en' => 'Departure date', 'es' => 'Fecha de salida', 'pt' => 'Data de partida'],
+        'Data Partenza' => ['en' => 'Departure date', 'es' => 'Fecha de salida', 'pt' => 'Data de partida'],
+        'Data di nascita' => ['en' => 'Date of birth', 'es' => 'Fecha de nacimiento', 'pt' => 'Data de nascimento'],
+        'Luogo di nascita' => ['en' => 'Place of birth', 'es' => 'Lugar de nacimiento', 'pt' => 'Local de nascimento'],
+        'Luogo di nascita / patria / nazione' => ['en' => 'Place of birth / homeland / nation', 'es' => 'Lugar de nacimiento / patria / nación', 'pt' => 'Local de nascimento / pátria / nação'],
+        'Luogo di nascita normalizzato' => ['en' => 'Place of birth (standardized)', 'es' => 'Lugar de nacimiento (normalizado)', 'pt' => 'Local de nascimento (normalizado)'],
+        "Nazione di nascita dell'epoca" => ['en' => 'Country of birth at the time', 'es' => 'País de nacimiento en la época', 'pt' => 'País de nascimento na época'],
+        "Nazione di nascita dell'epoca normalizza" => ['en' => 'Country of birth at the time (standardized)', 'es' => 'País de nacimiento en la época (normalizado)', 'pt' => 'País de nascimento na época (normalizado)'],
+        'Nazione di nascita (normalizzata ad oggi)' => ['en' => 'Country of birth (present-day name)', 'es' => 'País de nacimiento (nombre actual)', 'pt' => 'País de nascimento (nome atual)'],
+        'Nazione attuale di nascita normalizzata' => ['en' => 'Present-day country of birth (standardized)', 'es' => 'País de nacimiento actual (normalizado)', 'pt' => 'País de nascimento atual (normalizado)'],
+        'Nazionalità' => ['en' => 'Nationality', 'es' => 'Nacionalidad', 'pt' => 'Nacionalidade'],
+        'Città di provenienza' => ['en' => 'City of origin', 'es' => 'Ciudad de procedencia', 'pt' => 'Cidade de procedência'],
+        'Provenienza' => ['en' => 'Origin', 'es' => 'Procedencia', 'pt' => 'Procedência'],
+        'Provincia' => ['en' => 'Province', 'es' => 'Provincia', 'pt' => 'Província'],
+        'Codice città' => ['en' => 'City code', 'es' => 'Código de ciudad', 'pt' => 'Código da cidade'],
+        'Ultima residenza' => ['en' => 'Last residence', 'es' => 'Última residencia', 'pt' => 'Última residência'],
+        'Paternità' => ['en' => 'Father', 'es' => 'Padre', 'pt' => 'Pai'],
+        'Maternità' => ['en' => 'Mother', 'es' => 'Madre', 'pt' => 'Mãe'],
+        'Patronimico' => ['en' => 'Patronymic', 'es' => 'Patronímico', 'pt' => 'Patronímico'],
+        'Parentela' => ['en' => 'Relationship', 'es' => 'Parentesco', 'pt' => 'Parentesco'],
+        'Stato civile' => ['en' => 'Marital status', 'es' => 'Estado civil', 'pt' => 'Estado civil'],
+        'Religione' => ['en' => 'Religion', 'es' => 'Religión', 'pt' => 'Religião'],
+        'Professione' => ['en' => 'Occupation', 'es' => 'Profesión', 'pt' => 'Profissão'],
+        'Professione/status' => ['en' => 'Occupation/status', 'es' => 'Profesión/condición', 'pt' => 'Profissão/condição'],
+        'Professione/Status come indicati' => ['en' => 'Occupation/status (as recorded)', 'es' => 'Profesión/condición (tal como figuran)', 'pt' => 'Profissão/condição (conforme o registro)'],
+        'Professione normalizzata per area' => ['en' => 'Occupation standardized by sector', 'es' => 'Profesión normalizada por sector', 'pt' => 'Profissão normalizada por setor'],
+        'Alfabeta' => ['en' => 'Literate', 'es' => 'Alfabetizado', 'pt' => 'Alfabetizado'],
+        'Leggere e scrivere' => ['en' => 'Can read and write', 'es' => 'Sabe leer y escribir', 'pt' => 'Sabe ler e escrever'],
+        'Destinazione' => ['en' => 'Destination', 'es' => 'Destino', 'pt' => 'Destino'],
+        // colonne dest_state : des États américains (NY, PA…), d'où « state » plutôt que « country »
+        'Nazione di destinazione' => ['en' => 'Destination state', 'es' => 'Estado de destino', 'pt' => 'Estado de destino'],
+        'Città di destinazione' => ['en' => 'Destination city', 'es' => 'Ciudad de destino', 'pt' => 'Cidade de destino'],
+        'Codice destinazione' => ['en' => 'Destination code', 'es' => 'Código de destino', 'pt' => 'Código de destino'],
+        'Luogo di destinazione' => ['en' => 'Place of destination', 'es' => 'Lugar de destino', 'pt' => 'Local de destino'],
+        'Luogo di destinazione (normalizzato)' => ['en' => 'Place of destination (standardized)', 'es' => 'Lugar de destino (normalizado)', 'pt' => 'Local de destino (normalizado)'],
+        'Luogo di destinazione normalizzato' => ['en' => 'Place of destination (standardized)', 'es' => 'Lugar de destino (normalizado)', 'pt' => 'Local de destino (normalizado)'],
+        'Stato di destinazione (normalizzato)' => ['en' => 'Country of destination (standardized)', 'es' => 'País de destino (normalizado)', 'pt' => 'País de destino (normalizado)'],
+        'Stato di destinazione normalizzato' => ['en' => 'Country of destination (standardized)', 'es' => 'País de destino (normalizado)', 'pt' => 'País de destino (normalizado)'],
+        'Nazione di destinazione allepoca' => ['en' => 'Country of destination at the time', 'es' => 'País de destino en la época', 'pt' => 'País de destino na época'],
+        'Area geografica di destinazione' => ['en' => 'Geographic area of destination', 'es' => 'Área geográfica de destino', 'pt' => 'Área geográfica de destino'],
+        'Area geografica destinazioone normalizzata' => ['en' => 'Geographic area of destination (standardized)', 'es' => 'Área geográfica de destino (normalizada)', 'pt' => 'Área geográfica de destino (normalizada)'],
+        'Congiugimento' => ['en' => 'Joining a relative', 'es' => 'Reunificación familiar', 'pt' => 'Reunificação familiar'],
+        'Congiugimento (codice)' => ['en' => 'Joining a relative (relationship)', 'es' => 'Reunificación familiar (parentesco)', 'pt' => 'Reunificação familiar (parentesco)'],
+        'Congiugimento (nome)' => ['en' => 'Joining a relative (name)', 'es' => 'Reunificación familiar (nombre)', 'pt' => 'Reunificação familiar (nome)'],
+        'Congiugimento (indirizzo)' => ['en' => 'Joining a relative (address)', 'es' => 'Reunificación familiar (dirección)', 'pt' => 'Reunificação familiar (endereço)'],
+        'Congiugimento (città)' => ['en' => 'Joining a relative (city)', 'es' => 'Reunificación familiar (ciudad)', 'pt' => 'Reunificação familiar (cidade)'],
+        'Biglietto' => ['en' => 'Ticket', 'es' => 'Pasaje', 'pt' => 'Passagem'],
+        'Pagato da' => ['en' => 'Paid by', 'es' => 'Pagado por', 'pt' => 'Pago por'],
+        'Denaro' => ['en' => 'Money', 'es' => 'Dinero', 'pt' => 'Dinheiro'],
+        'Precedente permanenza in USA' => ['en' => 'Previous stay in the U.S.', 'es' => 'Estadía anterior en Estados Unidos', 'pt' => 'Estadia anterior nos Estados Unidos'],
+        'Data della precedente permanenza in USA' => ['en' => 'Date of previous stay in the U.S.', 'es' => 'Fecha de la estadía anterior en Estados Unidos', 'pt' => 'Data da estadia anterior nos Estados Unidos'],
+        'Codice di viaggio' => ['en' => 'Travel code', 'es' => 'Código de viaje', 'pt' => 'Código de viagem'],
+        'Transcode' => ['en' => 'Transcode', 'es' => 'Transcode', 'pt' => 'Transcode'],
+        'Numero Linea' => ['en' => 'Line number', 'es' => 'Número de línea', 'pt' => 'Número da linha'],
+        'Viaggio' => ['en' => 'Voyage', 'es' => 'Viaje', 'pt' => 'Viagem'],
+        'Rotta' => ['en' => 'Route', 'es' => 'Ruta', 'pt' => 'Rota'],
+        'Porto' => ['en' => 'Port', 'es' => 'Puerto', 'pt' => 'Porto'],
+        'Porto di imbarco' => ['en' => 'Port of embarkation', 'es' => 'Puerto de embarque', 'pt' => 'Porto de embarque'],
+        'Porto di arrivo' => ['en' => 'Port of arrival', 'es' => 'Puerto de llegada', 'pt' => 'Porto de chegada'],
+        'Porto di sbarco' => ['en' => 'Port of disembarkation', 'es' => 'Puerto de desembarco', 'pt' => 'Porto de desembarque'],
+        'Nave' => ['en' => 'Ship', 'es' => 'Barco', 'pt' => 'Navio'],
+        'Nome nave' => ['en' => 'Ship name', 'es' => 'Nombre del barco', 'pt' => 'Nome do navio'],
+        'Nome della nave' => ['en' => 'Ship name', 'es' => 'Nombre del barco', 'pt' => 'Nome do navio'],
+        'Classe' => ['en' => 'Class', 'es' => 'Clase', 'pt' => 'Classe'],
+        "Nome dell'imbarcazione" => ['en' => 'Vessel name', 'es' => 'Nombre de la embarcación', 'pt' => 'Nome da embarcação'],
+        'Nome e tipo di imbarcazione' => ['en' => 'Vessel name and type', 'es' => 'Nombre y tipo de embarcación', 'pt' => 'Nome e tipo da embarcação'],
+        'Nome e tipo imbarcazione normalizzato' => ['en' => 'Vessel name and type (standardized)', 'es' => 'Nombre y tipo de embarcación (normalizado)', 'pt' => 'Nome e tipo da embarcação (normalizado)'],
+        'Tipo di imbarcazione' => ['en' => 'Vessel type', 'es' => 'Tipo de embarcación', 'pt' => 'Tipo de embarcação'],
+        'Tipo imbarcazione' => ['en' => 'Vessel type', 'es' => 'Tipo de embarcación', 'pt' => 'Tipo de embarcação'],
+        'Tipo di imbarcazione normalizzato' => ['en' => 'Vessel type (standardized)', 'es' => 'Tipo de embarcación (normalizado)', 'pt' => 'Tipo de embarcação (normalizado)'],
+        "Comandante dell'imbarcazione" => ['en' => 'Captain of the vessel', 'es' => 'Capitán de la embarcación', 'pt' => 'Comandante da embarcação'],
+        'Comandante imbarcazione' => ['en' => 'Captain of the vessel', 'es' => 'Capitán de la embarcación', 'pt' => 'Comandante da embarcação'],
+        "Bandiera dell'imbarcazione" => ['en' => 'Flag of the vessel', 'es' => 'Bandera de la embarcación', 'pt' => 'Bandeira da embarcação'],
+        'Decisione del consiglio di leva' => ['en' => 'Draft board decision', 'es' => 'Decisión de la junta de reclutamiento', 'pt' => 'Decisão da junta de alistamento militar'],
+        'Esazione/Totale' => ['en' => 'Amount collected/Total', 'es' => 'Recaudación/Total', 'pt' => 'Arrecadação/Total'],
+        'Istituto di conservazione' => ['en' => 'Holding institution', 'es' => 'Institución custodia', 'pt' => 'Instituição custodiadora'],
+        'Fondo' => ['en' => 'Collection', 'es' => 'Fondo', 'pt' => 'Fundo'],
+        'Serie' => ['en' => 'Series', 'es' => 'Serie', 'pt' => 'Série'],
+        'Unità archivistica' => ['en' => 'Archival unit', 'es' => 'Unidad archivística', 'pt' => 'Unidade arquivística'],
+        'registro n.' => ['en' => 'Register no.', 'es' => 'Registro n.º', 'pt' => 'Registro nº'],
+        'Registro n.' => ['en' => 'Register no.', 'es' => 'Registro n.º', 'pt' => 'Registro nº'],
+        'Passaporto n.' => ['en' => 'Passport no.', 'es' => 'Pasaporte n.º', 'pt' => 'Passaporte nº'],
+        'Pagina registro n.' => ['en' => 'Register page no.', 'es' => 'Página del registro n.º', 'pt' => 'Página do registro nº'],
+        'Pagina registro' => ['en' => 'Register page', 'es' => 'Página del registro', 'pt' => 'Página do registro'],
+        'Sentenza di registro' => ['en' => 'Register decision', 'es' => 'Decisión del registro', 'pt' => 'Decisão do registro'],
+        'Sentenza registro' => ['en' => 'Register decision', 'es' => 'Decisión del registro', 'pt' => 'Decisão do registro'],
+        'Data di sentenza o passaporto' => ['en' => 'Date of decision or passport', 'es' => 'Fecha de la decisión o del pasaporte', 'pt' => 'Data da decisão ou do passaporte'],
+        'data sentenza o passaporto' => ['en' => 'Date of decision or passport', 'es' => 'Fecha de la decisión o del pasaporte', 'pt' => 'Data da decisão ou do passaporte'],
+        'Anno della sentenza' => ['en' => 'Year of decision', 'es' => 'Año de la decisión', 'pt' => 'Ano da decisão'],
+        'Anno del registro' => ['en' => 'Register year', 'es' => 'Año del registro', 'pt' => 'Ano do registro'],
+        'Osservazioni' => ['en' => 'Remarks', 'es' => 'Observaciones', 'pt' => 'Observações'],
+        'Note' => ['en' => 'Notes', 'es' => 'Notas', 'pt' => 'Notas'],
+        'Note/annotazioni come indicate' => ['en' => 'Notes/annotations (as recorded)', 'es' => 'Notas/anotaciones (tal como figuran)', 'pt' => 'Notas/anotações (conforme o registro)'],
+        'Note del compilatore' => ['en' => "Compiler's notes", 'es' => 'Notas del compilador', 'pt' => 'Notas do compilador'],
+    ],
+
+    // valeurs produites par les décodages des ASP (pas les valeurs brutes des registres) → autres langues.
+    // Liens de parenté USA : en anglais dans l'original, avec la traduction italienne entre parenthèses ;
+    // on remplace la parenthèse par la langue de la page (rien à ajouter en anglais).
+    'valori' => [
+        'fr' => [
+            'MASCHILE' => 'MASCULIN', 'FEMMINILE' => 'FÉMININ',
+            'SPOSATO' => 'MARIÉ', 'NON SPOSATO' => 'NON MARIÉ', 'VEDOVO' => 'VEUF',
+            'SI' => 'OUI', 'NO' => 'NON', 'ITALIANA' => 'ITALIENNE',
+            'Self' => 'Self',
+            'Husband (Marito)' => 'Husband (Mari)',
+            'Brother (Fratello)' => 'Brother (Frère)',
+            'Uncle (Zio)' => 'Uncle (Oncle)',
+            'Son (Figlio)' => 'Son (Fils)',
+            'Cousin (Cugino)' => 'Cousin (Cousin)',
+            'Father (Padre)' => 'Father (Père)',
+            'In-Law (Suocero/Cognato/Genero)' => 'In-Law (Beau-père/Beau-frère/Gendre)',
+            'Grandparent (Nonno/Nonna)' => 'Grandparent (Grand-père/Grand-mère)',
+            'Step-parent (Patrigno/Matrigna)' => 'Step-parent (Beau-père/Belle-mère)',
+            'Friend (Amico)' => 'Friend (Ami)',
+            'Wife (Moglie)' => 'Wife (Épouse)',
+            'Sister (Sorella)' => 'Sister (Sœur)',
+            'Aunt (Zia)' => 'Aunt (Tante)',
+            'Daughter (Figlia)' => 'Daughter (Fille)',
+            'Nephew (Nipote)' => 'Nephew (Neveu)',
+            'Mother (Madre)' => 'Mother (Mère)',
+            'Returns to Family (Congiugimento famiglia)' => 'Returns to Family (Regroupement familial)',
+            'Unknown (Non definito)' => 'Unknown (Non défini)',
+        ],
+        'en' => [
+            'MASCHILE' => 'MALE', 'FEMMINILE' => 'FEMALE',
+            'SPOSATO' => 'MARRIED', 'NON SPOSATO' => 'SINGLE', 'VEDOVO' => 'WIDOWED',
+            'SI' => 'YES', 'NO' => 'NO', 'ITALIANA' => 'ITALIAN',
+            'Self' => 'Self',
+            'Husband (Marito)' => 'Husband',
+            'Brother (Fratello)' => 'Brother',
+            'Uncle (Zio)' => 'Uncle',
+            'Son (Figlio)' => 'Son',
+            'Cousin (Cugino)' => 'Cousin',
+            'Father (Padre)' => 'Father',
+            'In-Law (Suocero/Cognato/Genero)' => 'In-Law',
+            'Grandparent (Nonno/Nonna)' => 'Grandparent',
+            'Step-parent (Patrigno/Matrigna)' => 'Step-parent',
+            'Friend (Amico)' => 'Friend',
+            'Wife (Moglie)' => 'Wife',
+            'Sister (Sorella)' => 'Sister',
+            'Aunt (Zia)' => 'Aunt',
+            'Daughter (Figlia)' => 'Daughter',
+            'Nephew (Nipote)' => 'Nephew',
+            'Mother (Madre)' => 'Mother',
+            'Returns to Family (Congiugimento famiglia)' => 'Returns to Family',
+            'Unknown (Non definito)' => 'Unknown',
+        ],
+        'es' => [
+            'MASCHILE' => 'MASCULINO', 'FEMMINILE' => 'FEMENINO',
+            'SPOSATO' => 'CASADO', 'NON SPOSATO' => 'SOLTERO', 'VEDOVO' => 'VIUDO',
+            'SI' => 'SÍ', 'NO' => 'NO', 'ITALIANA' => 'ITALIANA',
+            'Self' => 'Self',
+            'Husband (Marito)' => 'Husband (Esposo)',
+            'Brother (Fratello)' => 'Brother (Hermano)',
+            'Uncle (Zio)' => 'Uncle (Tío)',
+            'Son (Figlio)' => 'Son (Hijo)',
+            'Cousin (Cugino)' => 'Cousin (Primo)',
+            'Father (Padre)' => 'Father (Padre)',
+            'In-Law (Suocero/Cognato/Genero)' => 'In-Law (Suegro/Cuñado/Yerno)',
+            'Grandparent (Nonno/Nonna)' => 'Grandparent (Abuelo/Abuela)',
+            'Step-parent (Patrigno/Matrigna)' => 'Step-parent (Padrastro/Madrastra)',
+            'Friend (Amico)' => 'Friend (Amigo)',
+            'Wife (Moglie)' => 'Wife (Esposa)',
+            'Sister (Sorella)' => 'Sister (Hermana)',
+            'Aunt (Zia)' => 'Aunt (Tía)',
+            'Daughter (Figlia)' => 'Daughter (Hija)',
+            'Nephew (Nipote)' => 'Nephew (Sobrino)',
+            'Mother (Madre)' => 'Mother (Madre)',
+            'Returns to Family (Congiugimento famiglia)' => 'Returns to Family (Reunificación familiar)',
+            'Unknown (Non definito)' => 'Unknown (No definido)',
+        ],
+        'pt' => [
+            'MASCHILE' => 'MASCULINO', 'FEMMINILE' => 'FEMININO',
+            'SPOSATO' => 'CASADO', 'NON SPOSATO' => 'SOLTEIRO', 'VEDOVO' => 'VIÚVO',
+            'SI' => 'SIM', 'NO' => 'NÃO', 'ITALIANA' => 'ITALIANA',
+            'Self' => 'Self',
+            'Husband (Marito)' => 'Husband (Marido)',
+            'Brother (Fratello)' => 'Brother (Irmão)',
+            'Uncle (Zio)' => 'Uncle (Tio)',
+            'Son (Figlio)' => 'Son (Filho)',
+            'Cousin (Cugino)' => 'Cousin (Primo)',
+            'Father (Padre)' => 'Father (Pai)',
+            'In-Law (Suocero/Cognato/Genero)' => 'In-Law (Sogro/Cunhado/Genro)',
+            'Grandparent (Nonno/Nonna)' => 'Grandparent (Avô/Avó)',
+            'Step-parent (Patrigno/Matrigna)' => 'Step-parent (Padrasto/Madrasta)',
+            'Friend (Amico)' => 'Friend (Amigo)',
+            'Wife (Moglie)' => 'Wife (Esposa)',
+            'Sister (Sorella)' => 'Sister (Irmã)',
+            'Aunt (Zia)' => 'Aunt (Tia)',
+            'Daughter (Figlia)' => 'Daughter (Filha)',
+            'Nephew (Nipote)' => 'Nephew (Sobrinho)',
+            'Mother (Madre)' => 'Mother (Mãe)',
+            'Returns to Family (Congiugimento famiglia)' => 'Returns to Family (Reunificação familiar)',
+            'Unknown (Non definito)' => 'Unknown (Não definido)',
+        ],
+    ],
+
+    // « luogo_registrazione » de la table fonti (en italien) → autres langues ; sinon tel quel
+    'luoghi' => [
+        'Stati Uniti' => ['fr' => 'États-Unis', 'en' => 'United States', 'es' => 'Estados Unidos', 'pt' => 'Estados Unidos'],
+        'Argentina' => ['fr' => 'Argentine', 'en' => 'Argentina', 'es' => 'Argentina', 'pt' => 'Argentina'],
+        'Brasile, San Paolo' => ['fr' => 'Brésil, São Paulo', 'en' => 'Brazil, São Paulo', 'es' => 'Brasil, São Paulo', 'pt' => 'Brasil, São Paulo'],
+        'Brasile, Santos' => ['fr' => 'Brésil, Santos', 'en' => 'Brazil, Santos', 'es' => 'Brasil, Santos', 'pt' => 'Brasil, Santos'],
+        'Canada' => ['fr' => 'Canada', 'en' => 'Canada', 'es' => 'Canadá', 'pt' => 'Canadá'],
+        'Australia' => ['fr' => 'Australie', 'en' => 'Australia', 'es' => 'Australia', 'pt' => 'Austrália'],
+        'Genova' => ['fr' => 'Gênes', 'en' => 'Genoa', 'es' => 'Génova', 'pt' => 'Gênova'],
     ],
 
     // Dettagli_Usa.asp : décodages écrits en dur
@@ -68,12 +274,21 @@ return [
         // ---------------------------------------------------------------- Dettagli_Usa.asp
         'usa' => [
             'titolo' => ['p_last_name', 'p_first_name'],
-            'menzione' => 'Fonte Castlegarden.org',
+            'menzione' => [
+                'it' => 'Fonte Castlegarden.org',
+                'fr' => 'Source : Castlegarden.org',
+                'en' => 'Source: Castlegarden.org',
+                'es' => 'Fuente: Castlegarden.org',
+                'pt' => 'Fonte: Castlegarden.org',
+            ],
             'archivio' => [
                 'titolo' => 'SHIP PASSENGER LIST',
                 'descrizione' => [
                     'it' => "Registri di immigrazione o Liste dei passeggeri sbarcati nel porto di New York, prima a Castle Garden e poi a Ellis Island, compilati dalle autorità locali tra il 1820 e il 1912. U.S. National Archives & Records Administration conserva i registri compilati nei porti americani nel periodo 1800-1959.",
                     'fr' => "Registres d'immigration ou listes des passagers débarqués dans le port de New York, d'abord à Castle Garden puis à Ellis Island, établis par les autorités locales entre 1820 et 1912. La U.S. National Archives & Records Administration conserve les registres établis dans les ports américains entre 1800 et 1959.",
+                    'en' => "Immigration records, or lists of passengers who landed at the port of New York, first at Castle Garden and later at Ellis Island, compiled by local authorities between 1820 and 1912. The U.S. National Archives & Records Administration holds the records compiled at American ports from 1800 to 1959.",
+                    'es' => "Registros de inmigración o listas de los pasajeros desembarcados en el puerto de Nueva York, primero en Castle Garden y luego en Ellis Island, elaborados por las autoridades locales entre 1820 y 1912. La U.S. National Archives & Records Administration conserva los registros elaborados en los puertos estadounidenses en el período 1800-1959.",
+                    'pt' => "Registros de imigração ou listas dos passageiros desembarcados no porto de Nova York, primeiro em Castle Garden e depois em Ellis Island, elaborados pelas autoridades locais entre 1820 e 1912. A U.S. National Archives & Records Administration conserva os registros elaborados nos portos norte-americanos no período 1800-1959.",
                 ],
                 'ente_produttore' => ['it' => 'United States. Immigration and Naturalization Service.'],
                 'ente_conservatore' => ['it' => 'U.S. National Archives & Records Administration'],
@@ -121,7 +336,7 @@ return [
         // ---------------------------------------------------------------- Dettagli_Arg.asp
         'arg' => [
             'titolo' => ['cognome', 'nome'],
-            'menzione' => 'Fonte CEMLA Centro de estudios Migratorios Latinoamericanos - Buenos Aires (Argentina)',
+            'menzione' => 'cemla',
             'archivio' => 'cemla',
             'sezioni' => [
                 [
@@ -146,7 +361,7 @@ return [
         // ---------------------------------------------------------------- Dettagli_Arg2.asp
         'arg2' => [
             'titolo' => ['r_cognome', 'r_nome'],
-            'menzione' => 'Fonte CEMLA Centro de estudios Migratorios Latinoamericanos - Buenos Aires (Argentina)',
+            'menzione' => 'cemla',
             'archivio' => 'cemla',
             'sezioni' => [
                 [
@@ -171,12 +386,21 @@ return [
         // ---------------------------------------------------------------- Dettagli_BRA.asp
         'bra' => [
             'titolo' => ['sobrenome', 'nome'],
-            'menzione' => 'Fonte: Memorial do Imigrante di San Paolo (Brasile), Porto di Santos, periodo 1888-1912.',
+            'menzione' => [
+                'it' => 'Fonte: Memorial do Imigrante di San Paolo (Brasile), Porto di Santos, periodo 1888-1912.',
+                'fr' => 'Source : Memorial do Imigrante de São Paulo (Brésil), port de Santos, période 1888-1912.',
+                'en' => 'Source: Memorial do Imigrante, São Paulo (Brazil), Port of Santos, 1888–1912.',
+                'es' => 'Fuente: Memorial do Imigrante de São Paulo (Brasil), puerto de Santos, período 1888-1912.',
+                'pt' => 'Fonte: Memorial do Imigrante de São Paulo (Brasil), Porto de Santos, período 1888-1912.',
+            ],
             'archivio' => [
                 'titolo' => 'REGISTRO DA HOSPEDARIA DE IMIGRANTES',
                 'descrizione' => [
                     'it' => "Registri contenenti i dati degli immigrati arrivati presso l'Hospedaria di San Paolo, uno dei centri più importanti di accoglienza per gli stranieri giunti in Brasile. I dati si riferiscono al periodo 1887-1912.",
                     'fr' => "Registres contenant les données des immigrés arrivés à l'Hospedaria de São Paulo, l'un des principaux centres d'accueil des étrangers arrivés au Brésil. Les données couvrent la période 1887-1912.",
+                    'en' => "Registers containing data on the immigrants who arrived at the Hospedaria in São Paulo, one of the most important reception centers for foreigners coming to Brazil. The data cover the years 1887–1912.",
+                    'es' => "Registros con los datos de los inmigrantes que llegaron a la Hospedaria de São Paulo, uno de los centros de acogida más importantes para los extranjeros que arribaban a Brasil. Los datos corresponden al período 1887-1912.",
+                    'pt' => "Registros com os dados dos imigrantes que chegaram à Hospedaria de São Paulo, um dos mais importantes centros de acolhimento de estrangeiros que chegavam ao Brasil. Os dados se referem ao período 1887-1912.",
                 ],
                 'ente_produttore' => ['it' => 'Hospedaria de imigrantes São Paulo'],
                 'ente_conservatore' => ['it' => 'Memorial do imigrante - Museu da imigração'],
@@ -210,16 +434,28 @@ return [
         // ---------------------------------------------------------------- Dettagli_Bra2.asp
         'bra2' => [
             'titolo' => ['cognome', 'nome'],
-            'menzione' => 'Fonte: Santos (Brasile)',
+            'menzione' => [
+                'it' => 'Fonte: Santos (Brasile)',
+                'fr' => 'Source : Santos (Brésil)',
+                'en' => 'Source: Santos (Brazil)',
+                'es' => 'Fuente: Santos (Brasil)',
+                'pt' => 'Fonte: Santos (Brasil)',
+            ],
             'archivio' => [
                 'titolo' => 'LISTA GERAL DE PASSAGEIROS',
                 'descrizione' => [
                     'it' => "Liste passeggeri conpilate dalle compagnie di navigazione e consegnate alle autorità del porto di Santos. Le liste contengono dati sugli sbarchi tra il 1888 e il 1965.",
                     'fr' => "Listes de passagers établies par les compagnies de navigation et remises aux autorités du port de Santos. Les listes contiennent des données sur les débarquements entre 1888 et 1965.",
+                    'en' => "Passenger lists compiled by the shipping companies and handed over to the port authorities in Santos. The lists contain data on arrivals between 1888 and 1965.",
+                    'es' => "Listas de pasajeros elaboradas por las compañías de navegación y entregadas a las autoridades del puerto de Santos. Las listas contienen datos sobre los desembarcos entre 1888 y 1965.",
+                    'pt' => "Listas de passageiros elaboradas pelas companhias de navegação e entregues às autoridades do porto de Santos. As listas contêm dados sobre os desembarques entre 1888 e 1965.",
                 ],
                 'ente_produttore' => [
                     'it' => 'Compagnia di navigazione - Inspetoria de Imigração no Porto de Santos',
                     'fr' => 'Compagnie de navigation - Inspetoria de Imigração no Porto de Santos',
+                    'en' => 'Shipping company - Inspetoria de Imigração no Porto de Santos',
+                    'es' => 'Compañía de navegación - Inspetoria de Imigração no Porto de Santos',
+                    'pt' => 'Companhia de navegação - Inspetoria de Imigração no Porto de Santos',
                 ],
                 'ente_conservatore' => ['it' => 'Memorial do imigrante - Governo do Estado São Paulo'],
                 'elaborazione' => ['it' => 'Memorial do Imigrante - CISEI'],
@@ -249,7 +485,13 @@ return [
         // ---------------------------------------------------------------- Dettagli_can.asp
         'can' => [
             'titolo' => ['cognome', 'nome'],
-            'menzione' => 'Fonte: Library and Archives Canada',
+            'menzione' => [
+                'it' => 'Fonte: Library and Archives Canada',
+                'fr' => 'Source : Library and Archives Canada',
+                'en' => 'Source: Library and Archives Canada',
+                'es' => 'Fuente: Library and Archives Canada',
+                'pt' => 'Fonte: Library and Archives Canada',
+            ],
             'sezioni' => [
                 [
                     ['cognome', 'Cognome', 'Nom'],
@@ -267,7 +509,13 @@ return [
         // ---------------------------------------------------------------- Dettagli_Aus.asp
         'aus' => [
             'titolo' => ['cognome', 'nome'],
-            'menzione' => 'Fonte: National Archives of Australia',
+            'menzione' => [
+                'it' => 'Fonte: National Archives of Australia',
+                'fr' => 'Source : National Archives of Australia',
+                'en' => 'Source: National Archives of Australia',
+                'es' => 'Fuente: National Archives of Australia',
+                'pt' => 'Fonte: National Archives of Australia',
+            ],
             'sezioni' => [
                 [
                     ['cognome', 'Cognome', 'Nom'],
@@ -284,7 +532,13 @@ return [
         // ---------------------------------------------------------------- Dettagli_GE.asp
         'ge' => [
             'titolo' => ['n_cognome', 'nome', 'maiuscolo'],
-            'menzione' => 'Fonte: Archivio di Stato di Genova. Liste di imbarco tratte dai Registri di Sanità Marittima.',
+            'menzione' => [
+                'it' => 'Fonte: Archivio di Stato di Genova. Liste di imbarco tratte dai Registri di Sanità Marittima.',
+                'fr' => "Source : Archivio di Stato di Genova. Listes d'embarquement tirées des registres de la Sanità Marittima.",
+                'en' => 'Source: Archivio di Stato di Genova. Embarkation lists taken from the Sanità Marittima registers.',
+                'es' => 'Fuente: Archivio di Stato di Genova. Listas de embarque tomadas de los registros de Sanità Marittima.',
+                'pt' => 'Fonte: Archivio di Stato di Genova. Listas de embarque extraídas dos registros da Sanità Marittima.',
+            ],
             'archivio' => 'registri_ge',
             'sezioni' => [
                 [
@@ -331,7 +585,13 @@ return [
         // ---------------------------------------------------------------- Dettagli_GE2.asp
         'ge2' => [
             'titolo' => ['cognome', 'nome'],
-            'menzione' => 'Fonte: Archivio di Stato di Genova. Liste di imbarco tratte dai Registri di Sanità Marittima - periodo 1833-1856.',
+            'menzione' => [
+                'it' => 'Fonte: Archivio di Stato di Genova. Liste di imbarco tratte dai Registri di Sanità Marittima - periodo 1833-1856.',
+                'fr' => "Source : Archivio di Stato di Genova. Listes d'embarquement tirées des registres de la Sanità Marittima - période 1833-1856.",
+                'en' => 'Source: Archivio di Stato di Genova. Embarkation lists taken from the Sanità Marittima registers, 1833–1856.',
+                'es' => 'Fuente: Archivio di Stato di Genova. Listas de embarque tomadas de los registros de Sanità Marittima - período 1833-1856.',
+                'pt' => 'Fonte: Archivio di Stato di Genova. Listas de embarque extraídas dos registros da Sanità Marittima - período 1833-1856.',
+            ],
             'archivio' => 'registri_ge',
             'sezioni' => [
                 [   // voce(2..21), dans l'ordre d'affichage de l'ASP (6 avant 5)
@@ -382,6 +642,17 @@ return [
         ],
     ],
 
+    // mentions de source partagées (« menzione » d'une source peut renvoyer ici)
+    'menzioni' => [
+        'cemla' => [
+            'it' => 'Fonte CEMLA Centro de estudios Migratorios Latinoamericanos - Buenos Aires (Argentina)',
+            'fr' => 'Source : CEMLA Centro de estudios Migratorios Latinoamericanos - Buenos Aires (Argentine)',
+            'en' => 'Source: CEMLA Centro de estudios Migratorios Latinoamericanos - Buenos Aires (Argentina)',
+            'es' => 'Fuente: CEMLA Centro de estudios Migratorios Latinoamericanos - Buenos Aires (Argentina)',
+            'pt' => 'Fonte: CEMLA Centro de estudios Migratorios Latinoamericanos - Buenos Aires (Argentina)',
+        ],
+    ],
+
     // descriptions d'archive partagées
     'archivi' => [
         'cemla' => [
@@ -389,8 +660,17 @@ return [
             'descrizione' => [
                 'it' => "Liste passeggeri compilate dalle compagnie di navigazione, firmate dal capitano della nave e vistate dall'autorità d'immigrazione del porto di Buenos Aires. Le liste sono raccolte all'interno di registri e coprono, con alcune lacune, l'arco temporale 1888-1950.",
                 'fr' => "Listes de passagers établies par les compagnies de navigation, signées par le capitaine du navire et visées par l'autorité d'immigration du port de Buenos Aires. Les listes sont réunies en registres et couvrent, avec quelques lacunes, la période 1888-1950.",
+                'en' => "Passenger lists compiled by the shipping companies, signed by the ship's captain and endorsed by the immigration authority of the port of Buenos Aires. The lists are bound into registers and cover, with some gaps, the years 1888–1950.",
+                'es' => "Listas de pasajeros elaboradas por las compañías de navegación, firmadas por el capitán del barco y visadas por la autoridad de inmigración del puerto de Buenos Aires. Las listas están reunidas en registros y abarcan, con algunas lagunas, el período 1888-1950.",
+                'pt' => "Listas de passageiros elaboradas pelas companhias de navegação, assinadas pelo capitão do navio e visadas pela autoridade de imigração do porto de Buenos Aires. As listas estão reunidas em registros e abrangem, com algumas lacunas, o período 1888-1950.",
             ],
-            'ente_produttore' => ['it' => 'Compagnie di navigazione - Autorità argentine', 'fr' => 'Compagnies de navigation - Autorités argentines'],
+            'ente_produttore' => [
+                'it' => 'Compagnie di navigazione - Autorità argentine',
+                'fr' => 'Compagnies de navigation - Autorités argentines',
+                'en' => 'Shipping companies - Argentine authorities',
+                'es' => 'Compañías de navegación - Autoridades argentinas',
+                'pt' => 'Companhias de navegação - Autoridades argentinas',
+            ],
             'ente_conservatore' => ['it' => 'Dirección Nacional de Población y Migraciones'],
             'elaborazione' => ['it' => 'CEMLA - CISEI'],
         ],
@@ -399,6 +679,9 @@ return [
             'descrizione' => [
                 'it' => "I registri contengono le informazioni sui passeggeri che prima di essere imbarcati ottenevano la patente di sanità, ovvero superavano le visite sanitarie previste per i passeggeri in partenza. I registri copilati in lingua italiana e francese, fanno parte del Fondo Sanità Marittima e sono organizzati in due serie distinte: la prima con dati riferiti al periodo 1793-1833; la seconda con dati dal 1829-1852.",
                 'fr' => "Les registres contiennent les informations sur les passagers qui, avant d'embarquer, obtenaient la patente de santé, c'est-à-dire passaient les visites sanitaires prévues pour les passagers au départ. Rédigés en italien et en français, ils font partie du fonds Sanità Marittima et sont organisés en deux séries distinctes : la première couvre la période 1793-1833, la seconde 1829-1852.",
+                'en' => "The registers record the passengers who obtained a bill of health before boarding, that is, who passed the medical inspections required of departing passengers. Written in Italian and French, the registers belong to the Sanità Marittima collection and are arranged in two separate series: the first covers 1793–1833, the second 1829–1852.",
+                'es' => "Los registros contienen la información sobre los pasajeros que, antes de embarcar, obtenían la patente de sanidad, es decir, pasaban las inspecciones sanitarias exigidas a los pasajeros que partían. Redactados en italiano y en francés, los registros forman parte del fondo Sanità Marittima y están organizados en dos series distintas: la primera con datos del período 1793-1833 y la segunda, de 1829-1852.",
+                'pt' => "Os registros contêm as informações sobre os passageiros que, antes de embarcar, obtinham a carta de saúde, ou seja, passavam pelas inspeções sanitárias exigidas dos passageiros que partiam. Redigidos em italiano e em francês, os registros fazem parte do fundo Sanità Marittima e estão organizados em duas séries distintas: a primeira com dados do período 1793-1833 e a segunda, de 1829-1852.",
             ],
             'ente_produttore' => ['it' => 'Magistrato Sanità Marittima - Ufficio di sanità del porto di Genova'],
             'ente_conservatore' => ['it' => 'Archivio di Stato Genova'],
@@ -406,11 +689,12 @@ return [
         ],
     ],
 
-    // libellés des rubriques d'archive (tels quels dans l'original, bilingues IT / EN)
+    // libellés des rubriques d'archive (tels quels dans l'original, bilingues IT / EN ;
+    // dans les autres langues, simplement traduits)
     'archivio_voci' => [
-        'descrizione' => ['it' => 'Descrizione / Archival description', 'fr' => 'Description'],
-        'ente_produttore' => ['it' => 'Ente produttore / Creator', 'fr' => 'Producteur'],
-        'ente_conservatore' => ['it' => 'Ente conservatore / Custody', 'fr' => 'Lieu de conservation'],
-        'elaborazione' => ['it' => 'Elaborazione digitale / Author', 'fr' => 'Traitement numérique'],
+        'descrizione' => ['it' => 'Descrizione / Archival description', 'fr' => 'Description', 'en' => 'Description', 'es' => 'Descripción', 'pt' => 'Descrição'],
+        'ente_produttore' => ['it' => 'Ente produttore / Creator', 'fr' => 'Producteur', 'en' => 'Creator', 'es' => 'Productor', 'pt' => 'Produtor'],
+        'ente_conservatore' => ['it' => 'Ente conservatore / Custody', 'fr' => 'Lieu de conservation', 'en' => 'Custodian', 'es' => 'Institución custodia', 'pt' => 'Instituição custodiadora'],
+        'elaborazione' => ['it' => 'Elaborazione digitale / Author', 'fr' => 'Traitement numérique', 'en' => 'Digital processing', 'es' => 'Procesamiento digital', 'pt' => 'Processamento digital'],
     ],
 ];

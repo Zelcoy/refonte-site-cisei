@@ -37,8 +37,11 @@ set_error_handler(static function (int $no, string $msg, string $file, int $line
 
 set_exception_handler(static function (Throwable $e): void {
     error_log('[CISEI API] ' . get_class($e) . ': ' . $e->getMessage() . ' @ ' . $e->getFile() . ':' . $e->getLine());
-    \Cisei\Vue\JsonVue::errore(\Cisei\Controleur\Controleur::t(
-        'Errore interno del server. Riprovare più tardi.',
-        'Erreur interne du serveur. Veuillez réessayer plus tard.'
-    ), 500);
+    \Cisei\Vue\JsonVue::errore(\Cisei\Controleur\Controleur::t([
+        'it' => 'Errore interno del server. Riprovare più tardi.',
+        'fr' => 'Erreur interne du serveur. Veuillez réessayer plus tard.',
+        'en' => 'Internal server error. Please try again later.',
+        'es' => 'Error interno del servidor. Vuelva a intentarlo más tarde.',
+        'pt' => 'Erro interno do servidor. Tente novamente mais tarde.',
+    ]), 500);
 });

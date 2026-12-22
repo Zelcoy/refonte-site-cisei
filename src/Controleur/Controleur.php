@@ -23,17 +23,30 @@ abstract class Controleur
     /** Traite la requête et envoie la réponse. */
     abstract public function gestisci(): never;
 
-    /** Langue de la réponse : « fr » ou « it » (par défaut). */
+    /** Langues de l'API : italien (par défaut, fait foi), français, anglais, espagnol, portugais du Brésil. */
+    public const LINGUE = ['it', 'fr', 'en', 'es', 'pt'];
+
+    /**
+     * Langue de la réponse, lue dans ?lang= : it, fr, en, es ou pt.
+     * On accepte aussi une variante régionale (« pt-BR », « en_US ») ; tout le reste → « it ».
+     */
     public static function lingua(): string
     {
         $l = $_GET['lang'] ?? 'it';
-        return (is_string($l) && strtolower($l) === 'fr') ? 'fr' : 'it';
+        if (!is_string($l) || !preg_match('/^([a-z]{2})(?:[-_][a-z0-9]{2,8})?$/i', trim($l), $m)) {
+            return 'it';
+        }
+        $l = strtolower($m[1]);
+        return in_array($l, self::LINGUE, true) ? $l : 'it';
     }
 
-    /** Le message dans la langue demandée. */
-    public static function t(string $it, string $fr): string
+    /**
+     * Le message dans la langue demandée, repli sur l'italien s'il manque.
+     * @param array<string,string> $m ['it' => …, 'fr' => …, 'en' => …, 'es' => …, 'pt' => …]
+     */
+    public static function t(array $m): string
     {
-        return self::lingua() === 'fr' ? $fr : $it;
+        return $m[self::lingua()] ?? $m['it'];
     }
 
     /** Paramètre texte, borné en longueur ; refuse les tableaux (?x[]=…) et l'UTF-8 invalide. */
@@ -41,12 +54,30 @@ abstract class Controleur
     {
         $v = $_GET[$nome] ?? '';
         if (!is_string($v) || !mb_check_encoding($v = trim($v), 'UTF-8')) {
-            JsonVue::errore(self::t("Parametro non valido: $nome", "Paramètre non valide : $nome"));
+            JsonVue::errore(self::t(self::nonValido($nome)));
         }
         if (mb_strlen($v, 'UTF-8') > $max) {
-            JsonVue::errore(self::t("Parametro troppo lungo: $nome", "Paramètre trop long : $nome"));
+            JsonVue::errore(self::t([
+                'it' => "Parametro troppo lungo: $nome",
+                'fr' => "Paramètre trop long : $nome",
+                'en' => "Parameter too long: $nome",
+                'es' => "Parámetro demasiado largo: $nome",
+                'pt' => "Parâmetro longo demais: $nome",
+            ]));
         }
         return $v;
+    }
+
+    /** « Paramètre non valide » dans toutes les langues. */
+    private static function nonValido(string $nome): array
+    {
+        return [
+            'it' => "Parametro non valido: $nome",
+            'fr' => "Paramètre non valide : $nome",
+            'en' => "Invalid parameter: $nome",
+            'es' => "Parámetro no válido: $nome",
+            'pt' => "Parâmetro inválido: $nome",
+        ];
     }
 
     /** Entier positif (chiffres seulement), ou $defaut si absent. */
@@ -57,7 +88,7 @@ abstract class Controleur
             return $defaut;
         }
         if (!ctype_digit($v) || (int) $v < 1 || (int) $v > $max) {
-            JsonVue::errore(self::t("Parametro non valido: $nome", "Paramètre non valide : $nome"));
+            JsonVue::errore(self::t(self::nonValido($nome)));
         }
         return (int) $v;
     }

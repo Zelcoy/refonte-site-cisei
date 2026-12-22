@@ -32,7 +32,7 @@ Le code est découpé en trois rôles. Chaque classe n'a qu'un seul rôle.
 |---|---|---|
 | **Modèle** | Va chercher les données. C'est le seul endroit où il y a du SQL. | `Database` (connexion SQLite ou MySQL), `Nomi` (met les noms en forme : majuscules, sans accents), `FontiModele` (les 9 sources), `RicercaModele` (la recherche), `SchedaModele` (une fiche) |
 | **Vue** | Met en forme la réponse. Elle ne lit pas la base. | `JsonVue` (envoie le JSON et les en-têtes HTTP), `SchedaVue` (range les champs d'une fiche dans l'ordre et avec les libellés du site d'origine), `etichette.php` (ces libellés, en italien et en français) |
-| **Contrôleur** | Reçoit la requête, vérifie les paramètres, appelle le Modèle, puis passe le résultat à la Vue. | `Controleur` (base commune : lecture des paramètres, langue `it`/`fr`), `StatoControleur`, `RicercaControleur`, `SchedaControleur` |
+| **Contrôleur** | Reçoit la requête, vérifie les paramètres, appelle le Modèle, puis passe le résultat à la Vue. | `Controleur` (base commune : lecture des paramètres, langue `it`/`fr`/`en`/`es`/`pt`), `StatoControleur`, `RicercaControleur`, `SchedaControleur` |
 
 ### Le chemin d'une requête
 
@@ -60,7 +60,7 @@ Les deux autres points d'entrée suivent le même chemin :
 
 Valeurs de `dest` : `tutti`, `br`, `cg`, `ar`, `ca` et `au` (celles du site d'origine), plus `ge` et des alias (`us`, `brasile`…).
 
-`lang` vaut `it` (par défaut) ou `fr` : il choisit la langue des libellés et des messages d'erreur.
+`lang` vaut `it` (par défaut), `fr`, `en`, `es` ou `pt` (une variante comme `pt-BR` est acceptée) : il choisit la langue des libellés et des messages d'erreur. Un libellé absent dans une langue s'affiche en italien (`Testi.php`).
 
 Forme des réponses :
 

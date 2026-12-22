@@ -14,10 +14,33 @@ final class SchedaVue
 {
     private array $E;
 
-    /** @param callable(string):string $mestiere traduction d'un code de profession USA */
+    /**
+     * @param string                  $lang     it, fr, en, es ou pt (déjà vérifiée par le contrôleur)
+     * @param callable(string):string $mestiere traduction d'un code de profession USA
+     */
     public function __construct(private string $lang, private $mestiere)
     {
-        $this->E = require __DIR__ . '/etichette.php';
+        $this->E = Testi::tutte();
+    }
+
+    /** Libellé d'un champ : italien, français (dans la conf), sinon table « etichette » ; repli sur l'italien. */
+    private function etichetta(string $it, string $fr): string
+    {
+        return match ($this->lang) {
+            'it' => $it,
+            'fr' => $fr,
+            default => $this->E['etichette'][$it][$this->lang] ?? $it,
+        };
+    }
+
+    /** Mention de source de l'ASP dans la langue demandée, ou null si la source n'en a pas. */
+    public function menzione(array $conf): ?string
+    {
+        $m = $conf['menzione'] ?? null;
+        if (is_string($m) && isset($this->E['menzioni'][$m])) {
+            $m = $this->E['menzioni'][$m];
+        }
+        return Testi::testo($m, $this->lang);
     }
 
     /** Configuration d'une source (colonnes, titre, famille, archive). */
@@ -64,13 +87,15 @@ final class SchedaVue
                 if (self::vuoto($val)) {
                     continue;
                 }
-                if ($fn !== null && $this->lang === 'fr' && isset($this->E['valori_fr'][$val])) {
-                    $val = $this->E['valori_fr'][$val];
+                // seules les valeurs décodées par l'ASP se traduisent, jamais les valeurs du registre
+                if ($fn !== null && isset($this->E['valori'][$this->lang][$val])) {
+                    $val = $this->E['valori'][$this->lang][$val];
                 }
-                $campi[] = ['etichetta' => $this->lang === 'fr' ? $fr : $it, 'valore' => $val];
+                $campi[] = ['etichetta' => $this->etichetta($it, $fr), 'valore' => $val];
             }
             if ($campi) {
-                $sezioni[] = ['titolo' => $this->E['sezioni'][$this->lang][$i], 'campi' => $campi];
+                $titoli = $this->E['sezioni'][$this->lang] ?? $this->E['sezioni']['it'];
+                $sezioni[] = ['titolo' => $titoli[$i] ?? $this->E['sezioni']['it'][$i], 'campi' => $campi];
             }
         }
         return $sezioni;
@@ -105,7 +130,7 @@ final class SchedaVue
         $voci = [];
         foreach ($this->E['archivio_voci'] as $k => $lab) {
             if (isset($a[$k])) {
-                $voci[] = ['etichetta' => $lab[$this->lang], 'valore' => $a[$k][$this->lang] ?? $a[$k]['it']];
+                $voci[] = ['etichetta' => Testi::testo($lab, $this->lang), 'valore' => Testi::testo($a[$k], $this->lang)];
             }
         }
         return ['titolo' => $a['titolo'], 'voci' => $voci];

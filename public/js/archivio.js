@@ -1,4 +1,4 @@
-/* Archivio : pages Recherche (ricerca.html) et Fiche (scheda.html), it + fr.
+/* Archivio : pages Recherche (ricerca.html) et Fiche (scheda.html), it, fr, en, es, pt.
    Au chargement, on interroge api/stato.php :
    - s'il répond {ok:true}, l'API est là : mode réel (recherche et fiches lues dans la banca dati) ;
    - sinon (site statique, lien en ligne) : mode démo, la page statique reste telle quelle
@@ -12,14 +12,17 @@
   const record = document.querySelector('.record');
   if (!res && !record) return;
 
-  const fr = document.documentElement.lang === 'fr';
-  const API = fr ? '../api/' : 'api/';
-  const LANG = fr ? 'fr' : 'it';
+  // Langue de la page : 2 premières lettres de <html lang> (« pt-BR » → « pt »).
+  // L'italien est à la racine de public/, toute autre langue dans un sous-dossier (fr/, en/, es/, pt/).
+  const lg = (document.documentElement.lang || 'it').slice(0, 2).toLowerCase();
+  const API = lg === 'it' ? 'api/' : '../api/';
   const PER = 15;
   const NS = 'http://www.w3.org/2000/svg';
 
-  // Textes : ceux du site d'origine (tabelle.asp, Dettagli_*.asp), traduits pour le français
-  const T = fr ? {
+  // Textes : ceux du site d'origine (tabelle.asp, Dettagli_*.asp) ; l'italien fait foi,
+  // les autres langues en sont traduites. Langue inconnue → italien.
+  const TEXTS = {
+  fr: {
     none: 'Aucun nom ne correspond aux critères de recherche',
     one: 'La base de données contient un nom qui correspond aux critères de recherche',
     many: (n) => `La base de données contient ${n} noms qui correspondent aux critères de recherche`,
@@ -45,7 +48,93 @@
     source: 'Source',
     back: (t) => ` Résultats pour « ${t} »`,
     ficheTitle: (t) => `${t} — Fiche · Archives du CISEI`,
-  } : {
+    age: 'Âge',
+  },
+  en: {
+    none: 'No names match your search criteria',
+    one: 'The database contains one name that matches your search criteria',
+    many: (n) => `The database contains ${n} names that match your search criteria`,
+    esito: 'Search results',
+    loading: 'Searching…',
+    error: 'The search could not be completed. Please try again in a moment.',
+    prev: '‹ Previous', next: 'Next ›',
+    page: (p, n) => `Page ${p} of ${n}`,
+    range: (a, b, n) => `Names ${a}–${b} of ${n}`,
+    pages: 'Results pages',
+    only: (t) => `Search only “${t}”`,
+    newSearch: 'New search',
+    open: (t) => `Record for ${t}`,
+    q: (t) => `“${t}”`,
+    title: (t) => `Search “${t}” — CISEI Archive`,
+    dest: { br: 'Brazil', cg: 'USA', ar: 'Argentina', ca: 'Canada', au: 'Australia' },
+    ficheLoading: 'Loading record…',
+    ficheError: 'This record is not available.',
+    ficheDemo: 'Demo version: the sample record is shown.',
+    family: 'Family group on record',
+    capo: 'head of household',
+    years: (n) => `age ${n}`,
+    source: 'Source',
+    back: (t) => ` Results for “${t}”`,
+    ficheTitle: (t) => `${t} — Record · CISEI Archive`,
+    age: 'Age',
+  },
+  es: {
+    none: 'Ningún nombre coincide con los criterios de búsqueda',
+    one: 'La base de datos contiene un nombre que coincide con los criterios de búsqueda',
+    many: (n) => `La base de datos contiene ${n} nombres que coinciden con los criterios de búsqueda`,
+    esito: 'Resultado de la búsqueda',
+    loading: 'Buscando…',
+    error: 'No se pudo completar la búsqueda. Vuelva a intentarlo en unos instantes.',
+    prev: '‹ Anteriores', next: 'Siguientes ›',
+    page: (p, n) => `Página ${p} de ${n}`,
+    range: (a, b, n) => `Nombres ${a}-${b} de ${n}`,
+    pages: 'Páginas de resultados',
+    only: (t) => `Buscar solo «${t}»`,
+    newSearch: 'Nueva búsqueda',
+    open: (t) => `Ficha de ${t}`,
+    q: (t) => `«${t}»`,
+    title: (t) => `Búsqueda «${t}» — Archivo CISEI`,
+    dest: { br: 'Brasil', cg: 'Estados Unidos', ar: 'Argentina', ca: 'Canadá', au: 'Australia' },
+    ficheLoading: 'Cargando la ficha…',
+    ficheError: 'Esta ficha no está disponible.',
+    ficheDemo: 'Versión de demostración: se muestra la ficha de ejemplo.',
+    family: 'Grupo familiar registrado',
+    capo: 'jefe de familia',
+    years: (n) => `${n} años`,
+    source: 'Fuente',
+    back: (t) => ` Resultados para «${t}»`,
+    ficheTitle: (t) => `${t} — Ficha · Archivo CISEI`,
+    age: 'Edad',
+  },
+  pt: {
+    none: 'Nenhum nome corresponde aos critérios de pesquisa',
+    one: 'O banco de dados contém um nome que corresponde aos critérios de pesquisa',
+    many: (n) => `O banco de dados contém ${n} nomes que correspondem aos critérios de pesquisa`,
+    esito: 'Resultado da pesquisa',
+    loading: 'Pesquisando…',
+    error: 'Não foi possível concluir a pesquisa. Tente novamente em alguns instantes.',
+    prev: '‹ Anteriores', next: 'Próximos ›',
+    page: (p, n) => `Página ${p} de ${n}`,
+    range: (a, b, n) => `Nomes ${a}-${b} de ${n}`,
+    pages: 'Páginas de resultados',
+    only: (t) => `Pesquisar apenas “${t}”`,
+    newSearch: 'Nova pesquisa',
+    open: (t) => `Ficha de ${t}`,
+    q: (t) => `“${t}”`,
+    title: (t) => `Pesquisa “${t}” — Arquivo CISEI`,
+    dest: { br: 'Brasil', cg: 'Estados Unidos', ar: 'Argentina', ca: 'Canadá', au: 'Austrália' },
+    ficheLoading: 'Carregando a ficha…',
+    ficheError: 'Esta ficha não está disponível.',
+    ficheDemo: 'Versão de demonstração: é exibida a ficha de exemplo.',
+    family: 'Grupo familiar registrado',
+    capo: 'chefe de família',
+    years: (n) => `${n} anos`,
+    source: 'Fonte',
+    back: (t) => ` Resultados para “${t}”`,
+    ficheTitle: (t) => `${t} — Ficha · Arquivo CISEI`,
+    age: 'Idade',
+  },
+  it: {
     none: 'Nessun nominativo corrisponde ai criteri di ricerca',
     one: 'È presente nella banca dati un nominativo che corrisponde ai criteri di ricerca',
     many: (n) => `Sono presenti nella banca dati ${n} nominativi che corrispondono ai criteri di ricerca`,
@@ -71,7 +160,16 @@
     source: 'Fonte',
     back: (t) => ` Risultati per «${t}»`,
     ficheTitle: (t) => `${t} — Scheda · Archivio CISEI`,
+    age: 'Età',
+  },
   };
+  // langue envoyée à l'API (it, fr, en, es, pt) ; une langue sans textes retombe sur l'italien
+  const LANG = TEXTS[lg] ? lg : 'it';
+  const T = TEXTS[LANG];
+  // Milliers selon le lexique : 4.011.131 (it, es, pt), 4 011 131 (fr), 4,011,131 (en).
+  // es-AR plutôt que es-419 (qui groupe avec une virgule) ou es-ES (qui ne groupe pas 1234).
+  const NUM = { it: 'it-IT', fr: 'fr-FR', en: 'en-US', es: 'es-AR', pt: 'pt-BR' }[LANG];
+  const fmt = (n) => n.toLocaleString(NUM);
 
   // ---------------------------------------------------------------
   // Outils
@@ -121,7 +219,9 @@
   const DEST = ['tutti', 'br', 'cg', 'ar', 'ca', 'au'];
   const ALIAS = {
     '': 'tutti', al: 'tutti', tutte: 'tutti', tous: 'tutti', 'tutte le destinazioni': 'tutti', 'toutes les destinations': 'tutti',
-    us: 'cg', usa: 'cg', 'stati uniti': 'cg', 'etats-unis': 'cg', brasile: 'br', bresil: 'br',
+    all: 'tutti', 'all destinations': 'tutti', todos: 'tutti', todas: 'tutti', 'todos los destinos': 'tutti', 'todos os destinos': 'tutti',
+    us: 'cg', usa: 'cg', 'stati uniti': 'cg', 'etats-unis': 'cg', 'united states': 'cg', 'estados unidos': 'cg', eua: 'cg', 'ee. uu.': 'cg',
+    brasile: 'br', bresil: 'br', brazil: 'br', brasil: 'br',
     argentina: 'ar', argentine: 'ar', canada: 'ca', australia: 'au', australie: 'au',
   };
   const normDest = (v) => { const t = norm(v); return DEST.includes(t) ? t : (ALIAS[t] || 'tutti'); };
@@ -229,7 +329,7 @@
         s.append(' · ', el('span', 'nw', T.dest[q.dest]));
         titleEl.append(s);
       }
-      const sentence = total === 0 ? T.none : total === 1 ? T.one : T.many(total.toLocaleString(fr ? 'fr-FR' : 'it-IT'));
+      const sentence = total === 0 ? T.none : total === 1 ? T.one : T.many(fmt(total));
       countEl.textContent = sentence;
       if (live) live.textContent = sentence;
       document.title = T.title(who(q));
@@ -270,7 +370,7 @@
         name.append(el('span', 'esito__cog', cog));
         if (nom) name.append(' ', nom);
         const eta = el('td', 'esito__eta tabular', str(r.eta));
-        eta.dataset.label = fr ? 'Âge' : 'Età';
+        eta.dataset.label = T.age;
         const data = el('td', 'esito__data tabular', str(r.data_viaggio));
         const luogo = el('td', 'esito__luogo', str(r.luogo_registrazione));
         const go2 = el('td', 'esito__go');
@@ -290,7 +390,7 @@
       // Pagination : 15 par page, « Precedenti / Successivi » comme l'original
       if (pagine > 1) {
         pager.hidden = false;
-        pager.querySelector('p').textContent = T.range(from + 1, from + rows.length, total.toLocaleString(fr ? 'fr-FR' : 'it-IT'));
+        pager.querySelector('p').textContent = T.range(fmt(from + 1), fmt(from + rows.length), fmt(total));
         const nav = pager.querySelector('nav');
         nav.setAttribute('aria-label', T.pages);
         nav.replaceChildren(
@@ -468,7 +568,7 @@
       if (cite) {
         // « Fonte: … » : le mot est déjà dans l'intitulé du bloc
         const src = (str(f.fonte) || [str(f.nome), str(f.luogo_registrazione), str(f.periodo)].filter(Boolean).join(', '))
-          .replace(/^(fonte|source)\s*:?\s*/i, '');
+          .replace(/^(fonte|source|fuente)\s*:?\s*/i, '');
         cite.replaceChildren(el('strong', null, T.source), el('p', null, src));
         // description d'archive (titre, puis libellés et valeurs) si l'API la donne
         const arch = d.archivio && typeof d.archivio === 'object' ? d.archivio : null;
