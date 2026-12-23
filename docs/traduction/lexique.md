@@ -93,8 +93,9 @@ Attribut de page : `<html lang="en">`, `<html lang="es">`, `<html lang="pt-BR">`
 | Vai al contenuto | Skip to content | Ir al contenido | Ir para o conteúdo |
 | Maquette — non è il sito ufficiale del CISEI | Mockup — not the official CISEI website | Maqueta — no es el sitio oficial del CISEI | Protótipo — não é o site oficial do CISEI |
 
-Noms des langues dans le menu (toujours dans leur propre langue dans la liste) : Italiano, Français,
-English, Español, Português.
+Noms des langues dans le menu : écrits dans la langue de la page, avec la variante entre parenthèses
+(sur une page française : Italien, Français, Anglais (États-Unis), Espagnol (Amérique latine), Portugais (Brésil)).
+Drapeaux : Italie, France, États-Unis, Argentine, Brésil.
 
 ## 5. Formats
 

@@ -9,11 +9,11 @@ LANGS = ['it', 'fr', 'en', 'es', 'pt']
 HREFLANG = {'it': 'it', 'fr': 'fr', 'en': 'en', 'es': 'es', 'pt': 'pt-BR'}
 # Comme avant : chaque langue est nommée dans la langue de la page (« Francese » sur une page italienne).
 NAMES = {
-    'it': {'it': 'Italiano', 'fr': 'Francese', 'en': 'Inglese', 'es': 'Spagnolo', 'pt': 'Portoghese'},
-    'fr': {'it': 'Italien', 'fr': 'Français', 'en': 'Anglais', 'es': 'Espagnol', 'pt': 'Portugais'},
-    'en': {'it': 'Italian', 'fr': 'French', 'en': 'English', 'es': 'Spanish', 'pt': 'Portuguese'},
-    'es': {'it': 'Italiano', 'fr': 'Francés', 'en': 'Inglés', 'es': 'Español', 'pt': 'Portugués'},
-    'pt': {'it': 'Italiano', 'fr': 'Francês', 'en': 'Inglês', 'es': 'Espanhol', 'pt': 'Português'},
+    'it': {'it': 'Italiano', 'fr': 'Francese', 'en': 'Inglese (Stati Uniti)', 'es': 'Spagnolo (America Latina)', 'pt': 'Portoghese (Brasile)'},
+    'fr': {'it': 'Italien', 'fr': 'Français', 'en': 'Anglais (États-Unis)', 'es': 'Espagnol (Amérique latine)', 'pt': 'Portugais (Brésil)'},
+    'en': {'it': 'Italian', 'fr': 'French', 'en': 'English (United States)', 'es': 'Spanish (Latin America)', 'pt': 'Portuguese (Brazil)'},
+    'es': {'it': 'Italiano', 'fr': 'Francés', 'en': 'Inglés (Estados Unidos)', 'es': 'Español (Latinoamérica)', 'pt': 'Portugués (Brasil)'},
+    'pt': {'it': 'Italiano', 'fr': 'Francês', 'en': 'Inglês (Estados Unidos)', 'es': 'Espanhol (América Latina)', 'pt': 'Português (Brasil)'},
 }
 LABEL = {
     'it': 'Lingua: {n}. Scegli la lingua',
@@ -25,9 +25,19 @@ LABEL = {
 CHEVRON = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
 
 
+
+def label(page_lang, l):
+    """Nom de la langue ; la variante (« (États-Unis) ») est plus discrète."""
+    name = NAMES[page_lang][l]
+    if ' (' in name:
+        base, var = name.split(' (', 1)
+        return f'{base} <span class="lang-switch__variant">({var}</span>'
+    return name
+
+
 def flag(lang):
     """Drapeau du pays visé par chaque version : Italie, France, États-Unis (anglais américain),
-    Argentine (espagnol d'Amérique latine), Brésil (portugais du Brésil)."""
+    Espagne (espagnol, le drapeau le plus reconnu), Brésil (portugais du Brésil)."""
     return f'<span class="flag flag--{lang}" aria-hidden="true"></span>'
 
 
@@ -42,7 +52,7 @@ def href(page_lang, target, name):
 def switch(page_lang, name):
     items = ''.join(
         f'<li><a href="{href(page_lang, l, name)}" hreflang="{HREFLANG[l]}"'
-        f'{" aria-current=\"true\"" if l == page_lang else ""}>{flag(l)}{NAMES[page_lang][l]}<small>{l.upper()}</small></a></li>'
+        f'{" aria-current=\"true\"" if l == page_lang else ""}>{flag(l)}<span>{label(page_lang, l)}</span><small>{l.upper()}</small></a></li>'
         for l in LANGS)
     return (f'<div class="lang-switch"><button class="lang-switch__btn" type="button" aria-haspopup="true" '
             f'aria-expanded="false" aria-label="{LABEL[page_lang].format(n=NAMES[page_lang][page_lang])}">{flag(page_lang)}'

@@ -562,15 +562,12 @@ a.row:hover .icon { transform: translateX(4px); color: var(--navy); }
 /* =========================================================
    Finitions : sélecteur de langue, en-tête, animations
    ========================================================= */
-.flag { display: inline-block; flex: 0 0 auto; width: 22px; height: 15px; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .14); }
-.flag--it { background: linear-gradient(90deg, #009246 0 33.34%, #f4f5f0 33.34% 66.67%, #ce2b37 66.67%); }
-.flag--fr { background: linear-gradient(90deg, #0055a4 0 33.34%, #f4f5f0 33.34% 66.67%, #ef4135 66.67%); }
-.flag--de { background: linear-gradient(180deg, #000 0 33.34%, #dd0000 33.34% 66.67%, #ffce00 66.67%); }
-.flag--en { background: linear-gradient(#3c3b6e, #3c3b6e) 0 0 / 42% 54% no-repeat, repeating-linear-gradient(180deg, #b22234 0 15.38%, #f4f5f0 15.38% 30.76%); }
-.flag--es { background: radial-gradient(circle, #f6b40e 0 1.6px, transparent 2.1px), linear-gradient(180deg, #74acdf 0 33.34%, #f4f5f0 33.34% 66.67%, #74acdf 66.67%); }
-.flag--pt { position: relative; background: #009c3b; overflow: hidden; }
-.flag--pt::before { content: ""; position: absolute; inset: 14% 9%; background: #fedf00; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
-.flag--pt::after { content: ""; position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%; background: #002776; }
+.flag { display: inline-block; flex: 0 0 auto; width: 24px; height: 16px; border-radius: 2px; background: center / cover no-repeat; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .14); }
+.flag--it { background-image: url("../img/drapeaux/it.svg"); }
+.flag--fr { background-image: url("../img/drapeaux/fr.svg"); }
+.flag--en { background-image: url("../img/drapeaux/en-petit.svg"); background-image: image-set(url("../img/drapeaux/en-petit.svg") 1x, url("../img/drapeaux/en.svg?v=2") 2x); }
+.flag--es { background-image: url("../img/drapeaux/es-petit.svg"); background-image: image-set(url("../img/drapeaux/es-petit.svg") 1x, url("../img/drapeaux/es.svg?v=2") 2x); }
+.flag--pt { background-image: url("../img/drapeaux/pt-petit.svg"); background-image: image-set(url("../img/drapeaux/pt-petit.svg") 1x, url("../img/drapeaux/pt.svg?v=2") 2x); }
 
 .lang-switch { position: relative; margin-left: 6px; }
 .lang-switch__btn { display: inline-flex; align-items: center; gap: 9px; height: 42px; padding: 0 12px 0 14px; border: 1px solid rgba(255, 255, 255, .28); border-radius: 8px; background: transparent; color: #fff; font-size: 14.5px; font-weight: 700; letter-spacing: .04em; cursor: pointer; transition: background .2s, border-color .2s; }
@@ -581,6 +578,9 @@ a.row:hover .icon { transform: translateX(4px); color: var(--navy); }
 .lang-switch.is-open .lang-switch__menu { opacity: 1; visibility: visible; transform: none; }
 .lang-switch__menu::before { content: ""; position: absolute; top: -6px; right: 22px; width: 12px; height: 12px; background: #fff; border-left: 1px solid var(--line); border-top: 1px solid var(--line); transform: rotate(45deg); }
 .lang-switch__menu a { position: relative; display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 8px; color: var(--text); font-size: 15.5px; font-weight: 600; transition: background .15s; }
+.lang-switch__menu a { white-space: nowrap; }
+.lang-switch__variant { font-weight: 400; color: var(--muted); }
+@media (max-width: 520px) { .lang-switch__menu a { white-space: normal; } .lang-switch__variant { display: block; margin-top: 1px; font-size: 13px; line-height: 1.3; } }
 .lang-switch__menu a:hover, .lang-switch__menu a:focus-visible { background: var(--mist); outline: none; }
 .lang-switch__menu a small { margin-left: auto; font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--muted); }
 .lang-switch__menu a[aria-current] { color: var(--navy); }
