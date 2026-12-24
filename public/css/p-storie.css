@@ -1,26 +1,58 @@
-/* ---------- Page « Storie » : compléments propres à la page ---------- */
+/* ---------- Page « Storie » : récits et accès aux bases de données ---------- */
 
-/* Liens vers le site actuel : icône « externe » discrète */
-.story-card .link .icon, .logo-card .db-open .icon { flex: none; }
-.logo-card .db-sub { color: var(--muted); }
-.logo-card .db-open { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 6px; font-size: 13px; font-weight: 600; color: var(--accent-text); }
-.logos .logo-card { height: 100%; }
-#tracce .logos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-@media (max-width: 1100px) { #tracce .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-
-/* Contact sobre en bas de page */
-
-@media (max-width: 860px) {
-  .page .logos .logo-card .db-open { display: none; }
-  .page .logo-card .db-sub { font-size: 14.5px; }
-}
-
-/* Huit récits sur trois colonnes : le premier, seul lisible ici, occupe deux colonnes,
+/* Ordinateur : huit récits sur trois colonnes. Le premier occupe deux colonnes,
    ce qui remplit la grille (2 + 1, 3, 3) sans carte orpheline */
-@media (min-width: 1100px) {
+@media (min-width: 1101px) {
   #racconti .cards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   #racconti .story-card:first-child { grid-column: span 2; }
   #racconti .story-card:first-child .story-card__body { padding: 28px 32px 30px; }
   #racconti .story-card:first-child h3 { font-size: 30px; line-height: 1.15; }
   #racconti .story-card:first-child p { font-size: 16.5px; }
+}
+
+/* Tablette (et téléphone tourné) : texte à côté de la photo, récits en vraies cartes sur deux colonnes */
+@media (min-width: 600px) and (max-width: 1100px) {
+  .page #racconti, .page #tracce { padding-block: 72px; }
+  .page .subnav + #racconti { padding-top: 48px; }
+
+  /* Mêmes colonnes que les cartes : photo et texte de droite tombent sur le même bord */
+  #racconti .intro-media { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: center; margin-bottom: 48px; }
+  #racconti .intro-media__text { padding-right: clamp(8px, 2.5vw, 32px); }
+  .page #racconti .h2, .page #tracce .h2 { font-size: clamp(30px, 4.3vw, 44px); line-height: 1.1; text-wrap: balance; }
+  #racconti .intro-media .h2 { margin: 14px 0 16px; }
+  #racconti .intro-media .lead { font-size: 16.5px; }
+  /* Photo entière (760 × 546), cadre décalé contenu dans la colonne */
+  #racconti .framed { max-width: none; margin: 0; }
+  #racconti .framed .photo { aspect-ratio: 760 / 546; margin-right: 14px; box-shadow: 14px 14px 0 -1px var(--white), 14px 14px 0 0 var(--ochre); }
+  #racconti .framed .caption { margin-top: 28px; }
+
+  .page #racconti .cards-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; border-top: 0; }
+  .page #racconti .story-card { border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+  .page #racconti .story-card::after { content: none; }
+  .page #racconti .story-card__body { gap: 6px; padding: 22px 24px 14px; }
+  .page #racconti .story-card h3 { font-size: 21px; line-height: 1.25; }
+  .page #racconti .story-card p { font-size: 16px; line-height: 1.5; }
+  .page #racconti .story-card .link { display: inline-flex; align-self: flex-start; min-height: 44px; margin-top: auto; padding-block: 0; font-size: 16px; }
+
+  #tracce .section-head { grid-template-columns: 1fr; gap: 16px; margin-bottom: 32px; }
+  #tracce .section-head .label { display: flex; margin-bottom: 14px; }
+  #tracce .section-head > p { max-width: 66ch; font-size: 16.5px; line-height: 1.6; }
+}
+/* Dès 700 px : titre à gauche, présentation à droite, sans ligne trop longue */
+@media (min-width: 700px) and (max-width: 1100px) {
+  #tracce .section-head { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  #tracce .section-head > p { grid-column: 2; grid-row: 1; }
+}
+
+/* Téléphone */
+@media (max-width: 599px) {
+  .page #racconti, .page #tracce { padding-block: 56px; }
+  .page .subnav + #racconti { padding-top: 28px; }
+  #racconti .framed .photo { aspect-ratio: 760 / 546; }
+  .page #racconti .story-card__body { padding: 16px 36px 16px 0; }
+  .page #racconti .story-card p, .page #tracce .section-head > p { font-size: 16px; line-height: 1.5; }
+}
+/* Petite tablette : surtitre sur une ligne dans toutes les langues */
+@media (min-width: 600px) and (max-width: 743px) {
+  #racconti .intro-media .label { gap: 10px; letter-spacing: .08em; }
 }

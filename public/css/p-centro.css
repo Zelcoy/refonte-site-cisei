@@ -1,5 +1,5 @@
 /* ==========================================================
-   CISEI — Il Centro et Organizzazione (IT et FR) : styles propres
+   CISEI — Il Centro et Organizzazione (5 langues) : styles propres
    Chargé après style.css, pagine.css et m-institution.css.
    Toutes les règles sont limitées à main.p-centro (ces deux pages).
    ========================================================== */
@@ -23,7 +23,7 @@
 .p-centro .nowrap { white-space: nowrap; }
 
 /* Équipe : trois fiches sur toute la largeur */
-@media (min-width: 861px) { .p-centro .team { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1101px) { .p-centro .team { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* Lien dans une phrase */
 .p-centro .inline-link { color: var(--navy); text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: rgba(14, 59, 92, .35); text-underline-offset: 4px; transition: text-decoration-color .2s, color .2s; }
@@ -78,35 +78,12 @@
 .names { margin: 0; padding: 0; list-style: none; columns: 3 180px; column-gap: 40px; border-top: 1px solid var(--line); }
 .names li { break-inside: avoid; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 16.5px; color: var(--ink); }
 
-@media (min-width: 861px) {
+@media (min-width: 1101px) {
   .subnav li:has(> .subnav__page) { margin-left: auto; }
 }
 
-@media (max-width: 860px) {
-  .nav > a[aria-current="true"]::after { display: none; }
-  .p-centro .section { padding-block: 44px; }
-  .p-centro .page-hero .wrap { padding-block: 22px 32px; }
-  .p-centro .two-col .h2 { margin-bottom: 18px; }
-  .p-centro #sede .h2 { align-self: flex-start; margin: 0 0 18px; }
-  .partner-intro { margin: 0 0 20px; font-size: 16px; }
-  .partner-list, .org-list { grid-template-columns: minmax(0, 1fr); }
-  .partner-list > li:not(:has(a)), .partner-list > li > a { padding: 14px 2px 15px; }
-  .partner-list strong { font-size: 18px; }
-  .partner-features { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 32px; }
-  .partner-feature { padding: 22px 20px; }
-  .partner-feature h3 { font-size: 22px; }
-  .partner-feature--mei::before { margin-bottom: 18px; }
-  .timeline--compact li { grid-template-columns: 52px minmax(0, 1fr); gap: 14px; padding: 12px 0; }
-  .org-groups { gap: 28px; }
-  .org-list li { padding: 12px 0; font-size: 17px; }
-  .org-count { margin: 0 0 16px; }
-  .names { columns: 2; column-gap: 16px; }
-  .names li { padding: 10px 0; font-size: 15.5px; }
-  .p-org .people { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-}
-
 /* Qui sommes-nous : chiffres clés sous le titre (colonne de gauche) */
-@media (min-width: 861px) {
+@media (min-width: 1101px) {
   #chi-siamo .facts--side { display: block; max-width: 330px; margin-top: 44px; background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; overflow: visible; }
   #chi-siamo .facts--side > div { display: block; padding: 22px 0 20px; background: none; border-bottom: 1px solid var(--line); }
   #chi-siamo .facts--side strong { font-size: 54px; font-weight: 300; line-height: 1; letter-spacing: -.01em; color: var(--navy); }
@@ -132,16 +109,6 @@
 .src-card:hover .src-card__name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .partner-list--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (prefers-reduced-motion: reduce) { .src-card { transition: none; } .src-card:hover { transform: none; } }
-@media (max-width: 1100px) and (min-width: 861px) { .partner-list--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 860px) {
-  #partner .partner-intro { margin: 0 0 4px; }
-  .partner-group { margin-top: 32px; }
-  .src-cards { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .src-card { padding: 22px 20px 20px; }
-  .src-card::before { left: 20px; }
-  .src-card__years { margin: 10px 0 14px; font-size: 36px; }
-  .partner-list--3 { grid-template-columns: minmax(0, 1fr); }
-}
 .partner-list strong .nowrap { display: inline; margin: 0; font: inherit; color: inherit; }
 .src-card__years { padding-bottom: 18px; margin-bottom: 0; border-bottom: 1px solid var(--line); }
 .src-card__name { margin-top: 16px; padding-top: 0; border-top: 0; }
@@ -167,28 +134,165 @@
 .about-seat .text { max-width: 640px; }
 .about-seat .text p { font-size: 16.5px; line-height: 1.75; }
 .about-seat .link { margin-top: 8px; }
-@media (max-width: 860px) {
-  #chi-siamo .about-head { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .about-lead { font-size: 20px; }
-  .about-kicker { margin-bottom: 18px; }
-  .about-history { margin-top: 44px; gap: 44px; }
-  .about-history .framed .photo { aspect-ratio: 4 / 3; }
-  .about-history { grid-template-columns: minmax(0, 1fr); }
-  .about-history .framed .caption { margin-top: 26px; }
-  .about-history .history__list li:nth-child(n) { padding: 0 0 22px 24px; }
-  .about-history .history__list b { font-size: 20px; }
-  .about-history .history__list p { margin-top: 4px; font-size: 15.5px; }
-  .about-seat { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 52px; padding-top: 36px; }
-  .about-seat__title { font-size: 28px; margin-bottom: 18px; }
-  .about-seat .link { min-height: 44px; }
-}
 
 /* ===== En-têtes de section alignés : titre à gauche, intro dans la même colonne que « Qui sommes-nous » ===== */
 #staff .section-head, #partner .partner-top { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 20px clamp(40px, 6vw, 96px); align-items: end; margin-bottom: clamp(44px, 5vw, 64px); }
 #staff .section-head .h2, #partner .partner-top .h2 { margin: 0; }
 #staff .section-head p, #partner .partner-intro { margin: 0; max-width: 40em; font-size: 17px; line-height: 1.6; color: var(--muted); }
-@media (max-width: 860px) {
-  #staff .section-head, #partner .partner-top { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-bottom: 32px; }
-  #staff .section-head p, #partner .partner-intro { font-size: 16px; }
-}
 #staff .section-head { grid-template-columns: minmax(0, 1fr); }
+
+/* ==========================================================
+   Téléphone et tablette (≤ 1100 px)
+   ========================================================== */
+@media (max-width: 1100px) {
+  .nav > a[aria-current="true"]::after { display: none; }
+
+  /* Ancres : l'espace vide du haut de section passe en partie sous la barre */
+  html:root:has(.p-centro) { scroll-padding-top: calc(var(--header-h) + 28px); }
+  html:root:has(.p-org) { scroll-padding-top: calc(var(--header-h) - 24px); }
+  .partner-list > li[id] { scroll-margin-top: 44px; }
+  #assemblea { scroll-margin-top: 48px; }
+  .about-seat { scroll-margin-top: 16px; }
+
+  .about-kicker, .p-centro .partner-group > .label { font-size: 13px; }
+
+  /* Qui sommes-nous */
+  #chi-siamo .about-lead { margin-top: 0; font-size: 21px; }
+  .about-history .framed { max-width: none; }
+  .about-history .framed .photo { margin-right: 14px; box-shadow: 14px 14px 0 -1px var(--mist), 14px 14px 0 0 var(--ochre); }
+  .about-history .framed .caption { margin-top: 28px; }
+  .about-history .history__list p { margin-top: 4px; line-height: 1.6; }
+  .about-seat__title { text-wrap: balance; }
+  .about-seat .link { margin-top: 12px; }
+
+  /* Équipe : photo, nom et fonction, texte */
+  .p-centro .member p { font-size: 16px; line-height: 1.55; }
+  .p-centro .member small { font-size: 13px; letter-spacing: .05em; line-height: 1.35; }
+
+  /* Partenaires */
+  #staff .section-head, #partner .partner-top { margin-bottom: 32px; }
+  .p-centro .partner-group { margin-top: 40px; }
+  .partner-list > li span:not(.sr-only, .nowrap) { font-size: 16px; }
+  .partner-list > li:not(:has(a)), .partner-list > li > a { padding-inline: 0; }
+  .src-card__desc { font-size: 15px; }
+
+  /* Organizzazione : titre et nombre de membres sur la même ligne */
+  .p-org .two-col > div:first-child:has(.org-count) { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
+  .org-count { margin: 0; font-size: 16px; }
+  .org-list { grid-template-columns: minmax(0, 1fr); }
+  .org-list li { padding: 12px 0; }
+}
+
+/* Tout sauf les cartes de la grande tablette : fiches de l'équipe en lignes */
+@media (max-width: 959px) {
+  .p-centro .team { grid-template-columns: minmax(0, 1fr); gap: 0; border-top: 1px solid var(--line); }
+  .p-centro .member { display: grid; grid-template-columns: 64px minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 0 16px; padding: 20px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; box-shadow: none; transform: none; }
+  .p-centro .member .member__photo, .p-centro .member .member__ini { display: grid; grid-row: 1 / -1; width: 64px; height: 76px; margin: 0; }
+  .p-centro .member .member__ini { font-size: 22px; }
+  .p-centro .member h3 { font-size: 20px; line-height: 1.25; }
+  .p-centro .member small { margin: 3px 0 8px; }
+  .p-centro .member p { max-width: 66ch; }
+}
+
+/* ---------- Tablette ---------- */
+@media (min-width: 600px) and (max-width: 1100px) {
+  .p-centro .page-crumbs + .subnav + .section { padding-top: 48px; }
+
+  /* Même axe partout : titres et photo à gauche, textes à droite */
+  #chi-siamo .about-head, .about-history, .about-seat, #partner .partner-top { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--axe); }
+  .about-history { margin-top: 56px; }
+  .about-seat { margin-top: 56px; padding-top: 48px; }
+  .about-seat__title { font-size: 27px; }
+  .about-history .history__list li:nth-child(n) { padding: 0 0 24px 26px; }
+  .about-history .history__list li:last-child { padding-bottom: 0; }
+  #partner .partner-top { align-items: baseline; }
+
+  /* Sources : trois cartes, lignes alignées d'une carte à l'autre */
+  .p-centro .src-cards { grid-template-rows: repeat(4, auto); gap: 0 14px; }
+  .src-cards > li, .src-cards .src-card { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
+  .src-card { padding: 22px 18px 20px; }
+  .src-card::before { left: 18px; }
+  .src-card__where { letter-spacing: .08em; line-height: 1.4; }
+  .src-card__years { margin: 10px 0 0; padding-bottom: 16px; font-size: clamp(27px, 4.4vw, 42px); white-space: nowrap; }
+
+  /* Organizzazione : fondateurs et ordinaires à gauche, institutions à droite */
+  .org-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr; gap: 36px var(--axe); }
+  .org-group:nth-child(3) { grid-area: 1 / 2 / span 2; }
+  .names { columns: 3; column-gap: 32px; }
+}
+@media (min-width: 600px) and (max-width: 743px) {
+  .names { columns: 2; }
+}
+/* Tablette portrait : nom du partenaire à gauche, description à droite */
+@media (min-width: 600px) and (max-width: 959px) {
+  .partner-list--3 { grid-template-columns: minmax(0, 1fr); }
+  .partner-list > li:not(:has(a)), .partner-list > li > a { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--axe); align-items: baseline; padding: 18px 0; }
+  .partner-list > li span:not(.sr-only, .nowrap) { margin-top: 0; }
+}
+@media (min-width: 744px) and (max-width: 959px) {
+  .p-centro .member { grid-template-columns: 78px minmax(0, 1fr) calc((100% - var(--axe)) * 2 / 3); grid-template-rows: auto 1fr; column-gap: 0; padding: 22px 0; }
+  .p-centro .member h3, .p-centro .member small { grid-column: 2; padding-right: 16px; }
+  .p-centro .member small { margin: 5px 0 0; }
+  .p-centro .member p { grid-area: 1 / 3 / span 2; }
+}
+/* Conseil : liste sur deux colonnes, puis sept fiches (4 + 3) */
+@media (max-width: 743px) {
+  .p-org .people { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+}
+@media (min-width: 744px) and (max-width: 1100px) {
+  .p-org .people { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; border-top: 0; }
+  .p-org .person { flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+  .p-org .person .person__ini { display: grid; }
+}
+/* Grande tablette : trois fiches côte à côte */
+@media (min-width: 960px) and (max-width: 1100px) {
+  .p-centro .team { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .p-centro .member { padding: 24px 22px; }
+  .partner-list--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; }
+}
+
+/* ---------- Téléphone ---------- */
+@media (max-width: 599px) {
+  #chi-siamo { scroll-margin-top: 24px; }
+  .p-centro .page-crumbs + .subnav + .section { padding-top: 28px; }
+
+  #chi-siamo .about-head { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  #chi-siamo .about-lead { font-size: 20px; }
+  .about-kicker { margin-bottom: 18px; }
+  .about-history { grid-template-columns: minmax(0, 1fr); gap: 36px; margin-top: 32px; }
+  .about-history .framed .photo { aspect-ratio: 4 / 3; }
+  .about-history .history__list li:nth-child(n) { padding: 0 0 20px 24px; }
+  .about-history .history__list li:last-child { padding-bottom: 0; }
+  .about-history .history__list b { font-size: 20px; }
+  .about-seat { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 44px; padding-top: 36px; }
+  .about-seat__title { margin-bottom: 16px; font-size: 27px; }
+
+  #staff .section-head, #partner .partner-top { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-bottom: 24px; }
+  #partner .partner-intro { font-size: 16px; }
+  .p-centro .partner-group { margin-top: 32px; }
+
+  /* Sources : une carte par ligne */
+  .src-cards { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .src-card { padding: 18px 20px 16px; }
+  .src-card::before { left: 20px; }
+  .src-card__years { margin-top: 6px; padding-bottom: 12px; font-size: 32px; }
+  .src-card__name { margin-top: 12px; }
+  .src-card__desc { margin-top: 3px; }
+  .partner-list--3 { grid-template-columns: minmax(0, 1fr); }
+  .partner-list > li:not(:has(a)), .partner-list > li > a { padding: 14px 0 15px; }
+
+  .org-groups { gap: 32px; }
+  .names { columns: 2; column-gap: 16px; }
+  .names li { padding: 10px 0; font-size: 16px; }
+}
+
+/* Téléphone tourné : le sommaire défile avec la page */
+@media (max-width: 1100px) and (max-height: 480px) {
+  html:root:has(.p-centro) { scroll-padding-top: calc(var(--header-h) - 32px); }
+  .partner-list > li[id] { scroll-margin-top: 48px; }
+}
+
+/* Petite tablette : « Qui sommes-nous » tient dans sa colonne */
+@media (min-width: 600px) and (max-width: 743px) {
+  #chi-siamo .about-head .h2 { font-size: 27px; }
+}

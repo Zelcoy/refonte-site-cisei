@@ -14,7 +14,7 @@
   fold.className = 'm-fold';
   fold.innerHTML = `<summary>${isFr ? 'Notre histoire, de 2001 à 2006' : 'La nostra storia, dal 2001 al 2006'}</summary>`;
 
-  const mq = window.matchMedia('(max-width: 860px)');
+  const mq = window.matchMedia('(max-width: 599px)');
   const apply = () => {
     if (mq.matches) {
       // mission, chiffres clés, aujourd'hui, puis l'historique replié

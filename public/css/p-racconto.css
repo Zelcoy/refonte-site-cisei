@@ -17,12 +17,135 @@
 .byline-box > div:first-child { flex: 1 1 420px; min-width: 0; }
 .original-link { display: inline-flex; margin-top: 14px; }
 
+/* Colonne de la frise dans un récit long (sert aux tablettes, sans effet ailleurs) */
+.chrono-side { min-width: 0; }
+
 /* Récit suivant, puis retour à la liste */
 .story-all { margin-top: 22px; }
 
-@media (max-width: 860px) {
-  .story-box { margin-top: 28px; padding-top: 22px; }
-  .story-box h2 { font-size: 23px; }
-  .doc-list li { grid-template-columns: minmax(0, 1fr); gap: 2px; font-size: 15.5px; }
-  .story-all .link { min-height: 44px; }
+/* ---------- Téléphone et tablette ---------- */
+@media (max-width: 1100px) {
+  .story-hero .crumbs { align-items: center; row-gap: 0; }
+  .story-hero h1, .prose h2, .pull, .next-story strong { text-wrap: balance; }
+  .prose p { text-wrap: pretty; }
+  .article .chrono li:last-child { padding-bottom: 0; }
+  .article .pull { grid-column: 2; text-align: left; }
+  .article .pull::before { margin-left: 0; }
+  .pull cite { font-size: 15px; line-height: 1.4; }
+  .doc-list li { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 2px; }
+  .byline-box p, .story-box > p, .story-box .doc-photos { max-width: 66ch; }
+  .share .btn { min-height: 48px; font-size: 16px; }
+  .original-link { margin-top: 6px; }
+  .next-story:active { background: var(--navy); }
+  .story-all { margin-top: 10px; }
+  .story-all .link { min-height: 48px; }
+}
+
+/* ---------- Tablette ---------- */
+@media (min-width: 600px) and (max-width: 1100px) {
+  .story-hero { min-height: clamp(400px, 50svh, 580px); padding-top: calc(var(--header-h) + 40px); }
+  .story-hero .wrap { padding-bottom: 16px; }
+  .story-hero__media::before { background: linear-gradient(180deg, rgba(11, 31, 46, .6) 0%, rgba(11, 31, 46, .5) 40%, rgba(11, 31, 46, .8) 72%, rgba(11, 31, 46, .96) 100%); }
+  .story-hero .label { font-size: 14px; }
+  .story-hero .crumbs { margin-bottom: 16px; }
+  .story-hero h1 { max-width: 17ch; margin: 14px 0 18px; font-size: clamp(50px, 7.4vw, 76px); }
+  .story-hero__sub { font-size: 19px; }
+  .story-hero .meta { margin-top: 24px; padding-top: 18px; font-size: 16px; }
+  .story-hero__credit { position: relative; right: auto; bottom: auto; max-width: none; margin: 0 var(--gutter) 28px; text-align: left; font-size: 14px; }
+
+  .article { padding-block: 48px 72px; }
+  .article .notice { margin-bottom: 32px; font-size: 16px; }
+  .prose p { font-size: 19px; line-height: 1.68; margin-bottom: 1.15em; }
+  .article .pull { margin: 40px 0; padding: 0; font-size: 32px; }
+
+  .story-box { margin-top: 48px; }
+  .byline-box, .article .byline-box { margin-top: 40px; padding-top: 24px; flex-wrap: nowrap; }
+  .byline-box > div:first-child { flex: 1 1 0; }
+  .byline-box p, .story-box > p, .story-box .doc-photos { font-size: 16px; }
+  .share { flex: none; }
+  .next-story { margin-top: 36px; padding: 24px 28px; }
+  .next-story strong { font-size: 26px; }
+  .next-story span { font-size: 16px; }
+}
+/* Petite tablette : la frise passe sur deux colonnes sous le texte */
+@media (min-width: 600px) and (max-width: 743px) {
+  .article .chrono { columns: 2; column-gap: 32px; border-left: 0; margin: 40px 0 0; }
+  .article .chrono li { break-inside: avoid; padding: 0 0 18px 26px; border-left: 2px solid var(--line); }
+  .article .chrono li:last-child { padding-bottom: 18px; }
+  .article .byline-box { display: block; }
+  .share { margin-top: 14px; }
+}
+/* Tablette, et téléphone tourné : le récit à gauche, sa frise à droite */
+@media (min-width: 744px) and (max-width: 1100px) {
+  .article { grid-template-columns: var(--gutter) minmax(0, 1fr) clamp(32px, 5vw, 52px) clamp(208px, 27vw, 286px) var(--gutter); }
+  .article > * { grid-column: 2 / 5; }
+  .article > .prose, .article > .pull { grid-column: 2; }
+  .article > .chrono, .article > .chrono-side { grid-column: 4; }
+  .article .chrono { align-self: start; margin: 8px 0 0; }
+  /* Récit long (texte, citation, texte) : la frise longe les trois rangées */
+  .article > .chrono-side { grid-row: 1 / span 3; }
+  .article .chrono li { padding: 0 0 16px 22px; }
+  .article .chrono b { font-size: 19px; line-height: 1.3; }
+  .article .chrono span { display: block; font-size: 15px; line-height: 1.4; }
+
+  /* Documents par deux */
+  .doc-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(32px, 5vw, 52px); }
+  .doc-list li:nth-child(2) { border-top: 1px solid var(--line); }
+  .doc-list li:only-child { grid-column: 1 / -1; }
+}
+/* Récit long : la frise accompagne la lecture si l'écran peut la montrer en entier */
+@media (min-width: 744px) and (max-width: 1100px) and (min-height: 740px) {
+  .chrono-side .chrono { position: sticky; top: calc(var(--header-h) + 24px); }
+}
+@media (min-width: 900px) and (max-width: 1100px) {
+  .prose p { font-size: 20px; }
+}
+
+/* ---------- Téléphone ---------- */
+@media (max-width: 599px) {
+  /* Le titre suit juste en dessous : le fil d'Ariane tient sur une ligne */
+  .story-hero .crumbs { flex-wrap: nowrap; margin-bottom: 8px; }
+  .story-hero .crumbs > * { flex: none; }
+  .story-hero .crumbs > span:last-child { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .story-hero { padding-top: calc(var(--header-h) + 12px); }
+  .story-hero h1 { margin: 10px 0 12px; font-size: clamp(36px, 10.6vw, 48px); line-height: 1; }
+  .story-hero__sub { line-height: 1.45; }
+  .story-hero .meta { margin-top: 16px; padding-top: 14px; font-size: 15px; }
+  .story-hero .wrap { padding-bottom: 12px; }
+  .story-hero__credit { margin-bottom: 20px; }
+
+  .article { padding-block: 28px 48px; }
+  .article .notice { margin-bottom: 24px; padding: 14px 16px; font-size: 16px; line-height: 1.5; }
+  .prose p { font-size: 18px; line-height: 1.6; margin-bottom: 1em; }
+  .article .pull { margin: 30px 0; padding: 0; }
+  .article .chrono li { padding: 0 0 14px 24px; }
+  .article .chrono b { line-height: 1.3; }
+  .article .chrono span { display: block; font-size: 16px; line-height: 1.4; }
+
+  .story-box { margin-top: 32px; padding-top: 24px; }
+  .story-box h2 { font-size: 24px; }
+  .doc-list li, .story-box > p, .story-box .doc-photos, .byline-box p { font-size: 16px; }
+  .doc-list li { padding: 11px 0; }
+  .article .byline-box { margin-top: 28px; }
+  .byline-box > div:first-child { flex-basis: 100%; }
+  .share { width: 100%; }
+  .share .btn { flex: 1; justify-content: center; }
+  .share button[onclick] { display: none; }
+  .next-story { margin-top: 24px; }
+  .next-story strong { font-size: 23px; }
+  .next-story span { font-size: 16px; }
+}
+/* Téléphone tourné : la photo laisse vite place au texte */
+@media (max-width: 1100px) and (max-height: 480px) {
+  .story-hero { min-height: 0; padding-top: calc(var(--header-h) + 8px); }
+  .story-hero .crumbs { margin-bottom: 4px; }
+  .story-hero h1 { max-width: none; margin: 8px 0 10px; font-size: 42px; }
+  .story-hero .meta { margin-top: 14px; padding-top: 12px; }
+  .story-hero__credit { margin-bottom: 18px; }
+  .article { padding-top: 32px; }
+}
+/* Grande tablette en paysage (écran tactile seulement) : zones à toucher agrandies */
+@media (min-width: 1101px) and (hover: none) and (pointer: coarse) {
+  .story-hero .crumbs a { display: inline-block; margin: -11px -6px; padding: 11px 6px; }
+  .original-link, .story-all .link { min-height: 44px; }
 }

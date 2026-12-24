@@ -6,4 +6,27 @@
 /* Itinéraire : un simple lien sous l'adresse (pas de plan dessiné) */
 .m-dir { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font-weight: 700; color: var(--navy); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .m-dir .icon { color: var(--ochre); }
-.m-dir:hover { color: var(--accent-text); }
+@media (hover: hover) { .m-dir:hover { color: var(--accent-text); } }
+
+/* Téléphone et tablette : fil d'Ariane, trois gestes rapides, puis les informations */
+@media (max-width: 1100px) {
+  .page-crumbs .quick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+  .page-crumbs .quick a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 68px; border-radius: 10px; font-size: 15.5px; font-weight: 600; text-align: center; color: var(--ink); }
+  .page-crumbs .quick .icon { color: var(--navy); }
+  .page-crumbs + .section { padding-top: 32px; }
+}
+/* Tablette : icône et mot sur une ligne */
+@media (min-width: 600px) and (max-width: 1100px) {
+  .page-crumbs .quick { gap: 16px; }
+  .page-crumbs .quick a { flex-direction: row; gap: 10px; min-height: 56px; font-size: 16.5px; }
+  .page-crumbs + .section { padding-top: 24px; }
+}
+/* Très petit téléphone */
+@media (max-width: 359px) {
+  .page-crumbs .quick { gap: 8px; }
+  .page-crumbs .quick a { padding-inline: 4px; font-size: 14.5px; line-height: 1.2; }
+}
+@media (max-width: 1100px) {
+  /* CiseiNet : seul sur sa ligne, pour que l’adresse ne se coupe pas */
+  .contact-list li:has(> a[href*="ciseinet"]) { grid-column: 1 / -1; }
+}

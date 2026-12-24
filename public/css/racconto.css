@@ -36,7 +36,7 @@
 .wide figcaption b { color: var(--text); font-weight: 600; }
 
 .record-note { display: grid; grid-template-columns: auto 1fr auto; gap: 20px; align-items: center; margin: 2.4em 0; padding: 22px 24px; border-radius: 12px; border: 1px solid var(--line); background: #fff; box-shadow: var(--shadow-1); transition: box-shadow .3s, transform .3s var(--ease); }
-.record-note:hover { box-shadow: var(--shadow-2); transform: translateY(-2px); }
+@media (hover: hover) { .record-note:hover { box-shadow: var(--shadow-2); transform: translateY(-2px); } }
 .record-note__icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 10px; background: var(--cool); color: var(--navy); }
 .record-note small { display: block; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-text); }
 .record-note strong { font-family: var(--serif); font-weight: 500; font-size: 19px; color: var(--navy); }
@@ -66,11 +66,10 @@
 .tell__steps span { font-size: 14.5px; color: var(--on-dark); }
 
 @media (max-width: 1100px) {
-  .article { grid-template-columns: var(--gutter) minmax(0, 1fr) var(--gutter); column-gap: 0; }
+  .article { grid-template-columns: var(--gutter) minmax(0, 1fr) var(--gutter); column-gap: 0; } /* tablette large : voir p-racconto.css */
   .tell .wrap { grid-template-columns: 1fr; }
 }
 @media (max-width: 860px) {
-  .story-hero .wrap { padding-bottom: 56px; }
   .story-hero { padding-top: calc(var(--header-h) + 32px); }
   .story-hero .wrap { padding-bottom: 20px; }
   .story-hero__credit { position: relative; right: auto; bottom: auto; z-index: 3; text-align: left; max-width: none; margin: 0 var(--gutter) 28px; }
@@ -82,7 +81,7 @@
 /* « In breve » et récit suivant */
 .brief { display: none; }
 .next-story { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; align-items: center; margin-top: 2.4em; padding: 22px 24px; border-radius: 12px; background: var(--ink); color: #fff; transition: background .2s; }
-.next-story:hover { background: var(--navy); }
+@media (hover: hover) { .next-story:hover { background: var(--navy); } }
 .next-story small { font-size: 12.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ochre-light); }
 .next-story strong { grid-column: 1; font-family: var(--serif); font-weight: 400; font-size: 24px; line-height: 1.2; }
 .next-story span { grid-column: 1; font-size: 15px; color: var(--on-dark); }
@@ -105,7 +104,6 @@
   .brief dt { color: var(--muted); }
   .brief dd { margin: 0; color: var(--ink); }
   .brief .link { display: inline-flex; margin: 6px 18px 16px; min-height: 44px; align-items: center; }
-  .share button[onclick] { display: none; }
   .next-story { margin-top: 28px; padding: 18px; }
   .next-story strong { font-size: 21px; }
   .tell .h2 { font-size: 30px; }

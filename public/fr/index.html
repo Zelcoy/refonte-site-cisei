@@ -13,11 +13,11 @@
   <link rel="alternate" hreflang="es" href="../es/index.html">
   <link rel="alternate" hreflang="pt-BR" href="../pt/index.html">
   <link rel="alternate" hreflang="x-default" href="../index.html">
-  <link rel="stylesheet" href="../css/fonts.css?v=124">
+  <link rel="stylesheet" href="../css/fonts.css?v=134">
   <link rel="icon" href="../img/favicon.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
-  <link rel="stylesheet" href="../css/style.css?v=124">
-  <link rel="stylesheet" href="../css/m-home.css?v=124">
+  <link rel="stylesheet" href="../css/style.css?v=134">
+  <link rel="stylesheet" href="../css/m-home.css?v=134">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -35,7 +35,6 @@
   <symbol id="i-logo" viewBox="30 40 410 545"><path fill="#D2322A" d="M249.2 186.3A140 140 0 1 0 122.6 434.8L154.5 363.0A68 68 0 1 1 223.7 247.9Z"/><circle cx="168" cy="105" r="57" fill="currentColor"/><path fill="currentColor" fill-rule="evenodd" d="M115 456a118 118 0 1 0 236 0a118 118 0 1 0 -236 0ZM189 460a50 50 0 1 1 100 0a50 50 0 1 1 -100 0Z"/><path fill="currentColor" d="M165 268L257 268Q346 342 351 456L301 456Q296 383 228 339Z"/><text x="257" y="214" transform="rotate(51 257 214)" font-family="Times New Roman, Times, serif" font-size="68" letter-spacing="13" fill="currentColor">CISEI</text></symbol>
 </svg>
 
-<p class="mockup-badge" role="note">Maquette — ce n'est pas le site officiel du CISEI</p>
 <a class="skip" href="#main">Aller au contenu</a>
 
 <header class="site-header">
@@ -65,14 +64,14 @@
   <section class="hero">
     <div class="hero__media photo"><picture><source media="(max-width: 860px)" srcset="../img/m/depart.jpg"><img src="../img/depart.jpg" alt="Sur le quai, la foule salue les émigrants à bord du Tabinta en partance pour l'Afrique du Sud, 1948" fetchpriority="high"></picture><span class="grain"></span></div>
     <div class="wrap hero__inner">
-      <span class="label label--light">Archives de l'émigration italienne · 1820 — 1950</span>
+      <span class="label label--light">Archives de l'émigration italienne&nbsp;· 1820 — 1950</span>
       <h1 class="display">Ils sont partis par millions. <em>Chaque nom est une histoire.</em></h1>
       <p class="hero__intro">Recherchez un ancêtre dans les registres d'embarquement et d'arrivée rassemblés par le CISEI, du port de Gênes aux Amériques.</p>
       <form class="search search--slim" action="ricerca.html" role="search" onsubmit="event.stopImmediatePropagation()">
         <div class="search__field">
           <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
           <label for="q-cognome">Nom de famille</label>
-          <input id="q-cognome" name="cognome" placeholder="Nom de famille de l'ancêtre" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="search">
+          <input id="q-cognome" name="cognome" required minlength="2" placeholder="Nom de famille de l'ancêtre" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="search">
         </div>
         <div class="search__field">
           <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
@@ -83,7 +82,7 @@
         </div>
         <button class="btn btn--primary" type="submit">Rechercher <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
       </form>
-      <p class="hero__note">Recherche libre et gratuite · les fiches complètes sont réservées aux <a href="adesione.html">Amis du CISEI</a></p>
+      <p class="hero__note">Recherche libre et gratuite&nbsp;· les fiches complètes sont réservées aux <a href="adesione.html">Amis du CISEI</a></p>
     </div>
     <div class="hero__foot">
       <div class="wrap">
@@ -100,7 +99,7 @@
         <figcaption class="caption"><b>Immigrée italienne à Ellis Island</b>, début du XXᵉ siècle</figcaption>
       </figure>
       <div data-reveal data-reveal-delay="1">
-        <span class="label">01 · Les archives</span>
+        <span class="label">01&nbsp;· Les archives</span>
         <h2 class="h2">Derrière chaque nom, un visage, une valise, un port.</h2>
         <p class="lead">Le CISEI rassemble les registres d'embarquement et d'arrivée de millions d'Italiens partis entre 1820 et 1950. Chaque fiche retrace un voyage : qui partait, d'où, sur quel navire, vers quelle vie.</p>
         <div class="figures tabular">
@@ -117,15 +116,15 @@
   <section class="section section--ink voyage" id="rotte">
     <div class="wrap archive archive--rev">
       <div data-reveal>
-        <span class="label label--light">02 · Le voyage</span>
+        <span class="label label--light">02&nbsp;· Le voyage</span>
         <h2 class="h2">De Gênes au monde.</h2>
         <p class="lead">Des listes d'embarquement du port de Gênes aux registres d'arrivée de New York (Castle Garden), de Santos et de Buenos Aires : les sources dont proviennent les fiches des archives.</p>
         <ul class="voyage__routes">
-          <li><a href="ricerca.html?dest=%C3%89tats-Unis"><strong>New York</strong><span>États-Unis · 1820–1912</span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-          <li><a href="ricerca.html?dest=Br%C3%A9sil"><strong>Santos</strong><span>Brésil · 1888–1912</span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-          <li><a href="ricerca.html?dest=Argentine"><strong>Buenos Aires</strong><span>Argentine · 1926–1950</span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="ricerca.html?dest=%C3%89tats-Unis"><strong>New York</strong><span>États-Unis&nbsp;· 1820–1912</span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="ricerca.html?dest=Br%C3%A9sil"><strong>Santos</strong><span>Brésil&nbsp;· 1888–1912</span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="ricerca.html?dest=Argentine"><strong>Buenos Aires</strong><span>Argentine&nbsp;· 1926–1950</span><svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
         </ul>
-        <p class="voyage__more">Aussi dans la base : <a href="ricerca.html?dest=Canada">Canada</a>, <a href="ricerca.html?dest=Australie">Australie</a></p>
+        <p class="voyage__more">Aussi dans la base&nbsp;: <a href="ricerca.html?dest=Canada">Canada</a>, <a href="ricerca.html?dest=Australie">Australie</a></p>
       </div>
       <figure class="framed" data-reveal data-reveal-delay="1">
         <div class="photo"><picture><source media="(max-width: 860px)" srcset="../img/m/porto.jpg"><img src="../img/porto.jpg" alt="Carte postale du port de Gênes avec des paquebots à quai, 1900" loading="lazy"></picture></div>
@@ -138,7 +137,7 @@
   <section class="section story-teaser">
     <div class="wrap archive archive--rev">
       <div data-reveal>
-        <span class="label">03 · Récits de migrants</span>
+        <span class="label">03&nbsp;· Récits de migrants</span>
         <h2 class="h2">Derrière un nom, toute une vie.</h2>
         <p class="lead">En 1920, Giuseppe Davide Canepa quitte Leivi, près de Chiavari. En Californie, il travaille la terre des autres, puis la sienne : quarante acres gagnés à force de travail et d'épargne.</p>
         <blockquote class="story-teaser__quote">« Paysan il était en Italie, à Leivi ; paysan il a continué de l'être aux U.S.A. »<cite>— Stefano Lanza (traduit de l'italien)</cite></blockquote>
@@ -162,7 +161,7 @@
         <figcaption class="caption"><b>La Commenda di Prè</b>, Gênes — siège du CISEI depuis 2005</figcaption>
       </figure>
       <div data-reveal data-reveal-delay="1">
-        <span class="label">04 · Notre histoire</span>
+        <span class="label">04&nbsp;· Notre histoire</span>
         <h2 class="h2">Au port de Gênes, un centre pour la mémoire.</h2>
         <p class="lead">Le CISEI est né à Gênes, port de départ des grandes migrations transocéaniques. Son siège se trouve dans l'ancien hospice des pèlerins de la Commenda di Prè.</p>
         <p class="lead">Fondé en 2006, il a collaboré à la création du Musée national de l'émigration italienne (MEI) et il est membre de l'AEMI, le réseau européen des instituts des migrations.</p>
@@ -177,10 +176,10 @@
     <div class="amici__media photo"><picture><source media="(max-width: 860px)" srcset="../img/m/partenza.jpg"><img src="../img/partenza.jpg" alt="" loading="lazy"></picture><span class="grain"></span></div>
     <div class="wrap amici__one">
       <div class="amici__text" data-reveal>
-          <span class="label label--light">05 · Amis du CISEI</span>
+          <span class="label label--light">05&nbsp;· Amis du CISEI</span>
           <h2 class="h2">Aidez-nous à ne perdre aucun nom.</h2>
         <p class="amici__lead">Plus d'un demi-million de noms attendent encore d'être numérisés. En adhérant, vous accédez aux fiches complètes et soutenez le travail du Centre.</p>
-        <p class="amici__also">Vous pouvez aussi soutenir le Centre comme Ami bienfaiteur (50 €) ou Ami mécène (montant à convenir). <a class="link link--light" href="adesione.html#formule">Voir les formules <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+        <p class="amici__also">Vous pouvez aussi soutenir le Centre comme Ami bienfaiteur (50&nbsp;€) ou Ami mécène (montant à convenir). <a class="link link--light" href="adesione.html#formule">Voir les formules <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
       </div>
       <div class="tier tier--featured" data-reveal data-reveal-delay="1">
           <h3>Ami</h3>
@@ -189,23 +188,19 @@
           <a class="btn btn--primary" href="adesione.html#aderisci">Devenez Ami</a>
         </div>
     </div>
-    <p class="wrap amici__credit">En arrière-plan : départ d'émigrants à bord du Montebello, Kristiania (Oslo), mai 1903. Photo Anders Beer Wilse, Norsk Folkemuseum.</p>
+    <p class="wrap amici__credit">En arrière-plan&nbsp;: départ d'émigrants à bord du Montebello, Kristiania (Oslo), mai 1903. Photo Anders Beer Wilse, Norsk Folkemuseum.</p>
   </section>
 </main>
 
-<footer class="site-footer">
+<footer class="site-footer site-footer--photo">
   <div class="wrap footer-pro">
-    <div class="footer-pro__main">
-      <a class="brand" href="index.html" aria-label="CISEI, accueil"><svg aria-hidden="true"><use href="#i-logo"/></svg><span class="brand__name"><strong>CISEI</strong><span>Centro Internazionale Studi<br>Emigrazione Italiana</span></span></a>
-      <a class="footer-pro__more" href="contatti.html">Adresse, horaires et contact<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <div class="footer-pro__social"><h2 class="sr-only">Suivre le CISEI</h2><ul class="footer-social"><li><a href="https://www.facebook.com/cisei.italiana/"><svg class="icon icon--brand" aria-hidden="true"><use href="#i-facebook"/></svg><span class="footer-social__label">Facebook</span></a></li><li><a href="https://www.youtube.com/@CiseiGenova"><svg class="icon icon--brand" aria-hidden="true"><use href="#i-youtube"/></svg><span class="footer-social__label">YouTube</span></a></li><li><a href="https://www.ciseionline.it/ciseinet/network/default.asp"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-external"/></svg>CiseiNet</a></li></ul></div>
-    </div>
-    <div class="footer-pro__meta">
+    <p class="footer-pro__maquette" role="note">Maquette — ce n'est pas le site officiel du CISEI</p>
+    <div class="footer-pro__bar">
       <nav aria-label="Informations légales"><h2 class="sr-only">Informations légales</h2><ul class="footer-legal"><li><a href="note-legali.html#legal">Mentions légales</a></li><li><a href="note-legali.html#privacy">Confidentialité</a></li><li><a href="note-legali.html#cookie">Cookies</a></li><li><a href="note-legali.html#access">Accessibilité</a></li><li><a href="trasparenza.html">Transparence</a></li><li><a href="note-legali.html#credits">Crédits photographiques</a></li></ul></nav>
-      <p class="footer-pro__note"><span>© 2006–2026 CISEI — Centro Internazionale Studi Emigrazione Italiana</span></p>
+      <p class="footer-pro__note"><span>© 2006–2026 CISEI</span></p>
     </div>
   </div>
 </footer>
-<script src="../js/menu.js?v=124"></script>
+<script src="../js/menu.js?v=134"></script>
 </body>
 </html>

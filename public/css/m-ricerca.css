@@ -92,7 +92,7 @@
 .esito th { padding: 12px 14px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-align: left; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
 .esito td { padding: 15px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; color: var(--text); }
 .esito tbody tr { position: relative; transition: background .2s; }
-.esito tbody tr:hover { background: var(--mist); }
+@media (hover: hover) { .esito tbody tr:hover { background: var(--mist); } }
 .esito .esito__n { width: 4.5em; padding-left: 4px; color: var(--muted); }
 .esito__nome { font-family: var(--serif); font-size: 18px; color: var(--navy); }
 .esito__cog { font-weight: 600; }
@@ -104,7 +104,7 @@
 .esito__go a:focus-visible { outline: none; }
 .esito__go a:focus-visible::after { outline: 2px solid var(--ochre); outline-offset: -2px; }
 .esito__go .icon { width: 20px; height: 20px; color: var(--muted); transition: transform .25s var(--ease), color .2s; }
-.esito tbody tr:hover .esito__go .icon { transform: translateX(4px); color: var(--navy); }
+@media (hover: hover) { .esito tbody tr:hover .esito__go .icon { transform: translateX(4px); color: var(--navy); } }
 .pager__step { padding: 0 16px; white-space: nowrap; }
 .pager__where { align-self: center; padding: 0 12px; font-size: 14.5px; color: var(--muted); white-space: nowrap; }
 
@@ -121,97 +121,14 @@ a.famiglia__nome:hover { text-decoration-color: currentColor; }
 .cite__desc dt { margin-top: 10px; font-weight: 700; color: var(--navy); }
 .cite__desc .cite__desc-title { margin-top: 0; font-size: 12.5px; letter-spacing: .08em; }
 .cite__desc dd { margin: 2px 0 0; color: var(--text); }
+#res-title:focus { outline: none; } /* focus posé par le script, après une recherche */
+.recap, .record-next__back { display: none; } /* téléphone et tablette seulement */
+.res-retry { margin-top: 20px; }
+.record-top.is-loading .record-title h1, .record-top.is-loading .record-title p, .record-top.is-loading .crumbs > span { visibility: hidden; }
+.record[hidden] { display: none; }
 .record.is-loading > * { visibility: hidden; }
 .record.is-loading #record-main, .record.is-loading .record-status { visibility: visible; }
 .record.is-loading #record-main > :not(.record-status) { visibility: hidden; }
-
-/* ==========================================================
-   Téléphone
-   ========================================================== */
-@media (max-width: 860px) {
-
-  /* Archivio */
-  .page-top--archive { padding-block: 22px 28px; }
-  .archive-title { margin: 0 0 20px; font-size: 40px; }
-  .search-help { margin-top: 14px; font-size: 14.5px; }
-  .page .results { padding-block: 40px 56px; }
-  .archive-intro { grid-template-columns: 1fr; gap: 28px; }
-  .archive-intro .h2 { margin: 14px 0 18px; font-size: 30px; line-height: 1.1; }
-  .archive-intro p { font-size: 16px; line-height: 1.6; }
-  .archive-intro .link { min-height: 44px; margin-top: 4px; }
-  .archive-intro__media .photo { aspect-ratio: 16 / 10; }
-
-  /* Résultats : nom, puis « 1904 · Genova → New York · Prinzess Irene » */
-  .results__head h2 { margin-top: 10px; font-size: 25px; line-height: 1.15; }
-  .res .list { margin-top: 20px; }
-  .page .res a.row { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 0; padding: 14px 36px 14px 2px; }
-  .page .res .row__name { flex: 1 0 100%; margin-bottom: 2px; font-size: 18.5px; line-height: 1.25; }
-  .page .res .row__meta { font-size: 14.5px; }
-  .page .res .row__meta small { display: none; }
-  /* (style.css décrit encore l'ancienne ligne âge · origine · trajet : on la neutralise) */
-  .page .res .row > .row__meta:nth-child(2) { font-weight: 700; color: var(--accent-text); }
-  .page .res .row > .row__meta:nth-child(2)::after { content: none; }
-  .page .res .row > .row__meta:nth-child(4) { font-size: 14.5px; }
-  .page .res .row > .row__meta:nth-child(4) small { display: none; }
-  .page .res .row__meta + .row__meta::before { font-style: normal; }
-  .page .res a.row > .icon { position: absolute; right: 4px; top: 50%; margin-top: -10px; }
-  .pager { margin-top: 24px; flex-direction: column; align-items: flex-start; gap: 12px; }
-  .pager p { font-size: 14.5px; }
-  .pager nav { flex-wrap: wrap; }
-  .res-note { margin-top: 32px; font-size: 14.5px; }
-  .empty { margin-top: 20px; padding: 22px 20px; }
-  .empty h3 { font-size: 23px; }
-  .empty__links .btn { flex: 1 1 100%; justify-content: center; min-height: 48px; }
-  .empty__links .link { min-height: 44px; display: inline-flex; align-items: center; }
-
-  /* Fiche */
-  .record-top { padding-top: 14px; padding-bottom: 36px; }
-  .record-top .crumbs { margin-bottom: 18px; gap: 4px 8px; }
-  .record-title .label { margin-bottom: 10px; }
-  .record-title h1 { font-size: 38px; line-height: 1.02; }
-  .record-title p { margin-top: 12px; font-size: 16px; }
-  .record { padding-block: 30px 40px; gap: 36px; }
-  .record h2 { font-size: 26px; margin-bottom: 14px; }
-  .page .record .data div { padding: 9px 0; }
-  .page .record .data dd { font-size: 16px; }
-  .record .data + .link { padding-block: 10px; font-size: 15.5px; line-height: 1.35; }
-  .aside { gap: 16px; }
-  .bio { padding: 20px; }
-  .linked__body { gap: 8px; padding: 20px 20px 22px; }
-  .linked h3 { font-size: 24px; }
-  .linked p { font-size: 15px; }
-  .lock.lock--stack { grid-template-columns: 40px minmax(0, 1fr); gap: 4px 14px; align-items: start; padding: 20px 0; border-radius: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--ink); background: none; }
-  .lock.lock--stack .lock__icon { grid-row: 1 / span 2; width: 40px; height: 40px; background: var(--cool); color: var(--navy); }
-  .lock.lock--stack .lock__icon .icon { width: 20px; height: 20px; }
-  .lock.lock--stack h2 { font-size: 19px; line-height: 1.25; color: var(--navy); }
-  .lock.lock--stack p { margin-top: 4px; color: var(--muted); opacity: 1; }
-  .lock.lock--stack .btn { grid-column: 2; min-height: 46px; margin-top: 8px; padding: 0 18px; }
-
-  /* Poursuivre la recherche : liste de liens avec icône */
-  .record ~ .section--cool { padding-block: 40px 48px !important; }
-  .record ~ .section--cool .h2 { font-size: 28px !important; margin-bottom: 14px !important; }
-  .next { gap: 0; border-top: 1px solid rgba(14, 59, 92, .14); }
-  .next a { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 2px 14px; align-items: center; padding: 14px 2px; border: 0; border-bottom: 1px solid rgba(14, 59, 92, .14); border-radius: 0; background: none; transform: none !important; }
-  .next .icon { grid-row: 1 / span 2; width: 26px; height: 26px; margin: 0; }
-  .next strong { font-size: 18.5px; }
-  .next span { font-size: 14.5px; }
-  /* Tableau des résultats : une ligne par nom, puis « Età 33 · 07-08-1897 · Brasile, San Paolo » */
-  .esito-wrap { margin-top: 20px; border-top: 1px solid var(--line); }
-  .esito thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .esito, .esito tbody { display: block; }
-  .esito tbody tr { display: flex; flex-wrap: wrap; align-items: baseline; padding: 13px 40px 13px 2.6em; border-bottom: 1px solid var(--line); }
-  .esito td { display: block; padding: 0; border: 0; }
-  .esito td:empty { display: none; }
-  .esito .esito__n { position: absolute; left: 2px; top: 15px; width: auto; padding: 0; font-size: 13.5px; }
-  .esito__nome { flex: 0 0 100%; margin-bottom: 2px; font-size: 18px; line-height: 1.3; }
-  .esito .esito__eta, .esito__data, .esito__luogo { width: auto; font-size: 14.5px; color: var(--muted); }
-  .esito__eta::before { content: attr(data-label) " "; }
-  .esito__eta:not(:empty) + .esito__data::before, .esito__eta:not(:empty) ~ .esito__luogo::before, .esito__data:not(:empty) + .esito__luogo::before { content: "·"; margin: 0 7px; color: #b7c4cf; }
-  .esito .esito__go { position: absolute; right: 0; top: 50%; width: auto; margin-top: -18px; padding: 0; }
-  .pager__step { min-height: 44px; }
-  .famiglia__nome { font-size: 17px; }
-  .record .data + h2, .record .famiglia + h2 { margin-top: 40px; }
-}
 
 /* Fiche : en-tête clair et compact (plus de grand bandeau bleu), comme les autres pages */
 .record-top { background: var(--white, #fff); color: var(--ink); padding: 26px 0 clamp(28px, 3.5vw, 40px); border-bottom: 1px solid var(--line); }
@@ -225,13 +142,6 @@ a.famiglia__nome:hover { text-decoration-color: currentColor; }
 .record-top .tools .btn--line { color: var(--navy); border-color: var(--line); }
 .record-top .tools .btn--line:hover { border-color: var(--navy); }
 .record { padding-top: clamp(40px, 5vw, 64px); }
-@media (max-width: 860px) {
-  .record-top { padding: 14px 0 26px; }
-  .record-top .crumbs { margin-bottom: 16px; }
-  .record-title h1 { font-size: 32px; }
-  .record-title p { font-size: 15.5px; }
-  .record { padding-top: 28px; }
-}
 
 /* Fiche : « Poursuivre la recherche » réduit à une ligne de deux liens */
 .record-next { border-top: 1px solid var(--line); }
@@ -239,7 +149,279 @@ a.famiglia__nome:hover { text-decoration-color: currentColor; }
 .record-next a { display: inline-flex; align-items: center; gap: 10px; color: var(--navy); font-weight: 600; font-size: 15.5px; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 5px; transition: text-decoration-color .2s; }
 .record-next a:hover { text-decoration-color: currentColor; }
 .record-next .icon { color: var(--ochre); flex-shrink: 0; }
+
+/* Écrans tactiles, grande tablette tournée comprise */
+@media (max-width: 1100px), (pointer: coarse) {
+  /* Formulaire : toute la case se touche, l'intitulé est posé par-dessus */
+  .page-top--archive:not(.page-top--db) .search__field { display: block; height: 66px; padding: 0; }
+  .page-top--archive:not(.page-top--db) .search__field label { position: absolute; z-index: 1; left: 18px; top: 11px; font-size: 14px; line-height: 1.2; pointer-events: none; }
+  .page-top--archive:not(.page-top--db) .search__field input,
+  .page-top--archive:not(.page-top--db) .search__field .cselect__btn { height: 66px; padding: 25px 18px 3px; font-size: 17px; }
+  .page-top--archive:not(.page-top--db) .search__field input::placeholder { color: #6b7a87; }
+  .page-top--archive:not(.page-top--db) .search__field:focus-within { box-shadow: inset 0 0 0 2px var(--ochre); }
+}
+
+/* ==========================================================
+   Téléphone et tablette (jusqu'à 1100 px)
+   Les pages « banca-dati » (.page-top--db) ont leur propre formulaire : p-banche.css
+   ========================================================== */
+@media (max-width: 1100px) {
+
+  /* Formulaire */
+  .page-top--archive:not(.page-top--db) .search { border-radius: 10px; background: #fff; overflow: hidden; }
+  .page-top--archive:not(.page-top--db) .search .btn { min-height: 56px; border-radius: 0; justify-content: center; }
+  .page-top--archive:not(.page-top--db) .search .btn:focus-visible { outline: 2px solid #fff; outline-offset: -5px; }
+  .page-top--archive:not(.page-top--db) .crumbs { align-items: center; margin-bottom: 4px; }
+  .page-top--archive:not(.page-top--db) .search-help { max-width: 66ch; font-size: 16px; line-height: 1.5; }
+
+  /* Recherche repliée : nom, destination, « Modifica » (affichée sur téléphone, plus bas) */
+  .recap { align-items: center; gap: 14px; width: 100%; min-height: 60px; padding: 8px 8px 8px 18px; border: 0; border-radius: 10px; background: #fff; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+  .recap:focus-visible { outline: 2px solid var(--ochre-light); outline-offset: 3px; }
+  .recap__text { flex: 1; min-width: 0; }
+  .recap__text strong, .recap__text small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .recap__text strong { font-size: 17px; line-height: 1.3; }
+  .recap__text small { font-size: 14px; line-height: 1.3; color: var(--muted); }
+  .recap__edit { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 6px; background: var(--ochre); color: #fff; font-size: 16px; font-weight: 600; }
+
+  /* Page vide */
+  .archive-intro p { font-size: 16.5px; line-height: 1.6; }
+  .archive-intro .link { margin-top: 4px; }
+
+  /* Résultats */
+  .res[aria-busy="true"]:not(.is-loading) { min-height: 50svh; }
+  .res-count { font-size: 16.5px; line-height: 1.5; text-wrap: balance; }
+  .res-status { font-size: 16px; }
+  .esito tbody tr:active, .esito tbody tr.is-last { background: var(--mist); }
+  /* le lien couvre toute la ligne, la flèche est posée à droite */
+  .esito tbody .esito__go { position: static; }
+  .esito .esito__go a { position: absolute; inset: 0; display: flex; align-items: center; justify-content: flex-end; width: auto; height: auto; padding-right: 14px; }
+  .esito .esito__go a::after { content: none; }
+  .esito .esito__go a:focus-visible { outline: 2px solid var(--ochre); outline-offset: -2px; }
+  .res-status, .record-status { max-width: 66ch; font-size: 16px; }
+  .res-note { max-width: none; padding-right: max(0px, 100% - 66ch); font-size: 16px; }
+
+  /* Attente : roue pendant la première recherche, pastille flottante pendant un changement de page */
+  .res[aria-busy="true"] .res-status, .record[aria-busy="true"] .record-status { display: flex; align-items: center; gap: 12px; }
+  .res[aria-busy="true"] .res-status::before, .record[aria-busy="true"] .record-status::before { content: ""; flex: none; width: 20px; height: 20px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: archivio-attesa .8s linear infinite; }
+  .res.is-loading .res-status { position: fixed; z-index: 40; left: 50%; top: calc(var(--header-h) + 16px); margin: 0; padding: 12px 20px; border-radius: 999px; background: var(--navy); color: #fff; white-space: nowrap; transform: translateX(-50%); box-shadow: 0 8px 24px rgba(11, 31, 46, .25); }
+
+  /* Pagination */
+  .pager .pager__step { min-height: 48px; height: auto; padding: 0 20px; font-size: 16px; }
+  .pager p, .pager .pager__where { font-size: 16px; }
+
+  /* Aucun résultat */
+  .empty p:first-child { font-size: 17px; line-height: 1.5; }
+  .empty__links .link { display: inline-flex; align-items: center; min-height: 44px; }
+  .empty__links .btn { max-width: 100%; padding-block: 10px; line-height: 1.3; text-align: center; white-space: normal; overflow-wrap: anywhere; text-wrap: balance; }
+
+  /* Fiche */
+  .record-top { padding: 12px 0 28px; }
+  .record-top .crumbs { align-items: center; margin-bottom: 10px; }
+  .record-top .crumbs a { min-height: 44px; font-size: 16px; font-weight: 600; color: var(--navy); }
+  .record { gap: 44px; padding-block: 40px 56px; }
+  .record h2 { margin-bottom: 16px; font-size: 27px; line-height: 1.2; }
+  .record .data + h2, .record .famiglia + h2 { margin-top: 44px; }
+  .page .record .data dd { min-width: 0; font-size: 17px; overflow-wrap: anywhere; }
+  .page .record .data dt { font-size: 15px; line-height: 1.4; }
+  .record .data + .link, .record .famiglia + .link { line-height: 1.4; }
+  .cite p { font-size: 16px; }
+  .cite__desc { font-size: 15.5px; }
+
+  /* Groupe familial : toute la ligne se touche */
+  .famiglia li { position: relative; align-items: center; min-height: 56px; gap: 0 16px; padding: 4px 0; }
+  .famiglia__nome { display: inline-flex; align-items: center; min-height: 44px; line-height: 1.25; }
+  a.famiglia__nome::after { content: ""; position: absolute; inset: 0; }
+  a.famiglia__nome:focus-visible { outline: none; }
+  a.famiglia__nome:focus-visible::after { outline: 2px solid var(--ochre); outline-offset: -2px; }
+  .famiglia li:active:has(a) { background: var(--mist); }
+  .famiglia__meta { font-size: 16px; }
+
+  /* Pied de fiche : retour aux résultats, nouvelle recherche */
+  .record-next .wrap { gap: 4px 36px; padding-block: 16px; }
+  .record-next a { display: inline-flex; min-height: 48px; font-size: 16px; line-height: 1.35; }
+}
+@keyframes archivio-attesa { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { .res[aria-busy="true"] .res-status::before, .record[aria-busy="true"] .record-status::before { animation-duration: 3s; } }
+
+/* ==========================================================
+   Tablette (600 à 1100 px)
+   ========================================================== */
+@media (min-width: 600px) and (max-width: 1100px) {
+
+  /* Formulaire en 2 × 2, puis sur une ligne à partir de 720 px */
+  .page-top--archive:not(.page-top--db) { padding-block: 16px 32px; }
+  .page-top--archive:not(.page-top--db) .archive-title { margin: 0 0 22px; font-size: 46px; }
+  .page-top--archive:not(.page-top--db) .search { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .page-top--archive:not(.page-top--db) .search .btn { grid-column: auto; min-height: 66px; }
+  .page-top--archive:not(.page-top--db) .search__field + .search__field::before { left: 0; right: auto; top: 0; bottom: 0; width: 1px; height: auto; }
+  .page-top--archive:not(.page-top--db) .search-help { margin-top: 16px; }
+
+  /* Page vide */
+  .page .results { padding-block: 56px 72px; }
+  .archive-intro { grid-template-columns: 1fr; gap: 32px; }
+  .archive-intro .h2 { margin: 16px 0 20px; font-size: 36px; line-height: 1.12; }
+  .archive-intro p { max-width: 62ch; }
+
+  /* Résultats : vraies colonnes, alignées par une même grille */
+  .page .results:has(> .res:not([hidden])) { padding-top: 40px; }
+  .results__head h2 { font-size: 34px; overflow-wrap: anywhere; }
+  .res-count { max-width: none; }
+  .esito-wrap { margin-top: 24px; border: 0; }
+  .esito, .esito thead, .esito tbody { display: block; }
+  .esito tr { display: grid; grid-template-columns: 2.6em minmax(0, 1.7fr) 2.6em 5.4em minmax(0, 1.1fr) 48px; column-gap: 10px; align-items: center; }
+  .esito thead { border-block: 1px solid var(--line); }
+  .esito th, .esito .esito__n, .esito .esito__eta, .esito .esito__go { width: auto; }
+  .esito th { padding: 10px 0; border: 0; font-size: 13px; line-height: 1.25; letter-spacing: 0; text-transform: none; white-space: normal; }
+  .esito th.esito__go { font-size: 13px; text-align: center; }
+  .esito tbody tr { min-height: 60px; padding-block: 6px; border-bottom: 1px solid var(--line); }
+  .esito td { display: block; min-width: 0; padding: 0; border: 0; overflow-wrap: anywhere; }
+  .esito .esito__n { padding-left: 4px; font-size: 14px; }
+  .esito__nome { font-size: 18px; line-height: 1.25; }
+  .pager { flex-direction: row; justify-content: space-between; gap: 16px 24px; margin-top: 28px; }
+  .pager nav { align-items: center; gap: 8px; }
+  .res-note { margin-top: 40px; }
+  .empty { margin-top: 24px; padding: 28px 32px; }
+
+  /* Fiche : les données sur deux colonnes, intitulé au-dessus de la valeur */
+  .record-title h1 { font-size: 44px; }
+  .page .record .data { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+  .page .record .data div { display: block; padding: 12px 0; }
+  .page .record .data div:last-child { grid-column: auto; }
+  .page .record .data div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .page .record .data dd { margin-top: 2px; }
+  .famiglia li { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
+  .cite { padding: 26px 28px; }
+  .cite__desc { display: grid; grid-template-columns: 10em minmax(0, 1fr); gap: 10px 24px; }
+  .cite__desc .cite__desc-title { grid-column: 1 / -1; }
+  .cite__desc dt, .cite__desc dd { margin: 0; }
+  .record-next__back { display: inline-flex; }
+}
+@media (min-width: 600px) and (max-width: 719px) {
+  .page-top--archive:not(.page-top--db) .search__field:nth-of-type(3)::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--line); }
+}
+@media (min-width: 720px) and (max-width: 1100px) {
+  .page-top--archive:not(.page-top--db) .search { grid-template-columns: 1.15fr 1fr 1fr auto; }
+  .page-top--archive:not(.page-top--db) .search .btn { padding: 0 32px; }
+  /* photo à côté du texte */
+  .archive-intro { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 40px; align-items: start; }
+  .archive-intro__media { margin-top: 38px; }
+  .archive-intro__media .photo { aspect-ratio: 4 / 5; }
+  .esito tr { grid-template-columns: 3em minmax(0, 1.5fr) 4em 7em minmax(0, 1.3fr) 48px; column-gap: 18px; }
+}
+/* Grande tablette : la source à côté des données */
+@media (min-width: 900px) and (max-width: 1100px) {
+  .archive-intro__media .photo { aspect-ratio: 4 / 3; }
+  .record { grid-template-columns: minmax(0, 13fr) minmax(0, 8fr); gap: 48px; }
+  .cite { padding: 24px; }
+  .cite__desc { display: block; }
+  .cite__desc dt { margin-top: 12px; }
+  .cite__desc dd { margin-top: 2px; }
+}
+
+/* ==========================================================
+   Téléphone (jusqu'à 599 px)
+   ========================================================== */
+@media (max-width: 599px) {
+
+  .page-top--archive:not(.page-top--db) { padding-block: 10px 24px; }
+  .page-top--archive:not(.page-top--db) .archive-title { margin: 0 0 16px; font-size: 38px; }
+  .page-top--archive:not(.page-top--db) .search { grid-template-columns: 1fr; }
+  .page-top--archive:not(.page-top--db) .search-help { margin-top: 14px; }
+
+  /* Page vide */
+  .page .results { padding-block: 40px 56px; }
+  .archive-intro { grid-template-columns: 1fr; gap: 24px; }
+  .archive-intro .h2 { margin: 12px 0 16px; font-size: 30px; line-height: 1.12; }
+  .archive-intro__media .photo { aspect-ratio: 16 / 10; }
+
+  /* Résultats : une ligne par nom, puis « Età 33 · 07/08/1897 · Brasile, San Paolo » */
+  .page .results:has(> .res:not([hidden])) { padding-top: 24px; }
+  .results__head h2, .res .results__head h2 { margin-top: 8px; font-size: 27px; line-height: 1.15; overflow-wrap: anywhere; }
+  .res-count { margin-top: 8px; }
+  .esito-wrap { margin-top: 16px; border-top: 1px solid var(--line); }
+  .esito thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .esito, .esito tbody { display: block; }
+  .esito tbody tr { display: flex; flex-wrap: wrap; align-items: baseline; padding: 13px 48px 13px 2.8em; border-bottom: 1px solid var(--line); }
+  .esito td { display: block; padding: 0; border: 0; }
+  .esito td:empty { display: none; }
+  .esito .esito__n { position: absolute; left: 0; top: 16px; width: auto; padding: 0; font-size: 14px; }
+  .esito__nome { flex: 0 0 100%; margin-bottom: 2px; font-size: 18.5px; line-height: 1.3; overflow-wrap: anywhere; }
+  .esito .esito__eta, .esito .esito__data, .esito .esito__luogo { width: auto; font-size: 16px; color: var(--muted); }
+  .esito__eta::before { content: attr(data-label) " "; }
+  /* le point reste en fin de ligne si le lieu passe à la ligne suivante */
+  .esito__eta:not(:empty):has(~ .esito__data:not(:empty), ~ .esito__luogo:not(:empty))::after, .esito__data:not(:empty):has(+ .esito__luogo:not(:empty))::after { content: "·"; margin: 0 var(--pt, 7px); color: #b7c4cf; }
+  .esito .esito__go a { padding-right: 4px; }
+
+  /* Pagination : deux grands boutons côte à côte, la page en dessous */
+  .pager { flex-direction: column; align-items: stretch; gap: 12px; margin-top: 20px; }
+  .pager p { text-align: center; }
+  .pager nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: none; }
+  .pager .pager__step { min-height: 52px; padding: 0 8px; }
+  .pager .pager__where { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
+  .res-note { margin-top: 28px; padding-top: 18px; }
+  .empty { margin-top: 18px; padding: 20px; }
+  .empty__links { gap: 8px; margin-top: 18px; }
+  .empty__links .btn { flex: 1 1 100%; justify-content: center; min-width: 0; min-height: 52px; padding-inline: 14px; }
+
+  /* Fiche */
+  .record-top { padding: 8px 0 22px; }
+  .record-title .label { margin-bottom: 8px; }
+  .record-title h1 { font-size: 32px; line-height: 1.08; overflow-wrap: anywhere; }
+  .record-title p { margin-top: 8px; font-size: 16px; }
+  .record { gap: 36px; padding-block: 28px 40px; }
+  .record h2 { margin-bottom: 12px; font-size: 25px; }
+  .record .data + h2, .record .famiglia + h2 { margin-top: 36px; }
+  .page .record .data div { grid-template-columns: minmax(0, 9.2em) minmax(0, 1fr); gap: 14px; padding: 9px 0; align-items: baseline; }
+  .page .record .data dd { font-size: 16.5px; }
+  .famiglia li { padding: 5px 0 9px; }
+  .famiglia__nome { flex: 0 0 100%; font-size: 17.5px; min-height: 34px; }
+  a.famiglia__nome { min-height: 44px; margin-bottom: -6px; }
+  .cite { padding: 20px; }
+  .record-next .wrap { flex-direction: column; align-items: flex-start; gap: 2px; padding-block: 12px; }
+  .record-next__back { display: inline-flex; }
+}
+
+@media (max-width: 359px) {
+  .esito tbody tr { padding-left: 2.2em; padding-right: 32px; }
+  .esito { --pt: 4px; }
+}
+
+/* Après une recherche, sur téléphone (droit ou tourné) : formulaire replié, résultats visibles tout de suite */
+@media (max-width: 599px), (max-width: 1100px) and (max-height: 479px) {
+  .is-recap .recap { display: flex; }
+  .is-recap .search, .page-top--archive.is-recap .search-help { display: none; }
+  .page-top--archive.is-recap:not(.page-top--db) { padding-block: 4px 18px; }
+  .page-top--archive.is-recap:not(.page-top--db) .crumbs { margin-bottom: 0; }
+  .page-top--archive.is-recap:not(.page-top--db) .archive-title { margin-bottom: 12px; font-size: 30px; }
+}
+/* Téléphone tourné : titre et recherche repliée sur la même ligne */
+@media (min-width: 600px) and (max-width: 1100px) and (max-height: 479px) {
+  .page-top--archive:not(.page-top--db) { padding-block: 4px 20px; }
+  .page-top--archive:not(.page-top--db) .archive-title { margin-bottom: 12px; font-size: 34px; }
+  .is-recap > .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 32px; }
+  .is-recap .crumbs { grid-column: 1 / -1; }
+  .page-top--archive.is-recap:not(.page-top--db) .archive-title { margin: 0; }
+  .page .results { padding-block: 32px 48px; }
+  .page .results:has(> .res:not([hidden])) { padding-top: 14px; }
+  .res .results__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-start; gap: 0 20px; }
+  .res .results__head h2 { margin-top: 0; font-size: 28px; }
+  .res-count { flex: 0 0 100%; margin-top: 4px; }
+  .esito-wrap { margin-top: 12px; }
+}
+
+/* Pages « banca-dati » : réglages partagés avec l'ancienne coupure */
 @media (max-width: 860px) {
-  .record-next .wrap { flex-direction: column; align-items: flex-start; gap: 4px; padding-block: 14px; }
-  .record-next a { min-height: 44px; font-size: 15px; }
+  :where(.page-top--db).page-top--archive { padding-block: 22px 28px; }
+  :where(.page-top--db) .archive-title { margin: 0 0 20px; font-size: 40px; }
+  :where(.page-top--db) .search-help { margin-top: 14px; font-size: 14.5px; }
+}
+
+/* Grande tablette tournée (écran tactile, mise en page ordinateur) : cibles assez grandes */
+@media (min-width: 1101px) and (pointer: coarse) {
+  .pager a { height: 48px; }
+  .famiglia li { position: relative; }
+  a.famiglia__nome::after { content: ""; position: absolute; inset: 0; }
+  .record-next a, .record-top .crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
+  .archive-intro .link, .empty__links .link, .record__fix { display: inline-flex; align-items: center; min-height: 44px; }
+  .page-top--archive:not(.page-top--db) .cselect__list { top: calc(100% + 6px); left: 0; min-width: 100%; }
 }

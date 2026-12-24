@@ -28,7 +28,7 @@
   --wrap: 1240px;
   --gutter: clamp(20px, 5vw, 100px);
   --radius: 10px;
-  --header-h: 88px;
+  --header-h: 62px;
   --ease: cubic-bezier(.2, .7, .2, 1);
   --shadow-1: 0 1px 2px rgba(11, 31, 46, .06), 0 4px 14px rgba(11, 31, 46, .06);
   --shadow-2: 0 2px 6px rgba(11, 31, 46, .08), 0 18px 50px rgba(11, 31, 46, .16);
@@ -37,6 +37,8 @@
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
+/* Page plus courte que l'écran : le bleu du pied continue jusqu'en bas */
+@media screen { html { background: var(--ink); } }
 body {
   margin: 0; font-family: var(--sans); font-size: 17px; line-height: 1.65;
   color: var(--text); background: var(--white);
@@ -123,7 +125,6 @@ a:hover .photo img, .photo--zoom:hover img { transform: scale(1.04); }
 .site-header.is-scrolled .utility { margin-top: -39px; opacity: 0; }
 .bar { height: var(--header-h); }
 .bar .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
-.site-header.is-scrolled .bar { height: 72px; }
 
 .brand { display: flex; align-items: center; gap: 14px; color: #fff; }
 .brand svg { width: 44px; height: 58px; }
@@ -437,7 +438,6 @@ a.row:hover .icon { transform: translateX(4px); color: var(--navy); }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
-  .nav > a:not(.btn) { padding-inline: 10px; font-size: 15px; }
   .archive, .feature, .routes, .record, .companions, .amici__head, .section-head, .newsletter .wrap { grid-template-columns: 1fr; }
   .feature .photo-col { order: -1; }
   .framed { max-width: 520px; }
@@ -455,18 +455,9 @@ a.row:hover .icon { transform: translateX(4px); color: var(--navy); }
 }
 @media (max-width: 860px) {
   body { font-size: 16px; }
-  :root { --header-h: 72px; }
   .utility { display: none; }
   .site-header.is-scrolled .utility { margin-top: 0; }
   .page { padding-top: var(--header-h); }
-  .menu-btn { display: inline-flex; }
-  .nav { position: fixed; inset: var(--header-h) 0 auto; flex-direction: column; align-items: stretch; gap: 2px; padding: 16px var(--gutter) 28px; background: var(--ink); border-top: 1px solid rgba(255, 255, 255, .1); transform: translateY(-8px); opacity: 0; visibility: hidden; transition: opacity .25s, transform .25s var(--ease), visibility .25s; }
-  .nav.is-open { opacity: 1; transform: none; visibility: visible; }
-  .nav > a:not(.btn) { font-size: 19px; padding: 14px 4px; border-bottom: 1px solid rgba(255, 255, 255, .08); border-radius: 0; }
-  .nav > a[aria-current="page"]::after { display: none; }
-  .nav .btn { margin: 18px 0 0; }
-  .brand svg { width: 36px; height: 48px; }
-  .brand__name span { display: none; }
   .hero__inner { padding-top: calc(var(--header-h) + 64px); }
   .hero .display { margin: 20px 0 32px; }
   .hero__intro { margin: -8px 0 28px; font-size: 17px; }
@@ -556,8 +547,6 @@ a.row:hover .icon { transform: translateX(4px); color: var(--navy); }
 }
 
 /* ---------- Bandeau maquette ---------- */
-.mockup-badge { position: fixed; left: 16px; bottom: 16px; z-index: 100; display: flex; align-items: center; gap: 8px; max-width: calc(100vw - 32px); padding: 8px 14px; border-radius: 999px; background: var(--ochre-light); color: var(--ink); font-size: 13px; font-weight: 700; box-shadow: 0 6px 20px rgba(11, 31, 46, .25); }
-.mockup-badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }
 
 /* =========================================================
    Finitions : sélecteur de langue, en-tête, animations
@@ -638,7 +627,6 @@ html { scrollbar-color: #b7c4cf transparent; }
 }
 
 
-@media (max-width: 860px) { .mockup-badge { left: 12px; bottom: 12px; padding: 6px 11px; font-size: 11.5px; } }
 
 .card p { font-size: 15px; color: var(--muted); margin-top: 4px; }
 
@@ -783,7 +771,6 @@ html { scrollbar-color: #b7c4cf transparent; }
 /* Bouton « Diventa Amico » de l'en-tête : contour fin */
 .nav .btn--primary { min-height: 38px; padding: 0 18px; background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, .55); border-radius: 4px; font-weight: 600; font-size: 15px; box-shadow: none; transition: background .2s, color .2s, border-color .2s; }
 .nav .btn--primary:hover { background: #fff; color: var(--ink); border-color: #fff; box-shadow: none; }
-@media (max-width: 860px) { .nav .btn--primary { min-height: 48px; justify-content: center; } }
 
 /* Cartes de formules (Amico / Sostenitore / Finanziatore)
    Trois cartes sombres homogènes ; « Amico » se distingue par un filet bleu et son bouton plein.
@@ -835,20 +822,11 @@ body.is-locked { overflow: hidden; }
 
 @media (max-width: 860px) {
   /* --- Menu : recherche en premier, liens de service, voile, défilement bloqué --- */
-  .nav { max-height: calc(100dvh - var(--header-h)); overflow-y: auto; overscroll-behavior: contain; padding-bottom: 32px; }
-  .nav > a.nav__search { display: flex; border-bottom: 0; align-items: center; gap: 12px; min-height: 52px; margin: 4px 0 10px; padding: 0 16px; border-radius: 6px; background: #fff; color: var(--ink); font-size: 17px; font-weight: 600; }
-  .nav > a.nav__search::before { content: none; }
-  .nav__search .icon { color: var(--navy); }
-  .nav__extra { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .1); }
-  .nav__extra a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 16px; color: var(--on-dark); }
-  .nav__extra .icon { width: 18px; height: 18px; }
-  .site-header .scrim { top: var(--header-h); }
 
   /* --- Langue : un seul geste --- */
   .bar .lang-switch { display: none; }
   .lang-direct { display: inline-flex; align-items: center; gap: 8px; height: 46px; margin-left: auto; margin-right: 10px; padding: 0 12px; border: 1px solid rgba(255, 255, 255, .3); border-radius: 8px; color: #fff; font-size: 14px; font-weight: 700; letter-spacing: .04em; }
   .lang-direct .flag { width: 20px; height: 14px; }
-  .menu-btn { width: 48px; height: 48px; }
 
   /* --- Sous-menu de page : suit l'en-tête, signale les liens cachés --- */
   .subnav { transition: top .35s var(--ease); }
@@ -869,9 +847,6 @@ body.is-locked { overflow: hidden; }
   .hero__foot .wrap { padding-block: 16px 22px; }
 
   /* --- Menus déroulants : sélecteur natif du téléphone --- */
-  .cselect > select { inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: auto; z-index: 2; font-size: 16px; cursor: pointer; }
-  .cselect__list { display: none; }
-  .search .cselect { position: static; }
 
   /* --- Archivio : résumé de la recherche, résultats dès le premier écran --- */
   .page-top:has(.search-summary) { padding-block: 18px 20px; }
@@ -985,7 +960,7 @@ body.is-locked { overflow: hidden; }
 .field.is-invalid input, .field.is-invalid .cselect__btn { border-color: #b3261e; box-shadow: 0 0 0 3px rgba(179, 38, 30, .12); }
 .field__error, .consent__error { display: block; font-size: 14px; font-weight: 600; color: #b3261e; }
 .consent label.is-invalid { color: #b3261e; }
-body.is-locked .mockup-badge, body.is-locked .to-top { display: none; }
+body.is-locked .to-top { display: none; }
 
 /* ==========================================================
    Téléphone — lot 2 : pages plus courtes
@@ -1045,7 +1020,6 @@ body.is-locked .mockup-badge, body.is-locked .to-top { display: none; }
   .record-bar button[aria-pressed="true"] .icon { fill: currentColor; }
   body.has-record-bar { padding-bottom: 76px; }
   body.has-record-bar .to-top, body.has-bottom-bar .to-top { bottom: 92px; }
-  body.has-record-bar .mockup-badge, body.has-bottom-bar .mockup-badge { bottom: 84px; }
   .record-title .tools { display: none; }
 
   /* Fiche : l'essentiel d'abord, une colonne */
@@ -1116,12 +1090,9 @@ body.is-locked .mockup-badge, body.is-locked .to-top { display: none; }
   .crumbs { align-items: center; row-gap: 0; }
   .crumbs a { padding-block: 10px; }
 
-  /* Badge « Maquette » : en bas de page, ne recouvre plus le contenu */
   body { position: relative; }
-  .mockup-badge, body.has-record-bar .mockup-badge, body.has-bottom-bar .mockup-badge { position: absolute; top: auto; bottom: 14px; left: 14px; right: auto; z-index: 40; padding: 4px 10px; font-size: 12px; }
   .footer-bottom .wrap { padding-bottom: 56px; }
   body.has-record-bar .footer-bottom .wrap { padding-bottom: 56px; }
-  .mockup-badge::before { width: 6px; height: 6px; }
 
   /* Sous-menu de page : un seul bouton « In questa pagina » qui déplie la liste */
   .subnav .wrap::before, .subnav .wrap::after { display: none !important; }
@@ -1149,10 +1120,8 @@ body.is-locked .mockup-badge, body.is-locked .to-top { display: none; }
 /* ==========================================================
    Accueil — retours du 11/12
    ========================================================== */
-/* Badge « Maquette » : en bas de page sur ordinateur aussi, plus jamais sur la recherche */
 @media (min-width: 861px) {
   body { position: relative; }
-  .mockup-badge, body.has-record-bar .mockup-badge, body.has-bottom-bar .mockup-badge { position: absolute; top: auto; bottom: 18px; left: 24px; right: auto; z-index: 40; padding: 5px 12px; font-size: 12.5px; box-shadow: none; }
   .footer-bottom .wrap { padding-bottom: 64px; }
 }
 /* Hero : la recherche reste visible sans défiler, même sur un écran de 768 px */
@@ -1215,7 +1184,7 @@ body.is-locked .mockup-badge, body.is-locked .to-top { display: none; }
 /* ---------- En-tête et pied de page simplifiés (lot 2) ---------- */
 .brand__name span { line-height: 1.4; letter-spacing: .12em; }
 .lang-direct__code { display: none; }
-@media (min-width: 861px) {
+@media (min-width: 1101px) {
   .bar .nav { order: 2; margin-left: auto; }
   .bar .lang-direct { order: 3; display: inline-flex; align-items: center; gap: 9px; height: 32px; margin-left: -8px; padding-left: 22px; border-left: 1px solid rgba(255, 255, 255, .16); color: var(--on-dark-soft); font-size: 14.5px; font-weight: 600; transition: color .2s; }
   .bar .lang-direct:hover { color: #fff; }
@@ -1344,7 +1313,7 @@ body .subnav { top: var(--header-h); }
    Le bouton montre la langue de la page ; la liste permet d'en choisir une autre
    (prête pour l'ajout d'autres langues, chacune écrite dans sa propre langue). */
 .bar .lang-switch { margin: 0; }
-@media (min-width: 861px) {
+@media (min-width: 1101px) {
   .bar .lang-switch { order: 3; margin-left: -8px; padding-left: 22px; border-left: 1px solid rgba(255, 255, 255, .16); }
   .bar .lang-switch__btn { height: 32px; gap: 8px; padding: 0 4px; border: 0; border-radius: 6px; background: none; color: var(--on-dark-soft); font-size: 14.5px; font-weight: 600; }
   .bar .lang-switch__btn:hover, .bar .lang-switch.is-open .lang-switch__btn { background: none; border: 0; color: #fff; }
@@ -1354,8 +1323,8 @@ body .subnav { top: var(--header-h); }
   .bar .lang-switch__btn .icon { width: 14px; height: 14px; }
   .bar .lang-switch__menu { top: calc(100% + 18px); right: -8px; }
 }
-@media (max-width: 860px) {
-  .bar .lang-switch { display: block; margin-left: auto; margin-right: 10px; }
+@media (max-width: 1100px) {
+  .bar .lang-switch { display: block; margin-left: auto; }
   .bar .lang-switch__btn { height: 46px; padding: 0 10px 0 12px; border: 1px solid rgba(255, 255, 255, .3); border-radius: 8px; color: #fff; }
 }
 
@@ -1366,6 +1335,7 @@ body .subnav { top: var(--header-h); }
 .copy-btn:focus-visible { outline: 2px solid var(--ochre); outline-offset: 2px; }
 .copy-btn .icon { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .copy-btn.is-done { color: #1f7a4d; }
+.copy-btn__tip, .contact-list li.has-copy .copy-btn__tip { color: #fff; opacity: 1; }
 .copy-btn__tip { position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); padding: 4px 9px; border-radius: 6px; background: var(--ink); color: #fff; font-size: 12.5px; font-weight: 600; white-space: nowrap; pointer-events: none; }
 .addr-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; margin-top: 14px; }
 .addr-actions .m-dir { margin-top: 0; }
@@ -1387,8 +1357,6 @@ body .subnav { top: var(--header-h); }
 .footer-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .footer-col a { color: #e6edf2; font-size: 14.5px; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 5px; transition: text-decoration-color .2s, color .2s; }
 .footer-col a:hover { color: #fff; text-decoration-color: var(--ochre-light); }
-.footer-social a { display: inline-flex; align-items: center; gap: 10px; }
-.footer-social .icon { color: var(--on-dark-soft); }
 .footer-bottom a { color: inherit; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(255, 255, 255, .3); }
 .footer-bottom a:hover { color: #fff; }
 .tbd { display: inline-block; padding: 0 6px; border: 1px dashed currentColor; border-radius: 4px; font-style: italic; line-height: 1.5; opacity: .9; }
@@ -1407,8 +1375,6 @@ body .subnav { top: var(--header-h); }
 
 /* Logos officiels Facebook et YouTube (couleurs de marque) dans le pied de page */
 .icon--brand { width: 20px; height: 20px; stroke: none; }
-.footer-social .icon--brand { color: inherit; }
-.footer-social .icon--sm { width: 20px; height: 20px; padding: 2px; }
 
 /* En-têtes de section : le texte d'introduction passe sous le titre (au lieu de flotter à droite) */
 .section-head { grid-template-columns: minmax(0, 1fr) auto; row-gap: 22px; }
@@ -1428,40 +1394,190 @@ body .subnav { top: var(--header-h); }
 }
 .search input:autofill { background: transparent; }
 
-/* Pied de page : un seul bandeau. Adresse, horaires et contacts sont sur la page Contact. */
-.footer-pro { padding-block: 24px 18px; }
-.footer-pro__main { display: flex; align-items: center; gap: 16px 32px; padding-bottom: 18px; border-bottom: 1px solid rgba(255, 255, 255, .1); }
-.footer-pro .brand { flex-shrink: 0; margin: 0; }
-.footer-pro .brand__name > span { display: none; } /* nom complet repris dans la ligne du bas */
-.footer-pro__more { display: inline-flex; align-items: center; gap: 8px; padding-left: 32px; border-left: 1px solid rgba(255, 255, 255, .14); color: #e6edf2; font-size: 15px; font-weight: 600; white-space: nowrap; }
-.footer-pro__more .icon { width: 16px; height: 16px; color: var(--ochre-light); transition: transform .2s; }
-.footer-pro__more:hover { color: #fff; }
-.footer-pro__more:hover .icon { transform: translateX(3px); }
-.footer-pro__social { margin-left: auto; }
-.footer-pro .footer-social { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px 22px; }
-.footer-pro .footer-social a { display: inline-flex; align-items: center; gap: 8px; color: #e6edf2; font-size: 14px; }
-.footer-pro .footer-social a:hover { color: #fff; }
-.footer-pro__meta { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px 40px; padding-top: 14px; }
-.footer-legal { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 20px; }
-.footer-legal a { color: #a9bccb; font-size: 13px; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: text-decoration-color .2s, color .2s; }
-.footer-legal a:hover { color: #fff; text-decoration-color: var(--ochre-light); }
-.footer-pro__note { margin: 0; font-size: 12.5px; line-height: 1.6; color: #8ea3b3; }
-.footer-pro__note span { display: block; }
-@media (min-width: 1181px) { .footer-pro__note { text-align: right; } }
-@media (max-width: 1180px) { .footer-pro__meta { flex-direction: column; } }
-@media (max-width: 860px) {
-  .footer-pro { padding-block: 18px 70px; } /* bas réservé à l'étiquette « Maquette » */
-  .footer-pro .brand { display: none; } /* le logo est déjà dans la barre du haut */
-  .footer-pro__main { flex-direction: column; align-items: flex-start; gap: 6px; padding-bottom: 14px; }
-  .footer-pro__more { padding-left: 0; border-left: 0; min-height: 44px; }
-  .footer-pro__social { margin-left: -9px; } /* icônes alignées sur le texte */
-  .footer-pro .footer-social { gap: 4px; }
-  .footer-pro .footer-social a { justify-content: center; min-width: 44px; min-height: 44px; }
-  .footer-pro .footer-social li:last-child a { padding-inline: 8px; }
-  .footer-social__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .footer-pro .footer-social .icon--brand { width: 26px; height: 26px; }
-  .footer-pro__meta { gap: 10px; padding-top: 12px; }
-  .footer-legal { gap: 0 16px; }
-  .footer-legal a { display: inline-flex; align-items: center; min-height: 34px; font-size: 13.5px; }
-  .footer-pro__note { font-size: 12px; }
+/* Pied de page sans bandeau : un filet et une ligne (liens légaux, copyright, mention « Maquette ») posés sur la fin de la page.
+   --mist : la page finit sur le gris clair. --photo : la page finit sur une photo (accueil), la ligne est posée dessus.
+   Adresse, téléphone, e-mail et réseaux sont sur la page Contact. */
+.site-footer { background: #fff; box-shadow: 0 2px 0 #fff; } /* l'ombre couvre le demi-pixel sombre du bas de page */
+.site-footer--mist { background: var(--mist); box-shadow: 0 2px 0 var(--mist); }
+.footer-pro { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 28px; padding-block: 22px 26px; border-top: 1px solid #d5dee5; }
+.footer-pro__bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 28px; }
+.footer-legal { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.footer-legal a { color: #3d5265; font-size: 14px; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: text-decoration-color .2s, color .2s; }
+.footer-legal a:hover { color: var(--ink); text-decoration-color: var(--ochre); }
+.footer-pro__note { margin: 0; font-size: 13.5px; line-height: 1.6; color: #586c7e; white-space: nowrap; }
+.footer-pro__maquette { grid-column: 2; grid-row: 1; display: flex; align-items: center; gap: 8px; width: fit-content; margin: 0; padding: 4px 13px; border: 1px solid #c4d0da; border-radius: 99px; font-size: 13px; line-height: 1.5; font-weight: 500; color: #3d5265; }
+.footer-pro__maquette::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--ochre); }
+/* Sur la photo : --pied est la hauteur de la ligne, mesurée par menu.js (valeurs ci-dessous sans JavaScript) */
+:root { --pied: 80px; }
+.site-footer--photo { position: relative; z-index: 3; margin-top: calc(-1 * var(--pied)); box-shadow: none; background: linear-gradient(rgba(8, 23, 34, 0), rgba(8, 23, 34, .7) var(--pied), var(--ink) var(--pied)); }
+.site-footer--photo .footer-pro { border-color: rgba(255, 255, 255, .22); }
+.site-footer--photo .footer-legal a { color: #e3ebf1; }
+.site-footer--photo .footer-legal a:hover { color: #fff; text-decoration-color: var(--ochre-light); }
+.site-footer--photo .footer-pro__note { color: #c3d0da; }
+.site-footer--photo .footer-pro__maquette { color: #dbe5ec; border-color: rgba(255, 255, 255, .28); }
+.site-footer--photo .footer-pro__maquette::before { background: var(--ochre-light); }
+/* Petit ordinateur, tablette et téléphone : une ligne de liens, puis © et mention à la suite */
+@media (max-width: 1359px) {
+  :root { --pied: 108px; }
+  .footer-pro { display: flex; flex-wrap: wrap; gap: 4px 18px; padding-block: 12px 18px; }
+  .footer-pro__bar { display: contents; }
+  .footer-pro nav { flex: 0 0 100%; }
+  .footer-legal { gap: 0 8px; margin: 0 -8px; }
+  .footer-legal a { display: inline-flex; align-items: center; min-height: 40px; padding-inline: 8px; }
+  .footer-pro__note { order: 1; font-size: 13px; }
+  .footer-pro__maquette { order: 2; padding: 0; border: 0; }
+}
+@media (min-width: 1360px) and (pointer: coarse) {
+  .footer-legal { gap: 0 12px; margin: 0 -8px; }
+  .footer-legal a { display: inline-flex; align-items: center; min-height: 40px; padding-inline: 8px; }
+}
+@media (max-width: 860px) { .footer-legal a { font-size: 13.5px; } }
+@media (max-width: 599px) {
+  :root { --pied: 138px; }
+  .footer-pro { gap: 0 16px; padding-block: 8px 16px; }
+  .footer-legal { gap: 0 2px; }
+  .footer-legal a { min-height: 34px; }
+  .footer-pro__note, .footer-pro__maquette { font-size: 12.5px; line-height: 22px; }
+}
+
+/* ==========================================================
+   En-tête, menu et éléments communs — téléphone et tablette (jusqu'à 1100 px)
+   Téléphone : jusqu'à 599 px. Tablette : de 600 à 1100 px.
+   ========================================================== */
+@media (max-width: 1100px) {
+  .menu-btn { display: inline-flex; }
+  .nav { position: fixed; inset: var(--header-h) 0 auto; flex-direction: column; align-items: stretch; gap: 2px; padding: 16px var(--gutter) 28px; background: var(--ink); border-top: 1px solid rgba(255, 255, 255, .1); transform: translateY(-8px); opacity: 0; visibility: hidden; transition: opacity .25s, transform .25s var(--ease), visibility .25s; }
+  .nav.is-open { opacity: 1; transform: none; visibility: visible; }
+  .nav > a:not(.btn) { font-size: 19px; padding: 14px 4px; border-bottom: 1px solid rgba(255, 255, 255, .08); border-radius: 0; }
+  .nav > a[aria-current="page"]::after { display: none; }
+  .nav .btn { margin: 18px 0 0; }
+  .brand svg { width: 36px; height: 48px; }
+  .nav { max-height: calc(100dvh - var(--header-h)); overflow-y: auto; overscroll-behavior: contain; padding-bottom: 32px; }
+  .nav > a.nav__search { display: flex; border-bottom: 0; align-items: center; gap: 12px; min-height: 52px; margin: 4px 0 10px; padding: 0 16px; border-radius: 6px; background: #fff; color: var(--ink); font-size: 17px; font-weight: 600; }
+  .nav > a.nav__search::before { content: none; }
+  .nav__search .icon { color: var(--navy); }
+  .nav__extra { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .1); }
+  .nav__extra a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 16px; color: var(--on-dark); }
+  .nav__extra .icon { width: 18px; height: 18px; }
+  .site-header .scrim { top: var(--header-h); }
+  .menu-btn { width: 48px; height: 48px; }
+  .cselect > select { inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: auto; z-index: 2; font-size: 16px; cursor: pointer; }
+  .cselect__list { display: none; }
+  .search .cselect { position: static; }
+  .nav > a:not(.btn)::before { display: none; }
+  .nav > a[aria-current="page"] { color: var(--ochre-light); }
+  .nav > a:not(.btn), .nav > a.nav__search { touch-action: manipulation; }
+  .nav .btn--primary { min-height: 50px; justify-content: center; font-size: 16px; }
+  .bar .wrap { gap: 12px; }
+  .menu-btn, .bar .lang-switch, .bar .brand { flex: none; }
+  .bar .lang-switch__btn { height: 48px; }
+
+  /* Zones à toucher : 44 px minimum */
+  .crumbs a { display: inline-block; padding: 11px 6px; margin-inline: -6px; }
+  a.link { min-height: 44px; }
+  p a.link, .prose a.link { min-height: 0; }
+}
+@media (max-width: 599px) {
+  .brand__name span { display: none; }
+  .section { padding-block: 56px; }
+}
+@media (max-width: 359px) {
+  .bar .wrap { gap: 8px; }
+  .brand { gap: 8px; }
+  .brand__name strong { font-size: 21px; letter-spacing: .1em; }
+  .bar .lang-switch__btn { padding: 0 8px; gap: 6px; }
+}
+/* Tablette, et téléphone tourné : nom complet, menu sur deux colonnes */
+@media (min-width: 600px) and (max-width: 1100px) {
+  .brand { gap: 12px; }
+  .brand__name strong { font-size: 19px; }
+  .brand__name span { margin-top: 3px; font-size: 12px; letter-spacing: .05em; line-height: 1.2; }
+  .section { padding-block: 72px; }
+  .nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; padding-block: 20px 32px; }
+  .nav > .nav__search, .nav > .btn, .nav > .nav__extra { grid-column: 1 / -1; }
+  .nav > a:not(.btn):not(.nav__search) { padding: 15px 4px; }
+}
+@media (max-width: 1100px) and (max-height: 480px) {
+  .nav { padding-block: 10px 16px; }
+  .nav > a.nav__search { min-height: 46px; margin: 0 0 4px; }
+  .nav > a:not(.btn):not(.nav__search) { padding-block: 9px; font-size: 17px; }
+  .nav .btn { margin-top: 12px; }
+}
+/* Grande tablette tournée et petit portable : le menu complet tient sur une ligne */
+.nav > a, .bar .lang-switch__btn { white-space: nowrap; }
+.bar .brand { flex: none; }
+@media (min-width: 1361px) and (max-width: 1599px) { .bar .wrap { gap: 20px; } .bar .nav { gap: 2px; } .bar .nav > a:not(.btn) { padding-inline: 11px; } }
+@media (min-width: 1101px) and (max-width: 1160px) { .bar .nav { gap: 0; } }
+@media (min-width: 1101px) and (max-width: 1360px) {
+  .bar .wrap { gap: 20px; }
+  .bar .brand__name > span { display: none; }
+  .bar .lang-switch__name { display: none; }
+  .bar .lang-switch__code { display: inline; }
+  .bar .nav > a:not(.btn) { padding-inline: 12px; }
+  .bar .lang-switch { margin-left: 0; padding-left: 16px; }
+  .bar .lang-switch__btn { min-height: 44px; padding-inline: 8px; }
+}
+@media (max-width: 1100px) {
+  .crumbs { align-items: center; row-gap: 0; }
+}
+/* Grande tablette tournée, utilisée au doigt : mêmes zones à toucher que sur les autres tablettes */
+@media (min-width: 1101px) and (pointer: coarse) {
+  .nav .btn--primary { min-height: 44px; }
+  .nav > a:not(.btn) { padding-block: 12px; }
+  .crumbs { align-items: center; row-gap: 0; }
+  .crumbs a { display: inline-block; padding: 11px 6px; margin-inline: -6px; }
+  main a.link { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; }
+  main p a.link { display: inline; min-height: 0; padding-block: 11px; }
+}
+
+/* Sommaire de page (Le Centre, Histoires) */
+@media (min-width: 600px) and (max-width: 1100px) {
+  /* Tous les liens visibles d'un coup, sans menu à déplier */
+  .page .subnav__toggle { display: none; }
+  .page .subnav .wrap ul { display: flex; flex-direction: row; gap: 4px; margin-inline: -12px; padding: 0; overflow-x: auto; }
+  .page .subnav .wrap li a { display: flex; align-items: center; min-height: 50px; padding: 12px; border-bottom: 2px solid transparent; font-size: 16px; }
+  .page .subnav .wrap li a.is-active { border-color: var(--ochre); }
+  .page .subnav .wrap li:has(> .subnav__page) { margin-left: auto; }
+}
+@media (max-width: 599px) {
+  /* Il s'ouvre par-dessus la page, sans la pousser */
+  .page .subnav .wrap ul { position: absolute; top: 100%; left: calc(-1 * var(--gutter)); right: calc(-1 * var(--gutter)); padding: 0 var(--gutter) 6px; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 16px 24px rgba(11, 31, 46, .12); }
+  .page .subnav .wrap li a { min-height: 50px; padding-inline: 0; }
+}
+@media (max-width: 1100px) and (max-height: 480px) {
+  /* Téléphone tourné : il défile avec la page */
+  .page .subnav { position: relative; top: auto; }
+}
+
+/* Liens vers une section : le titre arrive sous l'en-tête, sans reste de la section d'avant */
+@media (max-width: 1100px) {
+  html:root { scroll-padding-top: var(--header-h); }
+  html:root:has(.subnav) { scroll-padding-top: calc(var(--header-h) + 52px); }
+  main [id]:not(section) { scroll-margin-top: 24px; }
+  .copy-btn:not(.copy-btn--text) .copy-btn__tip { left: auto; right: 0; transform: none; }
+}
+@media (max-width: 1100px) and (max-height: 480px) {
+  html:root:has(.subnav) { scroll-padding-top: var(--header-h); }
+}
+
+/* Bandeau du haut : 62 px partout, en haut de page comme en descendant.
+   Le nom complet est à côté de « CISEI », sur deux lignes. */
+.bar .brand { gap: 12px; }
+.bar .brand svg { width: 36px; height: 48px; }
+.bar .brand__name { flex-direction: row; align-items: center; }
+.bar .brand__name strong { font-size: 24px; letter-spacing: .12em; }
+.bar .brand__name > span { margin: 0 0 0 12px; padding-left: 15px; border-left: 1px solid rgba(255, 255, 255, .24); font-size: 12.5px; letter-spacing: .05em; line-height: 1.3; }
+.bar .nav .btn--primary { min-height: 36px; padding-inline: 16px; }
+@media (min-width: 1101px) and (pointer: coarse) { .bar .nav .btn--primary { min-height: 44px; } }
+@media (max-width: 1100px) {
+  .bar .lang-switch__btn, .bar .menu-btn { height: 44px; }
+  .bar .nav .btn--primary { min-height: 50px; }
+}
+@media (max-width: 599px) { .bar .brand { gap: 9px; } .bar .brand__name strong { font-size: 22px; letter-spacing: .1em; } }
+/* Anglais, espagnol, portugais : la région (« United States »…) n'est écrite que dans le menu des langues, et les liens sont un peu plus serrés, pour que tout tienne */
+.bar .lang-switch__region { display: none; }
+@media (min-width: 1361px) {
+  :is(:lang(en), :lang(es), :lang(pt)) .bar .wrap { gap: 20px; }
+  :is(:lang(en), :lang(es), :lang(pt)) .bar .nav { gap: 2px; }
+  :is(:lang(en), :lang(es), :lang(pt)) .bar .nav > a:not(.btn) { padding-inline: 11px; }
 }

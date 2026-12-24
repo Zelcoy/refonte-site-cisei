@@ -2,7 +2,7 @@
    Au chargement, on interroge api/stato.php :
    - s'il répond {ok:true}, l'API est là : mode réel (recherche et fiches lues dans la banca dati) ;
    - sinon (site statique, lien en ligne) : mode démo, la page statique reste telle quelle
-     (quatre fiches réelles d'exemple, et la fiche BRA 516416).
+     (quatre fiches réelles d'exemple, et la fiche BRA 516278).
    Les données sont toujours écrites avec textContent, jamais avec innerHTML.
    À charger après menu.js (le menu déroulant « Destinazione » est construit par menu.js).
    menu.js intercepte tous les formulaires et suit `action` sans paramètres : le formulaire de recherche
@@ -33,7 +33,8 @@
     page: (p, n) => `Page ${p} sur ${n}`,
     range: (a, b, n) => `Noms ${a} à ${b} sur ${n}`,
     pages: 'Pages des résultats',
-    only: (t) => `Rechercher seulement « ${t} »`,
+    edit: 'Modifier',
+    only: (t) => `Rechercher seulement « ${t} »`,
     newSearch: 'Nouvelle recherche',
     open: (t) => `Fiche de ${t}`,
     q: (t) => `« ${t} »`,
@@ -61,6 +62,7 @@
     page: (p, n) => `Page ${p} of ${n}`,
     range: (a, b, n) => `Names ${a}–${b} of ${n}`,
     pages: 'Results pages',
+    edit: 'Edit',
     only: (t) => `Search only “${t}”`,
     newSearch: 'New search',
     open: (t) => `Record for ${t}`,
@@ -89,6 +91,7 @@
     page: (p, n) => `Página ${p} de ${n}`,
     range: (a, b, n) => `Nombres ${a}-${b} de ${n}`,
     pages: 'Páginas de resultados',
+    edit: 'Modificar',
     only: (t) => `Buscar solo «${t}»`,
     newSearch: 'Nueva búsqueda',
     open: (t) => `Ficha de ${t}`,
@@ -117,6 +120,7 @@
     page: (p, n) => `Página ${p} de ${n}`,
     range: (a, b, n) => `Nomes ${a}-${b} de ${n}`,
     pages: 'Páginas de resultados',
+    edit: 'Editar',
     only: (t) => `Pesquisar apenas “${t}”`,
     newSearch: 'Nova pesquisa',
     open: (t) => `Ficha de ${t}`,
@@ -145,6 +149,7 @@
     page: (p, n) => `Pagina ${p} di ${n}`,
     range: (a, b, n) => `Nominativi ${a}–${b} di ${n}`,
     pages: 'Pagine dei risultati',
+    edit: 'Modifica',
     only: (t) => `Cerca solo «${t}»`,
     newSearch: 'Nuova ricerca',
     open: (t) => `Scheda di ${t}`,
@@ -205,6 +210,7 @@
       return data;
     } finally { clearTimeout(timer); }
   };
+  const mqTouch = matchMedia('(max-width: 1100px), (pointer: coarse)'); // téléphone et tablette
   const apiReady = getJSON(API + 'stato.php', 6000).then((d) => d.ok === true).catch(() => false);
 
   // Le sélecteur de langue garde la recherche ou la fiche en cours
@@ -245,6 +251,66 @@
     const tbody = res.querySelector('.esito tbody');
     const pager = res.querySelector('.pager');
     const baseTitle = document.title;
+    const pageTop = form && form.closest('.page-top');
+    const exampleTitle = titleEl.textContent;
+    titleEl.tabIndex = -1;
+
+    // Téléphone : après une recherche, le formulaire se replie en une ligne (nom, destination, « Modifica »)
+    // pour que les résultats soient visibles tout de suite. L'affichage est réglé dans m-ricerca.css.
+    const recap = el('button', 'recap');
+    recap.type = 'button';
+    const recapWho = el('strong');
+    const recapDest = el('small');
+    const recapText = el('span', 'recap__text');
+    recapText.append(recapWho, recapDest);
+    recap.append(recapText, el('span', 'recap__edit', T.edit));
+    if (form) {
+      form.before(recap);
+      form.addEventListener('focusin', () => pageTop.classList.remove('is-recap'));
+    }
+    const openForm = () => {
+      if (pageTop) pageTop.classList.remove('is-recap');
+      inCog.focus();
+    };
+    recap.addEventListener('click', openForm);
+    const closeForm = (q) => {
+      if (!form) return;
+      recapWho.textContent = who(q);
+      const lab = form.querySelector('label[id], label[for="r-dest"]');
+      recapDest.textContent = [lab && lab.textContent, sel && sel.options[sel.selectedIndex].textContent].filter(Boolean).join(lg === 'fr' ? ' : ' : ': ');
+      if (mqTouch.matches && form.contains(document.activeElement)) document.activeElement.blur(); // referme le clavier
+      if (!form.contains(document.activeElement)) pageTop.classList.add('is-recap');
+    };
+
+    // Tableau affiché en grille ou en blocs sur petit écran : on redit les rôles aux lecteurs d'écran
+    const setRoles = () => {
+      const tb = table.querySelector('table');
+      tb.setAttribute('role', 'table');
+      tb.querySelectorAll('thead, tbody').forEach((n) => n.setAttribute('role', 'rowgroup'));
+      tb.querySelectorAll('tr').forEach((n) => n.setAttribute('role', 'row'));
+      tb.querySelectorAll('th').forEach((n) => n.setAttribute('role', 'columnheader'));
+      tb.querySelectorAll('td').forEach((n) => n.setAttribute('role', 'cell'));
+    };
+    setRoles();
+
+    // Retour depuis une fiche : on retrouve la ligne qu'on avait ouverte
+    const nav0 = performance.getEntriesByType('navigation')[0];
+    let returning = /\/scheda\.html/.test(document.referrer) || !!(nav0 && nav0.type === 'back_forward');
+    tbody.addEventListener('click', (e) => {
+      const a = e.target.closest('a');
+      if (a) try { sessionStorage.setItem('cisei-voce', a.getAttribute('href')); } catch (err) { /* stockage indisponible */ }
+    });
+    const findLast = () => {
+      if (!returning) return;
+      returning = false;
+      let href = null;
+      try { href = sessionStorage.getItem('cisei-voce'); } catch (err) { /* stockage indisponible */ }
+      const a = href && [...tbody.querySelectorAll('a')].find((n) => n.getAttribute('href') === href);
+      if (!a) return;
+      const tr = a.closest('tr');
+      tr.classList.add('is-last');
+      requestAnimationFrame(() => tr.scrollIntoView({ behavior: 'instant', block: 'center' }));
+    };
 
     const readURL = () => {
       const p = new URLSearchParams(location.search);
@@ -286,6 +352,13 @@
       const on = q.cognome.length >= 2;
       if (intro) intro.hidden = on;
       res.hidden = !on;
+      if (on) {
+        titleEl.textContent = exampleTitle;
+        table.hidden = false;
+        countEl.hidden = false;
+        setStatus('');
+        closeForm(q);
+      }
       if (on && live) live.textContent = countEl ? countEl.textContent : '';
     };
 
@@ -308,10 +381,42 @@
           if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
           e.preventDefault();
           go({ ...q, pagina: p }, true);
-          res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          toResults();
         });
       } else a.setAttribute('aria-disabled', 'true');
       return a;
+    };
+
+    const setTitle = (q) => {
+      titleEl.textContent = T.q(who(q));
+      if (q.dest !== 'tutti' && T.dest[q.dest]) {
+        const s = el('span', 'res-q');
+        s.append(' · ', el('span', 'nw', T.dest[q.dest]));
+        titleEl.append(s);
+      }
+    };
+
+    // Avant la première réponse : le nom cherché et « Recherche en cours… », jamais les fiches d'exemple
+    const waiting = (q) => {
+      if (intro) intro.hidden = true;
+      res.hidden = false;
+      setTitle(q);
+      table.hidden = true;
+      pager.hidden = true;
+      countEl.hidden = true;
+      res.querySelector('.empty')?.remove();
+      setStatus(T.loading);
+      closeForm(q);
+    };
+
+    // Début des résultats en haut de l'écran, et le lecteur d'écran sur leur titre
+    const toResults = () => {
+      titleEl.focus({ preventScroll: true });
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const behavior = calm ? 'instant' : 'smooth';
+      if (!mqTouch.matches) { res.scrollIntoView({ behavior, block: 'start' }); return; }
+      const bar = document.querySelector('.site-header');
+      window.scrollTo({ top: res.getBoundingClientRect().top + scrollY - (bar ? bar.offsetHeight : 0) - 20, behavior });
     };
 
     const render = (q, d) => {
@@ -323,12 +428,7 @@
 
       if (demoTag) demoTag.remove();
       head.querySelector('.label').textContent = T.esito;
-      titleEl.textContent = T.q(who(q));
-      if (q.dest !== 'tutti' && T.dest[q.dest]) {
-        const s = el('span', 'res-q');
-        s.append(' · ', el('span', 'nw', T.dest[q.dest]));
-        titleEl.append(s);
-      }
+      setTitle(q);
       const sentence = total === 0 ? T.none : total === 1 ? T.one : T.many(fmt(total));
       countEl.textContent = sentence;
       if (live) live.textContent = sentence;
@@ -349,7 +449,7 @@
         }
         const again = el('a', 'link', T.newSearch);
         again.href = '#r-cognome';
-        again.addEventListener('click', (e) => { e.preventDefault(); inCog.focus(); inCog.select(); });
+        again.addEventListener('click', (e) => { e.preventDefault(); openForm(); inCog.select(); });
         links.append(again);
         box.append(el('p', null, T.none), links);
         countEl.hidden = true;
@@ -385,6 +485,7 @@
         frag.append(tr);
       });
       tbody.replaceChildren(frag);
+      setRoles();
       table.hidden = false;
 
       // Pagination : 15 par page, « Precedenti / Successivi » comme l'original
@@ -408,15 +509,19 @@
       if (q.cognome.length < 2) {
         res.hidden = true;
         if (intro) intro.hidden = false;
+        if (pageTop) pageTop.classList.remove('is-recap');
         document.title = baseTitle;
         return;
       }
-      if (intro) intro.hidden = true;
-      res.hidden = false;
+      res.querySelector('.res-retry')?.remove();
       res.setAttribute('aria-busy', 'true');
       res.classList.toggle('is-loading', shown);
-      if (!shown) { table.hidden = true; pager.hidden = true; countEl.hidden = true; res.querySelector('.empty')?.remove(); }
-      setStatus(T.loading);
+      if (shown) {
+        if (intro) intro.hidden = true;
+        res.hidden = false;
+        setStatus(T.loading);
+        closeForm(q);
+      } else waiting(q);
       try {
         const d = await getJSON(API + 'recherche.php?' + new URLSearchParams({
           cognome: q.cognome, nome: q.nome, dest: q.dest, pagina: String(q.pagina), lang: LANG,
@@ -426,21 +531,29 @@
         setStatus('');
         render(q, d);
         shown = true;
+        findLast();
       } catch (err) {
         if (mine !== token) return;
         if (demoTag) demoTag.remove();
         head.querySelector('.label').textContent = T.esito;
-        titleEl.textContent = T.q(who(q));
+        setTitle(q);
+        shown = false;
         countEl.hidden = true;
         table.hidden = true;
         pager.hidden = true;
         res.querySelector('.empty')?.remove();
         setStatus(err && err.message && !/^(HTTP|json|Failed|NetworkError|Load failed|The )/i.test(err.message) && err.name !== 'AbortError' ? err.message : T.error, true);
+        // relancer la même recherche : bouton au libellé du formulaire (« Cerca »)
+        const again = el('button', 'btn btn--primary res-retry', form ? form.querySelector('[type="submit"]').textContent.trim() : T.newSearch);
+        again.type = 'button';
+        again.addEventListener('click', () => search(q));
+        status.after(again);
       } finally {
         if (mine === token) { res.removeAttribute('aria-busy'); res.classList.remove('is-loading'); }
       }
     };
 
+    if (q0.cognome.length >= 2) waiting(q0);
     apiReady.then((ok) => {
       if (!ok) { demo(q0); return; }
       res.classList.add('is-live');
@@ -451,6 +564,10 @@
           e.stopImmediatePropagation();
           const q = { cognome: str(inCog.value), nome: str(inNome && inNome.value), dest: normDest(sel && sel.value), pagina: 1 };
           go(q, true);
+          if (q.cognome.length >= 2 && mqTouch.matches) {
+            titleEl.focus({ preventScroll: true });
+            window.scrollTo({ top: 0, behavior: 'instant' });
+          }
         }, true);
       }
       window.addEventListener('popstate', () => { const q = readURL(); fillForm(q); syncLang(); search(q); });
@@ -492,6 +609,13 @@
       if (!q) return;
       back.href = 'ricerca.html' + (st && st.back ? st.back : '?' + new URLSearchParams({ cognome: q }));
       back.lastChild.textContent = T.back(q);
+      // le même retour au pied de la fiche (téléphone et tablette, voir m-ricerca.css)
+      const foot = document.querySelector('.record-next .wrap');
+      if (!foot) return;
+      let b = foot.querySelector('.record-next__back');
+      if (!b) { b = el('a', 'record-next__back'); foot.prepend(b); }
+      b.href = back.href;
+      b.replaceChildren(icon('i-back', 'icon icon--sm'), T.back(q).trim());
     };
     markEmpty();
     setBack('');
@@ -583,19 +707,22 @@
       setBack(cognome);
     };
 
+    // le titre aussi est masqué : c'est encore celui de la fiche d'exemple
+    const top = document.querySelector('.record-top');
+    const setLoading = (on) => [record, top].forEach((n) => n && n.classList.toggle('is-loading', on));
     if (asked && !isStatic) {
       // une autre fiche que l'exemple : on la masque le temps de savoir si l'API répond
-      record.classList.add('is-loading');
+      setLoading(true);
       setStatus(T.ficheLoading);
     }
     apiReady.then(async (ok) => {
-      if (!asked) { record.classList.remove('is-loading'); setStatus(''); return; }
+      if (!asked) { setLoading(false); setStatus(''); return; }
       if (!ok) {
-        record.classList.remove('is-loading');
+        setLoading(false);
         setStatus(isStatic ? '' : T.ficheDemo);
         return;
       }
-      record.classList.add('is-loading');
+      setLoading(true);
       record.setAttribute('aria-busy', 'true');
       setStatus(T.ficheLoading);
       try {
@@ -611,9 +738,16 @@
         main.replaceChildren(...[status].filter(Boolean));
         const cite = document.querySelector('.aside .cite');
         if (cite) cite.remove();
-        setStatus(err && err.message && !/^(HTTP|json|Failed|NetworkError|Load failed|The )/i.test(err.message) && err.name !== 'AbortError' ? err.message : T.ficheError, true);
+        const msg = err && err.message && !/^(HTTP|json|Failed|NetworkError|Load failed|The )/i.test(err.message) && err.name !== 'AbortError' ? err.message : '';
+        setStatus(msg, true); // sans détail, le titre suffit
+        record.hidden = !msg;
+        // pas de recherche en mémoire : le retour ne doit pas mener à la fiche d'exemple
+        let kept = null;
+        try { kept = sessionStorage.getItem('cisei-res'); } catch (e) { /* stockage indisponible */ }
+        const back = document.querySelector('.record-top .crumbs a');
+        if (!kept && back) { back.href = 'ricerca.html'; back.lastChild.textContent = ' ' + T.newSearch; }
       } finally {
-        record.classList.remove('is-loading');
+        setLoading(false);
         record.removeAttribute('aria-busy');
       }
     });

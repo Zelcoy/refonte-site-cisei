@@ -13,7 +13,7 @@
 
 .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
 .plan { position: relative; display: flex; flex-direction: column; padding: 36px 32px; border-radius: 16px; background: #fff; border: 1px solid var(--line); transition: transform .3s var(--ease), box-shadow .3s; }
-.plan:hover { transform: translateY(-4px); box-shadow: var(--shadow-2); }
+@media (hover: hover) { .plan:hover { transform: translateY(-4px); box-shadow: var(--shadow-2); } }
 .plan--featured { background: var(--ink); color: #fff; border-color: var(--ink); }
 .plan h3 { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-text); }
 .plan--featured h3 { color: var(--ochre-light); }
@@ -73,19 +73,4 @@
 .volunteer .h2 { color: #fff; font-size: clamp(32px, 3.4vw, 46px); }
 .volunteer p { color: var(--on-dark); }
 
-@media (max-width: 1100px) {
-  .join-top .wrap, .join, .volunteer { grid-template-columns: 1fr; }
-  .join-top__text { padding-bottom: 0; }
-  .join-top__media { min-height: 360px; }
-  .plans { grid-template-columns: 1fr; }
-  .summary { position: static; }
-}
-@media (max-width: 860px) {
-  .howto > li { grid-template-columns: 44px minmax(0, 1fr); gap: 14px; padding: 26px 0 30px; }
-  .howto > li::before { font-size: 36px; line-height: 1; }
-  .howto h3 { font-size: 24px; margin-bottom: 8px; }
-  .paylist { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 18px; }
-  .paylist li { padding: 14px 16px; }
-  .howto .btn { width: 100%; justify-content: center; min-height: 52px; }
-  .volunteer .photo { min-height: 260px; }
-}
+/* Téléphone et tablette : voir m-adesione.css */

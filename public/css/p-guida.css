@@ -37,7 +37,7 @@
 .src-note a { margin-left: 4px; font-weight: 700; color: var(--navy); text-decoration: underline; text-decoration-color: rgba(14, 59, 92, .3); text-underline-offset: 3px; }
 
 /* Ressources : trois cartes sur une ligne */
-@media (min-width: 861px) { #risorse .logos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1101px) { #risorse .logos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* Bandeau d'aide */
 #aiuto { padding-top: 0; }
@@ -45,35 +45,107 @@
 #aiuto .cta-band p a { color: #fff; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; overflow-wrap: anywhere; }
 .cta-band__actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
-@media (max-width: 860px) {
-  .page-hero .guide-cta { width: 100%; justify-content: center; min-height: 50px; }
-  #modulo, #fonti, #risorse { padding-block: 44px; }
-  #aiuto { padding-block: 0 44px; }
-  #modulo .two-col { gap: 18px; }
-  #modulo .h2, #fonti .h2, #risorse .h2 { margin-top: 12px; font-size: 32px; line-height: 1.1; }
-  .guide-form div { grid-template-columns: 1fr; gap: 2px; }
-  .guide-form { margin-bottom: 24px; }
+/* ---------- Téléphone et tablette ---------- */
+@media (max-width: 1100px) {
+  .page-crumbs + #modulo { padding-top: 32px; }
+  #modulo, #fonti { padding-bottom: 72px; }
+  #fonti, #risorse { padding-top: 72px; }
+  #risorse, #aiuto { padding-bottom: 72px; }
+  #modulo .two-col { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  #modulo .two-col .h2 { margin: 0; }
+  #modulo .label, #fonti .section-head .label, #risorse .section-head .label { margin-bottom: 14px; }
+  .page .guide-form { display: block; margin: 0; }
+  .page .guide-form div, .page .guide-form div:last-child { grid-template-columns: 112px minmax(0, 1fr); gap: 14px; padding: 13px 0; }
+  .page .guide-form dt { font-size: 15.5px; }
+  .page .guide-form dd { font-size: 16px; }
   #modulo .text > .link { min-height: 44px; margin-top: 4px; }
+  #modulo p, .section-head p, .src-note, .logo-card span, .cta-band p { text-wrap: pretty; }
 
+  /* Liens dans une phrase : zone à toucher agrandie */
+  .src-note a, #modulo .text > p a, #aiuto .cta-band p a { position: relative; }
+  .src-note a::after, #modulo .text > p a::after, #aiuto .cta-band p a::after { content: ""; position: absolute; inset: -9px -4px; }
+
+  #fonti .section-head, #risorse .section-head { row-gap: 12px; margin-bottom: 28px; }
+  #fonti .section-head p, #risorse .section-head p { max-width: 66ch; font-size: 16.5px; line-height: 1.6; }
+  .src-note { max-width: 66ch; margin-top: 24px; }
+
+  #aiuto .cta-band h2 { font-size: 30px; }
+  #aiuto .cta-band .btn { justify-content: center; min-height: 52px; }
+}
+
+/* ---------- Téléphone et petite tablette : la frise sous chaque source ---------- */
+@media (max-width: 743px) {
   .src-chart__axis, .src-chart__rows li { grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; }
-  .src-chart__scale { grid-column: 1 / -1; font-size: 12px; }
-  .src-chart__rows li { padding: 16px 0; row-gap: 10px; align-items: baseline; }
-  .src-chart__txt { grid-column: 1; }
-  .src-chart__years { grid-column: 2; grid-row: 1; font-size: 16px; }
-  .src-chart__track { grid-column: 1 / -1; min-height: 14px; }
+  .src-chart__scale { grid-column: 1 / -1; font-size: 12.5px; }
+  .src-chart__rows li { padding: 18px 0; align-items: baseline; }
+  .src-chart__txt { display: contents; }
+  .src-chart__txt small { grid-column: 1; grid-row: 1; }
+  .src-chart__txt h3, .src-chart__txt p { grid-column: 1 / -1; }
   .src-chart__txt h3 { font-size: 19px; }
-  #fonti .section-head, #risorse .section-head { gap: 10px; margin-bottom: 20px; }
-  #fonti .section-head p, #risorse .section-head p { font-size: 15.5px; }
-  .src-note { margin-top: 20px; font-size: 14.5px; }
+  .src-chart__years { grid-column: 2; grid-row: 1; font-size: 16px; }
+  .src-chart__track { grid-column: 1 / -1; min-height: 14px; margin-top: 10px; }
+}
 
-  .logos { gap: 0; border-top: 1px solid var(--line); }
-  #risorse .logo-card { position: relative; gap: 2px; padding: 14px 32px 14px 2px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; transform: none !important; }
-  #risorse .logo-card strong { font-size: 18px; line-height: 1.3; }
-  #risorse .logo-card strong .icon { position: absolute; right: 4px; top: 18px; }
-  .page .logo-card span { font-size: 14.5px; }
+/* ---------- Téléphone ---------- */
+@media (max-width: 599px) {
+  #modulo, #fonti { padding-bottom: 56px; }
+  #fonti, #risorse { padding-top: 56px; }
+  #risorse, #aiuto { padding-bottom: 56px; }
+  #risorse { padding-bottom: 40px; }
+  #modulo .h2, #fonti .h2, #risorse .h2 { font-size: 31px; line-height: 1.1; }
+  #modulo .two-col { gap: 20px; }
+  .page .guide-form { margin-bottom: 24px; }
+  #modulo .text p { font-size: 17px; line-height: 1.6; }
+  #fonti .section-head, #risorse .section-head { margin-bottom: 20px; }
+  #fonti .section-head p, #risorse .section-head p { font-size: 16px; }
 
-  #aiuto .cta-band { gap: 18px; padding: 24px 20px; }
-  #aiuto .cta-band h2 { font-size: 28px; }
+  /* Ressources : une ligne par site */
+  .page .logo-card { position: relative; padding: 14px 36px 14px 0; }
+  .page .logo-card strong { font-size: 18px; line-height: 1.3; }
+  .page .logo-card strong .icon { position: absolute; right: 4px; top: 18px; }
+  .page .logo-card span { font-size: 15px; }
+
+  #aiuto .cta-band { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 24px 20px; }
+  #aiuto .cta-band h2 { font-size: 27px; }
   .cta-band__actions { flex-direction: column; }
-  #aiuto .cta-band .btn { justify-content: center; min-height: 50px; width: 100%; }
+  #aiuto .cta-band .btn { width: 100%; }
+}
+
+/* ---------- Tablette (et téléphone tourné) ---------- */
+@media (min-width: 600px) and (max-width: 1100px) {
+  #modulo .h2, #fonti .h2, #risorse .h2 { font-size: clamp(34px, 4.6vw, 44px); line-height: 1.08; }
+  #modulo .text p { font-size: 17px; line-height: 1.65; }
+  .page .guide-form { margin-bottom: 26px; }
+
+  /* Ressources : deux cartes par ligne, la dernière sur toute la largeur */
+  .page #risorse .logos { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; border: 0; }
+  .page #risorse .logo-card { display: flex; grid-column: span 3; gap: 6px; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+  .page #risorse .logo-card:last-child { grid-column: 1 / -1; }
+  .page #risorse .logo-card strong { font-size: 19px; line-height: 1.3; }
+  .page #risorse .logo-card span { font-size: 15px; line-height: 1.5; }
+
+  /* Aide : texte, puis les deux boutons côte à côte */
+  #aiuto .cta-band { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 32px; }
+}
+
+/* Tablette dès 744 px : les champs à gauche, l'explication à droite */
+@media (min-width: 744px) and (max-width: 1100px) {
+  #modulo .text { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto 1fr; column-gap: clamp(32px, 5vw, 56px); align-items: start; }
+  .page .guide-form { grid-row: 1 / span 3; margin: 0; }
+  #modulo .text > :not(.guide-form) { grid-column: 2; }
+  #modulo .text > .link { justify-self: start; }
+
+  /* Sources : texte, frise et dates sur une ligne */
+  .src-chart__axis, .src-chart__rows li { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) 92px; column-gap: 24px; }
+  .src-chart__scale { font-size: 12.5px; }
+
+  /* Aide : boutons empilés à droite du texte */
+  #aiuto .cta-band { grid-template-columns: minmax(0, 1fr) auto; gap: 36px; padding: 36px; }
+  .cta-band__actions { flex-direction: column; }
+}
+
+/* Tablette tournée : trois cartes, puis deux */
+@media (min-width: 900px) and (max-width: 1100px) {
+  .page #risorse .logo-card { grid-column: span 2; }
+  .page #risorse .logo-card:nth-child(n + 4) { grid-column: span 3; }
 }

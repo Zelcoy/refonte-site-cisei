@@ -1,78 +1,221 @@
 /* ==========================================================
-   Téléphone — Adesione et Contatti (écran par écran)
+   Adesione et Contatti — téléphone (≤ 599 px) et tablette (600 → 1100 px)
    ========================================================== */
 
-@media (max-width: 860px) {
-  /* ---------- Adesione : bandeau, formules, puis les deux étapes ---------- */
-
-  /* Photo d'archive en fond du bandeau, au lieu d'un bloc de 400 px sous le texte */
-  .page .join-top { position: relative; }
-  .page .join-top .wrap { position: relative; z-index: 2; gap: 0; padding-top: 4px; }
-  .page .join-top__media { position: static; min-height: 0; }
-  .page .join-top__media .photo { position: absolute; inset: 0; z-index: -1; border-radius: 0; }
-  .page .join-top__media .photo img { object-position: 50% 30%; }
-  .page .join-top__media .photo::before { background: linear-gradient(180deg, rgba(11, 31, 46, .55) 0%, rgba(11, 31, 46, .82) 38%, rgba(11, 31, 46, .9) 100%); }
-  .page .join-top__media figcaption { position: static; padding: 0 0 18px; font-size: 13.5px; line-height: 1.4; color: rgba(255, 255, 255, .6); }
-  .page .join-top .label { display: none; }
-  .page .join-top .display { font-size: clamp(34px, 9.4vw, 42px); margin: 6px 0 12px; }
-  .page .join-top .lead { margin-bottom: 18px; font-size: 16px; line-height: 1.5; }
-  .page .join-top .actions { margin-bottom: 4px; }
-  .page .join-top__text { padding-bottom: 16px; }
-
-  /* Ordre de lecture : formules (prix et avantages), puis comment adhérer */
-  .join-top + main > #formule { order: -2; }
-  .join-top + main > #aderisci { padding-top: 44px; }
-  .join-top + main > #aderisci + #volontari { padding-top: 0; }
-
-  /* Sections : moins de vide, titres à la mesure du téléphone */
-  .join-top + main > .section { padding-block: 44px; }
-  .join-top + main .section-head { gap: 12px; margin-bottom: 20px; }
-  .join-top + main .section-head .label { margin-bottom: 12px; }
-  .join-top + main .h2 { font-size: 28px; line-height: 1.12; }
-  .join-top + main .section-head p { font-size: 15.5px; line-height: 1.55; }
-
-  /* Passeport et contact restent visibles sous les deux étapes */
-  .page .summary { display: block; margin-top: 8px; padding: 20px; }
-  .page .summary p { font-size: 15px; }
-
-  /* Bénévolat : photo basse, carte compacte */
-  .page .volunteer .photo { min-height: 0; aspect-ratio: 16 / 7; }
-  .page .volunteer__body { padding: 24px 20px 26px; gap: 12px; }
-  .page .volunteer .h2 { font-size: 26px; }
-  .page .volunteer p { font-size: 15.5px; line-height: 1.55; }
-  .page .volunteer .link { min-height: 44px; }
-
-  /* ---------- Contatti : informations à plat, dans l'ordre d'une visite ---------- */
-  .page .page-hero .lead { font-size: 16px; }
-  .page .contact-grid { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
-  .page .contact-grid > div { display: contents; }
-  .page .contact-grid { padding-block: 0; }
-  .page-hero + .section { padding-block: 8px 40px; }
-  .page .contact-card { margin: 0 !important; padding: 24px 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none; background: none; }
-  .page .contact-grid > div:first-child > .contact-card:nth-child(2) { border-top: 0; padding-top: 28px; }
-  .page .contact-card h2 { margin-bottom: 10px; font-size: 21px; line-height: 1.25; }
-  /* Ordre : horaires, adresse, écrire / appeler, réseaux */
-  .page .contact-grid > div:first-child > .contact-card:nth-child(2) { order: 1; }
-  .page .contact-grid > div:first-child > .contact-card:nth-child(1) { order: 2; }
-  .page .contact-grid > div:last-child > .contact-card:nth-child(1) { order: 3; }
-  .page .contact-grid > div:last-child > .contact-card:nth-child(2) { order: 4; }
-  .page .contact-card address { font-size: 16.5px; line-height: 1.6; }
-  .m-dir { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 6px; font-weight: 700; color: var(--navy); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-  .m-dir .icon { color: var(--ochre); }
-  .page .hours li { padding: 10px 0; font-size: 16px; }
-  .page .hours b { color: var(--ink); }
-  .page .contact-list { gap: 0; }
-  .page .contact-list li { padding: 12px 0; font-size: 16px; }
-  .page .contact-list span { color: var(--ink); font-weight: 600; font-size: 15px; }
-  .page .contact-list span small { display: block; font-weight: 400; font-size: 14px; color: var(--muted); }
-  .page .contact-list a { font-size: 16.5px; }
-  /* Réseaux : deux liens côte à côte */
-  .page .contact-grid > div:last-child > .contact-card:last-child .contact-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
-  .page .contact-grid > div:last-child > .contact-card:last-child .contact-list li { border-bottom: 0; padding-block: 4px; }
-}
-
-/* Ordinateur : la précision sous chaque adresse e-mail reste discrète */
+/* Précision sous chaque adresse e-mail : discrète */
 .contact-list span small { display: block; font-size: 13.5px; color: var(--muted); opacity: .85; }
 
 /* Adhésion : note sous les moyens de paiement */
 .pay-note { margin-top: 14px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+
+/* ---------- Téléphone et tablette : règles communes ---------- */
+@media (max-width: 1100px) {
+  .summary { position: static; }
+
+  /* Ordre de lecture : formules (prix et avantages), puis comment adhérer */
+  .join-top + main > #formule { order: -2; }
+  .join-top + main > #aderisci + #volontari { padding-top: 0; }
+
+  /* E-mail et téléphone dans une phrase : zone à toucher agrandie, sans changer l'aspect */
+  .page .summary p a, .page .pay-note a { position: relative; white-space: nowrap; }
+  .page .summary p a::after, .page .pay-note a::after { content: ""; position: absolute; inset: -12px -6px; }
+
+  /* Contact : toute la ligne de l'adresse se touche */
+  .page .contact-list a { display: inline-flex; align-items: center; min-height: 44px; }
+  .m-dir { min-height: 44px; font-size: 16px; }
+
+  /* Moyens de paiement : le détail reste collé au nom quand la carte voisine est plus haute */
+  .paylist li { align-content: start; }
+  .join-top + main p { text-wrap: pretty; }
+}
+
+/* ---------- Téléphone ---------- */
+@media (max-width: 599px) {
+  /* Bandeau : photo d'archive en fond, sur toute la largeur */
+  .page .join-top { position: relative; isolation: isolate; }
+  .page .join-top .wrap { position: static; display: block; padding-top: 4px; }
+  .page .join-top__media { position: static; min-height: 0; }
+  .page .join-top__media .photo { position: absolute; inset: 0; z-index: -1; border-radius: 0; }
+  .page .join-top__media .photo img { object-position: 50% 30%; }
+  .page .join-top__media .photo::before { background: linear-gradient(180deg, rgba(11, 31, 46, .55) 0%, rgba(11, 31, 46, .82) 38%, rgba(11, 31, 46, .9) 100%); }
+  .page .join-top__media figcaption { position: static; padding: 0 0 18px; font-size: 13.5px; line-height: 1.4; color: rgba(255, 255, 255, .72); }
+  .page .join-top .label { display: none; }
+  .page .join-top .display { font-size: clamp(33px, 9.4vw, 42px); margin: 6px 0 12px; }
+  .page .join-top .lead { margin-bottom: 18px; font-size: 16px; line-height: 1.5; }
+  .page .join-top .actions { gap: 4px 24px; margin-bottom: 4px; }
+  .page .join-top .btn { max-width: 100%; }
+  .page .join-top__text { padding-bottom: 12px; }
+
+  /* Sections : titres à la mesure du téléphone */
+  .join-top + main > .section, .join-top + main > #aderisci { padding-block: 56px; }
+  .join-top + main .section-head { gap: 12px; margin-bottom: 24px; }
+  .join-top + main .section-head .label { margin-bottom: 12px; }
+  .join-top + main .h2 { font-size: 28px; line-height: 1.12; }
+  .join-top + main .section-head p { font-size: 16px; line-height: 1.55; }
+
+  /* Formules */
+  .page .plans { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .page .plan ul, .page .plan > p:not(.price) { font-size: 16px; }
+  .page .plan .btn--line { font-size: 16px; }
+
+  /* Deux étapes : le numéro à côté du titre, le texte sur toute la largeur */
+  .join { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .howto > li, .howto > li:first-child { grid-template-columns: auto minmax(0, 1fr); gap: 0 14px; padding: 26px 0 30px; }
+  .howto > li:last-child { padding-bottom: 0; border-bottom: 0; }
+  .howto > li::before { font-size: 36px; line-height: 1; }
+  .howto > li > div { display: contents; }
+  .howto > li > div > * { grid-column: 1 / -1; min-width: 0; }
+  .howto > li > div > h3 { grid-column: 2; align-self: center; margin: 0; font-size: 24px; }
+  .howto > li > div > h3 + p { margin-top: 12px; }
+  .paylist { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 18px; }
+  .paylist li { padding: 14px 16px; }
+  .howto .pay-note { font-size: 15px; }
+  .howto .btn { width: 100%; min-height: 52px; margin-top: 20px; padding-inline: 12px; justify-content: center; }
+
+  /* Passeport et contact, sous les deux étapes */
+  .page .summary { display: block; padding: 20px; }
+  .page .summary p { font-size: 16px; }
+
+  /* Bénévolat : photo basse, carte compacte */
+  .volunteer { grid-template-columns: minmax(0, 1fr); }
+  .page .volunteer .photo { min-height: 0; aspect-ratio: 16 / 7; }
+  .page .volunteer__body { padding: 24px 20px 20px; gap: 12px; }
+  .page .volunteer .h2 { font-size: 26px; }
+  .page .volunteer p { font-size: 16px; line-height: 1.55; }
+
+  /* Contatti : informations à plat, dans l'ordre d'une visite */
+  .page .contact-grid { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding-block: 0; }
+  .page .contact-card { padding: 24px 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none; background: none; }
+  .page .contact-grid > div:first-child > .contact-card:nth-child(2) { border-top: 0; padding-top: 0; }
+  .page .contact-grid > div:last-child > .contact-card:last-child { padding-bottom: 0; }
+  .page .contact-list li { padding: 12px 0 6px; }
+}
+@media (max-width: 359px) {
+  .page .plan .price { font-size: 38px; }
+  .howto .btn { gap: 8px; font-size: 15px; }
+  .page .join-top .btn { gap: 8px; padding-inline: 14px; font-size: 15px; }
+}
+
+/* ---------- Contatti, téléphone et tablette ---------- */
+@media (max-width: 1100px) {
+  /* Ordre : horaires, adresse, écrire / appeler, réseaux */
+  .page .contact-grid > div { display: contents; }
+  .page .contact-card { margin: 0; }
+  .page .contact-grid > div:first-child > .contact-card:nth-child(2) { order: 1; }
+  .page .contact-grid > div:first-child > .contact-card:nth-child(1) { order: 2; }
+  .page .contact-grid > div:last-child > .contact-card:nth-child(1) { order: 3; }
+  .page .contact-grid > div:last-child > .contact-card:nth-child(2) { order: 4; }
+
+  .page .contact-card h2 { margin-bottom: 10px; font-size: 21px; line-height: 1.25; }
+  .page .contact-card address { font-size: 16.5px; line-height: 1.6; }
+  .page .hours li { padding: 10px 0; font-size: 16px; }
+  .page .hours b { color: var(--ink); }
+  .page .contact-list { gap: 0; }
+  .page .contact-list li > span { color: var(--ink); font-weight: 600; font-size: 15px; }
+  .page .contact-list li > span small { font-weight: 400; font-size: 14px; color: var(--muted); opacity: 1; }
+  .page .contact-list a { font-size: 16.5px; }
+  .page .copy-btn:not(.copy-btn--text) { width: 44px; height: 44px; margin-block: 0; margin-right: -12px; }
+  .page .copy-btn--text { height: 44px; }
+  .page .addr-actions { gap: 0 18px; margin-top: 8px; }
+
+  /* Réseaux : deux liens côte à côte */
+  .page .contact-grid > div:last-child > .contact-card:last-child .contact-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
+  .page .contact-grid > div:last-child > .contact-card:last-child .contact-list li { grid-template-columns: minmax(0, 1fr); gap: 2px; padding-block: 4px 0; border-bottom: 0; }
+}
+
+/* ---------- Tablette (et téléphone tourné) ---------- */
+@media (min-width: 600px) and (max-width: 1100px) {
+  /* Bandeau : texte à gauche, photo entière à droite */
+  .page .join-top .wrap { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 0 clamp(28px, 4.5vw, 48px); align-items: stretch; padding-top: 16px; }
+  .page .join-top__text { align-self: center; padding-block: 20px 48px; }
+  .page .join-top .display { margin: 18px 0 16px; font-size: clamp(38px, 5.6vw, 58px); line-height: 1.04; }
+  .page .join-top .display em { display: block; }
+  .page .join-top .lead { margin-bottom: 26px; font-size: 17px; line-height: 1.55; }
+  .page .join-top .actions { gap: 8px 24px; }
+  .page .join-top__media { min-height: clamp(300px, 46vw, 460px); margin-top: 8px; }
+  .page .join-top__media figcaption { left: 16px; right: 16px; bottom: 14px; font-size: 13.5px; line-height: 1.4; }
+
+  .join-top + main > .section, .join-top + main > #aderisci { padding-block: 72px; }
+  .join-top + main .section-head { row-gap: 14px; margin-bottom: 32px; }
+  .join-top + main .section-head .label { margin-bottom: 14px; }
+  .join-top + main .section-head p { max-width: 66ch; font-size: 16.5px; line-height: 1.6; }
+
+  /* Formules : l'Ami et ses avantages à gauche, les deux autres empilées à droite */
+  .page .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .page .plan { padding: 26px 24px; }
+  .page .plan--featured { grid-row: span 2; }
+  .page .plan .price { margin: 12px 0 8px; font-size: clamp(38px, 5.4vw, 50px); }
+  .page .plan > p:not(.price) { min-height: 0; font-size: 16px; }
+  .page .plan ul { margin: 18px 0 22px; padding-top: 18px; gap: 11px; font-size: 16px; }
+  .page .plan .btn { min-height: 50px; justify-content: center; font-size: 16px; }
+
+  /* Étape 1 sur toute la largeur ; étape 2 à côté du passeport */
+  .join { grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); gap: 0 clamp(28px, 4.5vw, 48px); }
+  .howto { display: contents; }
+  .howto > li, .howto > li:first-child { grid-template-columns: 56px minmax(0, 1fr); gap: 16px; padding: 30px 0; border-bottom: 0; border-top: 1px solid var(--line); }
+  .howto > li:first-child { grid-column: 1 / -1; }
+  .howto > li:last-child { padding-bottom: 0; }
+  .howto > li::before { font-size: 48px; line-height: .8; }
+  .howto h3 { font-size: 26px; margin-bottom: 8px; }
+  .howto > li > div > p { max-width: 62ch; }
+  .howto .btn { margin-top: 20px; min-height: 52px; padding-inline: 20px; }
+  .paylist { margin-top: 20px; }
+  .howto .pay-note { font-size: 15px; }
+  .page .summary { display: block; margin: 0; padding: 20px; border-radius: 14px; }
+  .page .summary p { font-size: 15.5px; }
+  .page .passport { gap: 14px; padding: 12px; }
+  .page .passport__card { width: 52px; height: 70px; }
+
+  /* Bénévolat : photo à côté du texte */
+  .volunteer { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .page .volunteer .photo { min-height: 300px; aspect-ratio: auto; }
+  .page .volunteer__body { padding: clamp(24px, 4vw, 44px); gap: 14px; }
+  .page .volunteer .h2 { font-size: clamp(27px, 3.6vw, 38px); line-height: 1.1; }
+  .page .volunteer p { font-size: 16px; line-height: 1.6; }
+
+  /* Contatti : visite à gauche (horaires, adresse, réseaux), écrire ou appeler à droite */
+  .page .contact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto 1fr; gap: 16px; align-items: stretch; padding-block: 0; }
+  .page .contact-card { padding: 24px; border-radius: 14px; }
+  .page .contact-list li, .page .contact-list li.has-copy { grid-template-columns: minmax(0, 1fr) auto; gap: 0 10px; padding: 12px 0 6px; font-size: 16px; }
+  .page .contact-list li > span { grid-column: 1 / -1; }
+}
+@media (min-width: 744px) and (max-width: 1100px) {
+  /* Carte de droite : ses lignes se partagent toute la hauteur */
+  .page .contact-grid > div:last-child > .contact-card:nth-child(1) { grid-column: 2; grid-row: 1 / span 3; display: flex; flex-direction: column; }
+  .page .contact-grid > div:last-child > .contact-card:nth-child(1) .contact-list { flex: 1; }
+  .page .contact-grid > div:last-child > .contact-card:nth-child(1) li { align-content: center; }
+}
+/* Petite tablette */
+@media (min-width: 600px) and (max-width: 743px) {
+  .page .plan { padding: 24px 20px; }
+  .page .plan .price { font-size: 34px; }
+  /* Étape 2 puis passeport, sur toute la largeur */
+  .howto > li { grid-column: 1 / -1; }
+  .howto > li:last-child { padding-bottom: 28px; }
+  .page .summary { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: center; }
+  .page .summary p { margin: 0; }
+  /* Horaires et adresse côte à côte, puis téléphone et e-mails sur toute la largeur */
+  .page .contact-grid { grid-template-rows: none; }
+  .page .contact-grid > div:last-child > .contact-card { grid-column: 1 / -1; }
+  .page .contact-card { padding: 22px 18px; }
+  .page .hours li { gap: 10px; }
+  .page .hours b { white-space: nowrap; }
+  .page .contact-list li.has-copy { grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; padding: 6px 0; }
+  .page .contact-list li.has-copy > span { grid-column: auto; max-width: 27ch; }
+}
+/* Téléphone tourné : titre, texte et bouton dans le premier écran */
+@media (min-width: 600px) and (max-width: 1100px) and (max-height: 480px) {
+  .page .join-top .wrap { padding-top: 2px; }
+  .page .join-top__text { padding-block: 0 24px; }
+  .page .join-top .display { margin: 8px 0 10px; font-size: 33px; }
+  .page .join-top .lead { margin-bottom: 14px; font-size: 16px; line-height: 1.45; }
+  .page .join-top__media { min-height: 240px; margin-top: 0; }
+}
+/* Grande tablette tournée (mise en page ordinateur, au doigt) : zones à toucher de 44 px */
+@media (min-width: 1101px) and (pointer: coarse) {
+  .contact-list a, .m-dir { display: inline-flex; align-items: center; min-height: 44px; }
+  .contact-list li, .contact-list li.has-copy { align-items: center; padding-block: 4px; }
+  .copy-btn { width: 44px; height: 44px; }
+  .copy-btn--text { width: auto; }
+  .page .join-top .link, .volunteer .link { min-height: 44px; }
+}

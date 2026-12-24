@@ -10,78 +10,6 @@
 .newsletter__actions .btn { gap: 10px; }
 .newsletter__body small { margin-top: 14px; letter-spacing: .02em; }
 
-/* ---------- Téléphone (≤ 860 px) ---------- */
-@media (max-width: 860px) {
-
-  /* Recherche du héros : tout le rang de 56 px ouvre le sélecteur, pas seulement le texte */
-  .hero .search--slim select { align-self: stretch; height: 100%; }
-
-  /* Sur-titres et pastille : 14 px minimum pour un public âgé */
-  main .label { font-size: 14px; }
-
-  /* ---------- 01 · L'archivio et 03 · La nostra storia ----------
-     Sur ordinateur, photo et texte sont côte à côte. Empilés sur téléphone,
-     la photo arrivait seule, avant le titre : un écran sans contexte.
-     On annonce d'abord la section (sur-titre + titre), puis la photo, puis le texte. */
-  .archive, .history { display: flex; flex-direction: column; gap: 0; }
-  .archive > div, .history > div { display: contents; }
-  .archive .label, .history .label { order: 1; align-self: flex-start; }
-  .archive .h2, .history .h2 { order: 2; margin: 18px 0 24px; }
-  .archive .framed, .history .framed { order: 3; margin-bottom: 28px; }
-  .archive .lead, .history .lead { order: 4; }
-  .archive .figures, .history .history__list { order: 5; }
-  .archive .link, .history .link { order: 6; align-self: flex-start; min-height: 44px; display: inline-flex; align-items: center; }
-
-  /* Photos en format paysage : présentes, mais elles ne mangent plus l'écran */
-  .archive .framed .photo, .history .framed .photo { aspect-ratio: 3 / 2; }
-  .archive .framed .photo img { object-position: 50% 22%; }
-  .framed .caption { margin-top: 22px; }
-  .archive .lead { margin-bottom: 28px; }
-  .history .lead { margin-bottom: 28px; }
-
-  /* Chiffres : légendes lisibles, sans capitales serrées */
-  .archive .figures { margin-bottom: 12px; }
-  .archive .figures div { padding-block: 18px 16px; padding-right: 10px; }
-  .archive .figures div + div { padding-left: 14px; }
-  .archive .figures strong { font-size: 36px; }
-  .archive .figures span { margin-top: 8px; font-size: 14px; line-height: 1.3; letter-spacing: 0; }
-
-  /* Frise : un peu plus serrée */
-  .history__list { margin-bottom: 16px; }
-  .history__list b { font-size: 19px; }
-
-  /* ---------- 02 · Il viaggio ----------
-     Trois vignettes de 110 px côte à côte étaient illisibles et sans légende.
-     Chaque acte devient une ligne : photo à gauche, numéro, titre et source à droite. */
-  #rotte .section-head { margin-bottom: 28px; gap: 16px; }
-  #rotte .section-head .h2 { margin-top: 18px; }
-  .acts { display: block; border-top: 1px solid rgba(255, 255, 255, .14); }
-  .act { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 16px; align-items: center; padding: 16px 0; border-bottom: 1px solid rgba(255, 255, 255, .14); }
-  .act .photo { aspect-ratio: 4 / 3 !important; }
-  .act__text { display: block; margin: 0; padding: 0; border: 0; }
-  .act__num { display: block; font-size: 22px; line-height: 1; margin-bottom: 6px; }
-  .act h3 { font-size: 19px; line-height: 1.2; margin: 0 0 4px; }
-  .act p { display: block; font-size: 14.5px; line-height: 1.4; color: var(--on-dark); }
-
-  /* Ports d'arrivée : une liste de liens plutôt qu'une grille de cartes (fin de la carte orpheline) */
-  .routes-strip { display: block; margin-top: 44px; padding-top: 0; border-top: 0; }
-  .routes-strip__title { display: block; margin-bottom: 12px; font-size: 24px; }
-  .routes-strip ul { display: block; border-top: 1px solid rgba(255, 255, 255, .14); }
-  .routes-strip a { position: relative; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-height: 52px; padding: 14px 28px 14px 0; border: 0; border-bottom: 1px solid rgba(255, 255, 255, .14); border-radius: 0; }
-  .routes-strip a::after { content: ""; position: absolute; right: 6px; top: 50%; width: 7px; height: 7px; margin-top: -4px; border-top: 1.5px solid var(--ochre-light); border-right: 1.5px solid var(--ochre-light); transform: rotate(45deg); }
-  .routes-strip strong { font-size: 18px; }
-  .routes-strip small { font-size: 14px; text-align: right; }
-
-  /* ---------- 04 · Amici ---------- */
-  .amici__head { gap: 14px; margin-bottom: 24px; }
-  .amici .h2 { margin-top: 18px; }
-
-  /* ---------- Lettre d'information ---------- */
-  .newsletter__body p { font-size: 16px; }
-  .newsletter__actions { flex-direction: column; align-items: flex-start; gap: 18px; margin-top: 22px; }
-  .newsletter__actions .btn { min-height: 50px; }
-}
-
 /* ---------- Lot 3 : « Le voyage » en une image, Amis en une formule ---------- */
 .voyage .lead { color: var(--on-dark); margin-bottom: 36px; }
 .voyage .framed .photo { aspect-ratio: 3 / 2.3; box-shadow: 26px 26px 0 -1px var(--ink), 26px 26px 0 0 var(--ochre-light); }
@@ -92,8 +20,10 @@
 .voyage__routes strong { font-family: var(--serif); font-weight: 500; font-size: 23px; }
 .voyage__routes span { font-size: 14.5px; color: var(--on-dark); }
 .voyage__routes .icon { align-self: center; color: var(--ochre-light); transition: transform .3s var(--ease); }
-.voyage__routes a:hover { padding-inline: 10px 6px; }
-.voyage__routes a:hover .icon { transform: translateX(3px); }
+@media (hover: hover) and (min-width: 1101px) {
+  .voyage__routes a:hover { padding-inline: 10px 6px; }
+  .voyage__routes a:hover .icon { transform: translateX(3px); }
+}
 .voyage__more { margin: 18px 0 0; font-size: 14.5px; color: var(--on-dark); }
 .voyage__more a { color: #fff; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .4); text-underline-offset: 3px; }
 
@@ -109,13 +39,6 @@
 /* Au survol, la carte révèle la photo de la section (et non une autre photo) */
 .amici__one .tier.tier--featured { --tier-photo: url(../img/partenza.jpg); }
 .amici .amici__credit { position: relative; z-index: 3; margin-top: 48px; }
-@media (max-width: 860px) {
-  .amici__one { grid-template-columns: 1fr; gap: 32px; }
-  .voyage .framed { margin-right: 14px; }
-  .voyage .framed .photo { box-shadow: 14px 14px 0 -1px var(--ink), 14px 14px 0 0 var(--ochre-light); }
-  .voyage__routes strong { font-size: 19px; }
-  .voyage__routes a { gap: 12px; min-height: 52px; }
-}
 
 /* Section Amis : même traitement photo que le haut de l'accueil (sans grain, voile léger à droite) */
 .amici .grain { display: none; }
@@ -124,6 +47,257 @@
 .amici__media::before { background:
   linear-gradient(90deg, rgba(11, 31, 46, .9) 0%, rgba(11, 31, 46, .6) 45%, rgba(11, 31, 46, .12) 100%),
   linear-gradient(180deg, rgba(11, 31, 46, .35) 0%, rgba(11, 31, 46, 0) 25%, rgba(11, 31, 46, 0) 70%, rgba(11, 31, 46, .6) 100%); }
-@media (max-width: 860px) {
+
+/* ==========================================================
+   Téléphone et tablette (≤ 1100 px) : règles communes
+   ========================================================== */
+@media (max-width: 1100px) {
+  main .label { font-size: 14px; }
+  main .h2 { text-wrap: balance; }
+  main .lead, .hero__intro, .amici__lead, .amici__also { text-wrap: pretty; }
+  .hero__credit, .amici .amici__credit, .framed .caption { font-size: 14px; }
+
+  /* Héros : voile plus dense à gauche, le texte passe sur la foule et le ciel */
+  .hero__media::before { background:
+    linear-gradient(90deg, rgba(11, 31, 46, .88) 0%, rgba(11, 31, 46, .62) 55%, rgba(11, 31, 46, .2) 100%),
+    linear-gradient(180deg, rgba(11, 31, 46, .55) 0%, rgba(11, 31, 46, .1) 30%, rgba(11, 31, 46, .2) 62%, rgba(11, 31, 46, .95) 100%); }
+  .hero__intro { color: rgba(255, 255, 255, .92); }
+  .hero__credit { max-width: none; text-align: left; }
+  .hero__foot .wrap { justify-content: flex-start; }
+
+  /* Recherche : tout le champ ouvre le clavier ou la liste, pas seulement le texte */
+  .hero .search--slim .search__field { align-items: stretch; }
+  .hero .search--slim input { height: 100%; }
+  .hero .search--slim .cselect { display: flex; }
+  .hero .search--slim .cselect__btn { height: 100%; white-space: nowrap; }
+  .hero .search--slim .cselect__btn > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .hero .search--slim .cselect__list { top: calc(100% + 8px); }
+
+  /* Photos encadrées : le cadre bleu s'arrête sur la marge de la page */
+  .archive .framed, .history .framed { max-width: none; margin: 0; }
+  .archive .framed .photo, .history .framed .photo { margin-right: 14px; }
+  .archive .framed .photo { box-shadow: 14px 14px 0 -1px var(--white), 14px 14px 0 0 var(--ochre); }
+  .history .framed .photo { box-shadow: 14px 14px 0 -1px var(--mist), 14px 14px 0 0 var(--ochre); }
+  .voyage .framed .photo { box-shadow: 14px 14px 0 -1px var(--ink), 14px 14px 0 0 var(--ochre-light); }
+  .framed .caption { margin-top: 26px; }
+
+  /* Chiffres : légendes lisibles, sans capitales serrées */
+  .archive .figures div { padding: 18px 10px 16px 0; }
+  .archive .figures div + div { padding-left: 14px; }
+  .archive .figures span { margin-top: 8px; font-size: 14px; line-height: 1.3; letter-spacing: 0; }
+
+  .history--short .lead + .lead { margin-top: 0; }
+
+  /* Liens isolés : 44 px à toucher */
+  .archive .link, .history .link, .amici__also .link { min-height: 44px; padding-block: 0; align-items: center; }
+  .voyage__more { font-size: 16px; }
+  .voyage__more a { padding-block: 11px; }
+  .amici__also { font-size: 16px; }
+  .amici__also .link { display: flex; width: fit-content; margin-top: 4px; }
+  .amici__one .tier ul { font-size: 16px; }
+  .amici__one .tier .btn { min-height: 50px; font-size: 16px; }
+  .amici .amici__credit { margin-top: 32px; }
+}
+
+/* ==========================================================
+   Téléphone (≤ 599 px) : une colonne
+   ========================================================== */
+@media (max-width: 599px) {
+  .section { padding-block: 56px; }
+
+  /* Sur-titre sur deux lignes : le trait reste devant la première */
+  main .label { align-items: flex-start; line-height: 1.5; }
+  main .label::before { flex: none; margin-top: .72em; }
+
+  /* On annonce la section (sur-titre, titre), puis la photo, puis le texte */
+  .archive, .history { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .archive > div, .history > div { display: contents; }
+  .archive .label, .history .label { order: 1; }
+  .archive .h2, .history .h2 { order: 2; margin: 16px 0 22px; }
+  .archive .framed, .history .framed { order: 3; margin-bottom: 24px; }
+  .archive .lead, .history .lead { order: 4; margin-bottom: 20px; }
+  .archive .figures, .voyage__routes, .story-teaser__quote { order: 5; }
+  .archive .link, .history .link, .voyage__more, .story-teaser__links { order: 6; }
+  .archive > div > .link, .history > div > .link { align-self: flex-start; }
+
+  .archive .framed .photo, .history .framed .photo { aspect-ratio: 3 / 2; }
+  .archive .framed .photo img { object-position: 50% 22%; }
+
+  .archive .figures { margin: 4px 0 12px; }
+  .archive .figures strong { font-size: 36px; }
+
+  .voyage__routes a { gap: 12px; min-height: 56px; padding-inline: 0; }
+  .voyage__routes strong { font-size: 20px; }
+  .voyage__routes span { font-size: 15px; }
+  .voyage__more { margin-top: 18px; }
+
+  .story-teaser__quote { margin: 4px 0 16px; padding-left: 18px; }
+  .story-teaser__links { gap: 0 28px; }
+
+  .amici__one { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .amici__text .h2 { margin: 16px 0 18px; }
+  .amici__lead { margin-bottom: 22px; font-size: 18px; }
+  .amici__also { padding-top: 18px; }
+  .amici__one .tier { padding: 26px 22px 22px; }
   .amici__media::before { background: linear-gradient(180deg, rgba(11, 31, 46, .78) 0%, rgba(11, 31, 46, .7) 60%, rgba(11, 31, 46, .85) 100%); }
 }
+
+/* Téléphone étroit : la période passe sous le nom du port */
+@media (max-width: 379px) {
+  .voyage__routes a { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding-block: 14px; }
+  .voyage__routes strong { line-height: 1.25; }
+  .voyage__routes span { grid-row: 2; line-height: 1.4; }
+  .voyage__routes .icon { grid-column: 2; grid-row: 1 / span 2; }
+}
+
+/* Petit téléphone : toute la recherche, bouton compris, dans le premier écran */
+@media (max-width: 599px) and (max-height: 700px) {
+  .hero__inner { padding-top: calc(var(--header-h) + 12px); }
+  .hero .display { margin: 10px 0 12px; font-size: 36px; }
+  .hero__intro { margin-bottom: 16px; font-size: 16px; line-height: 1.4; }
+}
+
+/* ==========================================================
+   Tablette (600 → 1100 px) : photo à côté du texte
+   ========================================================== */
+@media (min-width: 600px) and (max-width: 1100px) {
+  .section, #rotte { padding-block: 72px; }
+
+  /* ---------- Héros ---------- */
+  .hero { min-height: min(820px, 100svh); }
+  .hero__inner { padding-top: calc(var(--header-h) + 48px); }
+  .hero .display { max-width: 11ch; margin: 18px 0 22px; font-size: clamp(56px, min(8.6vw, 10.4vh), 92px); }
+  .hero__intro { margin: 0 0 26px; font-size: 18px; }
+  .hero__note { margin-top: 14px; font-size: 15px; }
+  .hero__foot { margin-top: 36px; }
+  .hero__foot .wrap { padding-block: 16px 22px; }
+
+  /* La recherche tient sur une ligne */
+  .hero .search--slim { flex-direction: row; max-width: 820px; height: 62px; overflow: visible; border-radius: 10px; background: linear-gradient(to right, #fff calc(100% - 24px), transparent calc(100% - 24px)); }
+  .hero .search--slim .search__field { flex: 1.15; height: auto; padding: 0 20px; }
+  .hero .search--slim .search__field + .search__field { flex: 1; height: auto; }
+  .hero .search--slim .search__field + .search__field::before { inset: 0 auto 0 0; width: 1px; height: auto; }
+  .hero .search--slim .btn { height: auto; min-height: 0; padding: 0 30px; border-radius: 0 10px 10px 0; }
+
+  /* ---------- Sections photo + texte ---------- */
+  .archive .h2, .history .h2 { margin: 16px 0 20px; font-size: clamp(34px, 4.4vw, 46px); }
+  .archive .lead, .history .lead { margin-bottom: 20px; font-size: 17px; }
+  .archive, .history { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0 clamp(32px, 5.4vw, 60px); align-items: stretch; }
+  .archive--rev { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+  .archive > div, .history > div { align-self: start; }
+
+  /* La photo prend la hauteur du texte : hauts et bas alignés */
+  .archive .framed, .history .framed { display: flex; flex-direction: column; }
+  .archive .framed .photo, .history .framed .photo { flex: 1 1 auto; aspect-ratio: auto; min-height: 300px; }
+  .archive .framed .photo img, .history .framed .photo img { position: absolute; inset: 0; }
+  .archive .framed .photo img { object-position: 50% 30%; }
+
+  .archive .figures { margin: 28px 0 16px; }
+  .archive .figures strong { font-size: 42px; }
+  .story-teaser__quote { margin: 0 0 18px; font-size: 22px; }
+  .story-teaser__links { gap: 0 28px; }
+
+  /* ---------- 02 · Il viaggio : texte et photo, puis les trois ports sur une ligne ---------- */
+  .voyage .archive { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr auto auto; align-items: start; }
+  .voyage .archive > div { display: contents; }
+  .voyage .label, .voyage .h2, .voyage .lead { grid-column: 1; }
+  .voyage .framed { grid-column: 2; grid-row: 1 / span 3; }
+  .voyage .framed .photo { flex: none; aspect-ratio: 3 / 2; min-height: 0; }
+  .voyage .framed .photo img { object-position: 50% 50%; }
+  .voyage__routes, .voyage__more { grid-column: 1 / -1; }
+  .voyage__routes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 32px; border-bottom: 1px solid rgba(255, 255, 255, .16); }
+  .voyage__routes li + li { border-left: 1px solid rgba(255, 255, 255, .16); }
+  .voyage__routes a { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; height: 100%; padding: 18px 18px 18px 0; border-bottom: 0; }
+  .voyage__routes li + li a { padding-left: 20px; }
+  .voyage__routes li:last-child a { padding-right: 0; }
+  .voyage__routes strong { font-size: 22px; line-height: 1.25; }
+  .voyage__routes span { grid-row: 2; font-size: 15px; line-height: 1.4; }
+  .voyage__routes .icon { grid-column: 2; grid-row: 1 / span 2; }
+  .voyage__more { margin-top: 18px; }
+
+  /* ---------- 05 · Amici ---------- */
+  .amici__one { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5.4vw, 60px); }
+  .amici__text .h2 { margin: 16px 0 20px; font-size: clamp(34px, 4.4vw, 46px); }
+  .amici__lead { margin-bottom: 24px; font-size: 18px; }
+  .amici__also { padding-top: 18px; }
+  .amici__one .tier { padding: 28px 24px 24px; }
+  /* Voile renforcé : le texte et la formule passent sur le ciel clair */
+  .amici__media::before { background:
+    linear-gradient(90deg, rgba(11, 31, 46, .9) 0%, rgba(11, 31, 46, .74) 55%, rgba(11, 31, 46, .6) 100%),
+    linear-gradient(180deg, rgba(11, 31, 46, .35) 0%, rgba(11, 31, 46, 0) 25%, rgba(11, 31, 46, 0) 70%, rgba(11, 31, 46, .6) 100%); }
+}
+
+/* Petite tablette et grand téléphone couché (600 → 743 px) :
+   le titre sur toute la largeur, puis photo et texte côte à côte */
+@media (min-width: 600px) and (max-width: 743px) {
+  /* Le champ « destination » prend juste sa place, le nom garde le reste */
+  .hero .search--slim .search__field { padding: 0 14px; }
+  .hero .search--slim .search__field + .search__field { flex: none; }
+  .hero .search--slim input, .hero .search--slim .cselect__btn { font-size: 16px; }
+  .hero .search--slim .cselect__btn { gap: 8px; }
+  .hero .search--slim .btn { padding: 0 20px; }
+
+  .archive, .history { grid-template-rows: auto auto auto 1fr; }
+  .archive > div, .history > div { display: contents; }
+  .archive .label, .archive .h2, .history .label, .history .h2 { grid-column: 1 / -1; }
+
+  /* 01 et 04 : photo à gauche */
+  .archive .framed .photo { min-height: 240px; }
+  .voyage .framed .photo { min-height: 0; }
+  .archive .framed, .history .framed { grid-column: 1; grid-row: 3 / span 2; }
+  .archive .lead, .history .lead, .archive > div > .link { grid-column: 2; }
+  .archive .figures { grid-column: 1 / -1; grid-row: 5; margin: 28px 0 0; }
+  .history { grid-template-rows: auto auto auto auto 1fr; }
+  .history .framed { grid-row: 3 / span 3; }
+  .history .link { grid-column: 2; }
+  .archive > div > .link, .history > div > .link { place-self: start; }
+
+  /* 03 : photo à droite */
+  .story-teaser .archive { grid-template-rows: auto auto auto auto 1fr; }
+  .story-teaser .framed { grid-column: 2; grid-row: 3 / span 3; }
+  .story-teaser .lead, .story-teaser__quote, .story-teaser__links { grid-column: 1; }
+
+  /* 02 : même principe, titre au-dessus */
+  .voyage .framed { grid-row: 3 / span 2; }
+  .voyage .archive { grid-template-rows: auto auto auto 1fr auto auto; }
+  .voyage .lead { grid-row: 3; }
+  .voyage__routes { grid-row: 5; margin-top: 28px; }
+  .voyage__more { grid-row: 6; }
+  .voyage__routes a { gap: 4px 8px; padding: 16px 12px 16px 0; align-content: start; }
+  .voyage__routes li + li a { padding-left: 14px; }
+  .voyage__routes strong { font-size: 20px; }
+  .voyage__routes span { grid-column: 1 / -1; text-wrap: balance; }
+  .voyage__routes .icon { grid-row: 1; }
+
+  /* 05 : formule en carte horizontale, prix et bouton à gauche, avantages à droite */
+  .amici__one { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .amici__one .tier { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 28px; }
+  .amici__one .tier .price { margin-bottom: 20px; }
+  .amici__one .tier ul { grid-column: 2; grid-row: 1 / span 3; margin: 0; padding: 0 0 0 28px; border-top: 0; border-left: 1px solid rgba(255, 255, 255, .2); align-content: center; }
+  .amici__one .tier .btn { align-self: end; }
+}
+
+/* ==========================================================
+   Téléphone couché : la recherche visible sans défiler
+   ========================================================== */
+@media (min-width: 480px) and (max-width: 1100px) and (max-height: 480px) {
+  .section, #rotte { padding-block: 48px; }
+  .hero { min-height: 100svh; }
+  .hero__inner { padding-top: calc(var(--header-h) + 8px); }
+  .hero .display { max-width: none; margin: 8px 0 10px; font-size: clamp(28px, 4.05vw, 40px); line-height: 1.05; }
+  .hero .display em { display: inline; }
+  .hero__intro { max-width: none; margin-bottom: 14px; font-size: 16px; line-height: 1.45; }
+  .hero .search--slim { height: 54px; }
+  .hero__note { margin-top: 10px; }
+  .hero__foot { margin-top: 10px; }
+  .hero__foot .wrap { padding-block: 6px 14px; }
+}
+
+/* Grande tablette au doigt : le lien passe sous la phrase, comme en tablette droite */
+@media (min-width: 1101px) and (pointer: coarse) {
+  .amici__also .link { display: flex; width: fit-content; min-height: 44px; margin-top: 4px; }
+}
+
+/* La ligne de pied de page est posée sur le bas de cette photo (hauteur : --pied, voir style.css) */
+.amici { padding-bottom: calc(var(--pied) + 64px); }
+@media (max-width: 860px) { .amici { padding-bottom: calc(var(--pied) + 36px); } }

@@ -29,14 +29,15 @@
   // Boutons qui ouvrent / ferment un panneau (menu mobile, filtres)
   // Sur téléphone : voile sombre derrière le panneau, page bloquée, fermeture au toucher du voile ou avec Échap
   const mqMobile = window.matchMedia('(max-width: 860px)');
+  const mqMenu = window.matchMedia('(max-width: 1100px)'); // menu à trois barres et listes du système : téléphone et tablette
   const scrim = document.createElement('div');
   scrim.className = 'scrim';
   document.body.appendChild(scrim);
   const panels = [];
   const syncScrim = () => {
     const anyOpen = panels.some((p) => p.target.classList.contains('is-open'));
-    scrim.classList.toggle('is-on', anyOpen && mqMobile.matches);
-    document.body.classList.toggle('is-locked', anyOpen && mqMobile.matches);
+    scrim.classList.toggle('is-on', anyOpen && mqMenu.matches);
+    document.body.classList.toggle('is-locked', anyOpen && mqMenu.matches);
   };
   const setPanel = (p, open) => {
     p.target.classList.toggle('is-open', open);
@@ -57,7 +58,7 @@
   const closePanels = () => panels.forEach((p) => p.target.classList.contains('is-open') && setPanel(p, false));
   scrim.addEventListener('click', closePanels);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePanels(); });
-  mqMobile.addEventListener('change', syncScrim);
+  mqMenu.addEventListener('change', () => { closePanels(); syncScrim(); });
 
   // Apparition douce des blocs au défilement (le contenu reste visible si le script échoue)
   const items = document.querySelectorAll('[data-reveal]');
@@ -111,7 +112,7 @@
     btn.setAttribute('aria-haspopup', 'listbox');
     btn.setAttribute('aria-expanded', 'false');
     btn.setAttribute('aria-controls', id);
-    if (label) { label.id = label.id || id + '-label'; label.htmlFor = ''; btn.setAttribute('aria-labelledby', label.id + ' ' + id + '-value'); label.addEventListener('click', () => (mqMobile.matches ? select : btn).focus()); }
+    if (label) { label.id = label.id || id + '-label'; label.htmlFor = ''; btn.setAttribute('aria-labelledby', label.id + ' ' + id + '-value'); label.addEventListener('click', () => (mqMenu.matches ? select : btn).focus()); }
     const list = document.createElement('ul');
     list.className = 'cselect__list';
     list.id = id;
@@ -159,7 +160,7 @@
     // Sur téléphone, le vrai <select> recouvre le bouton : c'est le sélecteur du système qui s'ouvre
     select.addEventListener('change', render);
     const syncNative = () => {
-      const m = mqMobile.matches;
+      const m = mqMenu.matches;
       select.tabIndex = m ? 0 : -1;
       if (m) select.removeAttribute('aria-hidden'); else select.setAttribute('aria-hidden', 'true');
       btn.tabIndex = m ? -1 : 0;
@@ -168,9 +169,19 @@
       if (m) close();
     };
     syncNative();
-    mqMobile.addEventListener('change', syncNative);
+    mqMenu.addEventListener('change', syncNative);
     render();
+    // Retour arrière : le navigateur remet l'ancien choix après coup, on réaffiche le bon
+    window.addEventListener('pageshow', render);
   });
+
+  // Lien direct vers une section : les polices arrivent après le saut et décalent la page, on refait le saut
+  const cible = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (cible && document.fonts && performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
+    let bouge = false;
+    ['wheel', 'touchstart', 'keydown'].forEach((ev) => addEventListener(ev, () => { bouge = true; }, { once: true, passive: true }));
+    addEventListener('load', () => document.fonts.ready.then(() => { if (!bouge) cible.scrollIntoView({ behavior: 'instant', block: 'start' }); }));
+  }
 
   // Sélecteur de langue : menu déroulant avec drapeaux
   document.querySelectorAll('.lang-switch').forEach((sw) => {
@@ -216,6 +227,15 @@
     window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
     window.addEventListener('hashchange', () => setTimeout(spy, 50));
     spy();
+  }
+
+  // Accueil : la ligne de pied de page est posée sur la photo, qui réserve exactement sa hauteur
+  const piedPhoto = document.querySelector('.site-footer--photo .footer-pro');
+  if (piedPhoto) {
+    const mesurer = () => document.documentElement.style.setProperty('--pied', `${Math.ceil(piedPhoto.getBoundingClientRect().height)}px`);
+    mesurer();
+    if ('ResizeObserver' in window) new ResizeObserver(mesurer).observe(piedPhoto);
+    else window.addEventListener('resize', mesurer);
   }
 
   // Bouton « retour en haut »
@@ -332,7 +352,8 @@
       const s = document.createElement('a');
       s.className = 'nav__search';
       s.href = archive.getAttribute('href');
-      s.innerHTML = svg('search') + T.search;
+      // loupe dessinée ici : son symbole n'existe pas dans toutes les pages
+      s.innerHTML = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' + T.search;
       navEl.prepend(s);
     }
     const util = document.querySelector('.utility nav');

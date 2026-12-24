@@ -56,7 +56,7 @@ Les deux autres points d'entrée suivent le même chemin :
 |---|---|
 | `api/stato.php` | total des fiches et liste des 9 sources |
 | `api/recherche.php?cognome=ROSSI&nome=&dest=tutti&pagina=1&lang=it` | recherche (15 résultats par page) |
-| `api/scheda.php?fonte=bra&id=516416&lang=fr` | fiche complète, libellés des pages d'origine (`etichette.php`) |
+| `api/scheda.php?fonte=bra&id=516278&lang=fr` | fiche complète, libellés des pages d'origine (`etichette.php`) |
 
 Valeurs de `dest` : `tutti`, `br`, `cg`, `ar`, `ca` et `au` (celles du site d'origine), plus `ge` et des alias (`us`, `brasile`…).
 
